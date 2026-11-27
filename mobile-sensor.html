@@ -149,6 +149,17 @@
   .zyt_tilt-fallback{padding-bottom:14px}
   .zyt_tilt-tip{font-size:12px!important;color:#ffd9a8!important;margin-top:6px}
 
+  /* zyt_video-* —— 周怡彤：第 4 关操作演示视频 */
+  .zyt_video-card{margin-top:18px;background:rgba(20,31,54,.9);border:1px solid var(--zyt_line);border-radius:16px;padding:16px}
+  .zyt_video-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .zyt_video-head h2{font-size:14.5px;color:#fff}
+  .zyt_video-head span{font-size:11.5px;color:#7f93b8}
+  .zyt_video-frame{width:100%;max-width:300px;margin:0 auto;border-radius:14px;overflow:hidden;background:#000;border:1px solid rgba(120,160,240,.25);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+  .zyt_video-frame video{display:block;width:100%;height:auto;background:#000;object-fit:contain}
+  .zyt_video-item + .zyt_video-item{margin-top:18px;padding-top:16px;border-top:1px dashed rgba(120,160,240,.22)}
+  .zyt_video-label{font-size:12px;color:#9fb8e6;letter-spacing:.5px;margin-bottom:8px;text-align:center}
+  .zyt_video-tip{font-size:11.5px;color:#7f93b8;line-height:1.8;margin-top:10px;text-align:center}
+
   /* zyt_notes —— 周怡彤：验收说明与降级说明 */
   .zyt_notes{margin-top:18px;background:rgba(20,31,54,.9);border:1px solid var(--zyt_line);border-radius:16px;padding:16px 18px;font-size:13px;color:#b9c7e0;line-height:2}
   .zyt_notes h2{font-size:14.5px;color:#fff;margin-bottom:6px}
@@ -237,6 +248,27 @@
       <p id="zyt_tiltFallbackMsg">当前设备不支持，请用手机打开</p>
       <p class="zyt_tilt-tip">没有方向传感器？在场景里按住拖动，也能模拟倾斜。</p>
     </div>
+  </section>
+
+  <!-- zyt_video-card —— 周怡彤：第 4 关操作演示（摇一摇 + 倾斜视差） -->
+  <section class="zyt_video-card">
+    <div class="zyt_video-head">
+      <h2>操作演示</h2>
+      <span>摇一摇 · 倾斜视差</span>
+    </div>
+    <div class="zyt_video-item">
+      <p class="zyt_video-label">① 摇一摇抽菜谱</p>
+      <div class="zyt_video-frame">
+        <video controls playsinline webkit-playsinline preload="metadata" src="videos/task4-sensor-demo.mp4" aria-label="第 4 关摇一摇操作演示"></video>
+      </div>
+    </div>
+    <div class="zyt_video-item">
+      <p class="zyt_video-label">② 倾斜视差</p>
+      <div class="zyt_video-frame">
+        <video controls playsinline webkit-playsinline preload="metadata" src="videos/task4-tilt-demo.mp4" aria-label="第 4 关倾斜视差操作演示"></video>
+      </div>
+    </div>
+    <p class="zyt_video-tip">手机实拍操作，点击播放后可全屏观看。</p>
   </section>
 
   <!-- zyt_notes —— 周怡彤：验收说明 -->

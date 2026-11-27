@@ -96,6 +96,15 @@
   .zyt_zoom-status b{color:#fff;font-family:Consolas,monospace}
   .zyt_zoom-dot{width:8px;height:8px;border-radius:50%;background:var(--zyt_cyan);box-shadow:0 0 10px var(--zyt_cyan);display:inline-block;margin-right:6px;vertical-align:1px}
 
+  /* zyt_video-* —— 周怡彤：第 3 关操作演示视频 */
+  .zyt_video-card{margin-top:18px;background:rgba(20,31,54,.9);border:1px solid var(--zyt_line);border-radius:16px;padding:16px}
+  .zyt_video-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .zyt_video-head h2{font-size:14.5px;color:#fff}
+  .zyt_video-head span{font-size:11.5px;color:#7f93b8}
+  .zyt_video-frame{width:100%;max-width:300px;margin:0 auto;border-radius:14px;overflow:hidden;background:#000;border:1px solid rgba(120,160,240,.25);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+  .zyt_video-frame video{display:block;width:100%;height:auto;background:#000;object-fit:contain}
+  .zyt_video-tip{font-size:11.5px;color:#7f93b8;line-height:1.8;margin-top:10px;text-align:center}
+
   /* zyt_notes —— 周怡彤：实现要点说明 */
   .zyt_notes{margin-top:18px;background:rgba(20,31,54,.9);border:1px solid var(--zyt_line);border-radius:16px;padding:16px 18px;font-size:13px;color:#b9c7e0;line-height:2}
   .zyt_notes h2{font-size:14.5px;color:#fff;margin-bottom:6px}
@@ -139,6 +148,18 @@
       <p>边界：1x ～ 4x</p>
     </div>
   </main>
+
+  <!-- zyt_video-card —— 周怡彤：第 3 关操作演示 -->
+  <section class="zyt_video-card">
+    <div class="zyt_video-head">
+      <h2>操作演示</h2>
+      <span>双指缩放 · 双击 · 拖动</span>
+    </div>
+    <div class="zyt_video-frame">
+      <video controls playsinline webkit-playsinline preload="metadata" src="videos/task3-zoom-demo.mp4" aria-label="第 3 关双指缩放操作演示"></video>
+    </div>
+    <p class="zyt_video-tip">手机实拍操作，点击播放后可全屏观看。</p>
+  </section>
 
   <!-- zyt_notes —— 周怡彤：实现要点 -->
   <section class="zyt_notes">
