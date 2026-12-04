@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>加好友/群</title>
+    <link rel="stylesheet" href="./iconfont.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+        }
+        body {
+            background-color: #111111;
+            color: #ffffff;
+            height: 100vh;
+        }
+        .page {
+            height: 100vh;
+            overflow-y: auto;
+        }
+        /* ========== 顶部导航 ========== */
+        .nav {
+            background: #111111;
+            padding: 14px 16px 10px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .nav-back {
+            font-size: 22px;
+            color: #e8eaee;
+            text-decoration: none;
+            padding: 2px 8px 2px 0;
+            transition: color .2s ease;
+        }
+        .nav-back:active { color: #4096ff; }
+        /* 找人/找群 分段切换 */
+        .seg {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #26272b;
+            border-radius: 20px;
+            padding: 3px;
+            display: flex;
+        }
+        .seg div {
+            padding: 7px 22px;
+            font-size: 15px;
+            color: #9aa0a8;
+            border-radius: 17px;
+            cursor: pointer;
+            transition: all .25s ease;
+        }
+        .seg div.active {
+            background: #3d4046;
+            color: #ffffff;
+        }
+        /* ========== 搜索框 ========== */
+        .search {
+            background: #232428;
+            margin: 8px 14px 18px;
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: #8a8f98;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 15px;
+            transition: background .2s ease;
+        }
+        .search:active { background: #2c2f34; }
+        /* ========== 功能宫格 ========== */
+        .func-grid {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 4px 10px 6px;
+            text-align: center;
+        }
+        .func-item {
+            width: 25%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 9px;
+            padding: 12px 0;
+            color: #cfd3da;
+            font-size: 13px;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: background .2s ease, transform .2s ease;
+        }
+        .func-item:active { background: #1c1e23; transform: scale(.95); }
+        .func-item.w3 { width: 33.3%; }
+        .func-ico { font-size: 24px; font-style: normal; }
+        /* ========== 列表标题行 ========== */
+        .list-head {
+            display: flex;
+            align-items: center;
+            padding: 16px 18px 4px;
+        }
+        .list-head .t { font-size: 15px; color: #9aa0a8; }
+        .list-head .more {
+            margin-left: auto;
+            color: #8a8f98;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        /* ========== 好友/群推荐列表 ========== */
+        .person {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 16px;
+            transition: background .2s ease;
+        }
+        .person:active { background: #1c1e23; }
+        .p-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: #fff;
+        }
+        .p-avatar[data-c="0"] { background: linear-gradient(135deg,#4096ff,#2b5fd9); }
+        .p-avatar[data-c="1"] { background: linear-gradient(135deg,#ff7d95,#e14e6d); }
+        .p-avatar[data-c="2"] { background: linear-gradient(135deg,#36cfc9,#1a8f8a); }
+        .p-avatar[data-c="3"] { background: linear-gradient(135deg,#95de64,#3fa313); }
+        .p-avatar[data-c="4"] { background: linear-gradient(135deg,#ffc53d,#d97b06); }
+        .p-avatar[data-c="5"] { background: linear-gradient(135deg,#b37feb,#6f3dd4); }
+        .p-avatar[data-c="6"] { background: linear-gradient(135deg,#ff9c6e,#e25c1a); }
+        .p-avatar[data-c="7"] { background: linear-gradient(135deg,#5cdbd3,#20b2aa); }
+        .p-body { flex: 1; min-width: 0; }
+        .p-name { font-size: 16px; }
+        .p-tags { margin-top: 6px; display: flex; gap: 6px; }
+        .p-tag {
+            background: #2c2e33;
+            border-radius: 5px;
+            padding: 2px 7px;
+            font-size: 11px;
+            color: #aab0b8;
+        }
+        .p-mutual { margin-top: 6px; font-size: 12px; color: #6b7078; }
+        .add-btn {
+            flex-shrink: 0;
+            border: 1px solid #3d4046;
+            background: #26272b;
+            color: #e8eaee;
+            border-radius: 16px;
+            padding: 7px 18px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all .3s ease;
+        }
+        .add-btn:active { background: #33363b; }
+        .add-btn.done {
+            background: transparent;
+            border-color: #2c2e33;
+            color: #6b7078;
+        }
+        /* 群推荐 */
+        .g-mem { margin-top: 6px; font-size: 12px; color: #6b7078; }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- 顶部导航：返回 + 找人/找群 -->
+        <div class="nav">
+            <a class="nav-back" href="addPop.html">‹</a>
+            <div class="seg">
+                <div class="active" id="tabPerson">找人</div>
+                <div id="tabGroup">找群</div>
+            </div>
+        </div>
+
+        <!-- 搜索框 -->
+        <div class="search">🔍 QQ号/QID/手机号/群</div>
+
+        <!-- 功能宫格 -->
+        <div class="func-grid">
+            <a class="func-item" href="javascript:void(0)"><i class="func-ico">📞</i>手机联系人</a>
+            <a class="func-item" href="javascript:void(0)"><i class="func-ico">⛶</i>扫一扫</a>
+            <a class="func-item" href="javascript:void(0)"><i class="func-ico">📶</i>面对面添加</a>
+            <a class="func-item" href="javascript:void(0)"><i class="func-ico">🔍</i>条件查找</a>
+            <a class="func-item w3" href="javascript:void(0)"><i class="func-ico">⊕</i>面对面建群</a>
+            <a class="func-item w3" href="javascript:void(0)"><i class="func-ico">📍</i>附近的人</a>
+            <a class="func-item w3" href="javascript:void(0)"><i class="func-ico">😉</i>结伴交友</a>
+        </div>
+
+        <!-- 可能想认识的人 -->
+        <div class="list-head" id="listHead">
+            <span class="t">可能想认识的人</span>
+            <span class="more">查看更多 ›</span>
+        </div>
+        <div id="personList">
+            <div class="person">
+                <div class="p-avatar" data-c="5">繁</div>
+                <div class="p-body">
+                    <div class="p-name">繁花二</div>
+                    <div class="p-mutual">有共同好友</div>
+                </div>
+                <button class="add-btn">添加</button>
+            </div>
+            <div class="person">
+                <div class="p-avatar" data-c="1">花</div>
+                <div class="p-body">
+                    <div class="p-name">花落.</div>
+                    <div class="p-tags"><span class="p-tag">📍 21岁</span><span class="p-tag">天蝎座</span></div>
+                    <div class="p-mutual">有共同好友</div>
+                </div>
+                <button class="add-btn">添加</button>
+            </div>
+            <div class="person">
+                <div class="p-avatar" data-c="3">汖</div>
+                <div class="p-body">
+                    <div class="p-name">汖</div>
+                    <div class="p-tags"><span class="p-tag">📍 20岁</span><span class="p-tag">白羊座</span></div>
+                    <div class="p-mutual">有共同好友</div>
+                </div>
+                <button class="add-btn">添加</button>
+            </div>
+            <div class="person">
+                <div class="p-avatar" data-c="7">M</div>
+                <div class="p-body">
+                    <div class="p-name">Magellane</div>
+                    <div class="p-tags"><span class="p-tag">📍 18岁</span><span class="p-tag">双子座</span></div>
+                    <div class="p-mutual">有共同好友</div>
+                </div>
+                <button class="add-btn">添加</button>
+            </div>
+            <div class="person">
+                <div class="p-avatar" data-c="4">m</div>
+                <div class="p-body">
+                    <div class="p-name">mirror</div>
+                    <div class="p-mutual">有共同好友</div>
+                </div>
+                <button class="add-btn">添加</button>
+            </div>
+            <div class="person">
+                <div class="p-avatar" data-c="0">北</div>
+                <div class="p-body">
+                    <div class="p-name">北上</div>
+                    <div class="p-mutual">有共同好友</div>
+                </div>
+                <button class="add-btn">添加</button>
+            </div>
+            <div class="person">
+                <div class="p-avatar" data-c="2">蛙</div>
+                <div class="p-body">
+                    <div class="p-name">蛙菲</div>
+                    <div class="p-tags"><span class="p-tag">📍 4岁</span><span class="p-tag">双鱼座</span></div>
+                    <div class="p-mutual">有共同好友</div>
+                </div>
+                <button class="add-btn">添加</button>
+            </div>
+        </div>
+        <!-- 找群列表（默认隐藏） -->
+        <div id="groupList" style="display:none;">
+            <div class="person">
+                <div class="p-avatar" data-c="0">前</div>
+                <div class="p-body">
+                    <div class="p-name">前端摸鱼群</div>
+                    <div class="g-mem">2000人 · 疯狂水群</div>
+                </div>
+                <button class="add-btn">加群</button>
+            </div>
+            <div class="person">
+                <div class="p-avatar" data-c="6">网</div>
+                <div class="p-body">
+                    <div class="p-name">网页设计交流</div>
+                    <div class="g-mem">865人 · 学习打卡</div>
+                </div>
+                <button class="add-btn">加群</button>
+            </div>
+            <div class="person">
+                <div class="p-avatar" data-c="5">大</div>
+                <div class="p-body">
+                    <div class="p-name">大学生兼职分享</div>
+                    <div class="g-mem">1203人 · 信息共享</div>
+                </div>
+                <button class="add-btn">加群</button>
+            </div>
+            <div class="person">
+                <div class="p-avatar" data-c="2">数</div>
+                <div class="p-body">
+                    <div class="p-name">数字媒体技术班</div>
+                    <div class="g-mem">46人 · 班级群</div>
+                </div>
+                <button class="add-btn">加群</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 找人/找群 tab 切换
+        var tabPerson = document.getElementById('tabPerson');
+        var tabGroup = document.getElementById('tabGroup');
+        var personList = document.getElementById('personList');
+        var groupList = document.getElementById('groupList');
+        var listHead = document.getElementById('listHead');
+        tabPerson.addEventListener('click', function () {
+            tabPerson.classList.add('active');
+            tabGroup.classList.remove('active');
+            personList.style.display = 'block';
+            groupList.style.display = 'none';
+            listHead.querySelector('.t').textContent = '可能想认识的人';
+        });
+        tabGroup.addEventListener('click', function () {
+            tabGroup.classList.add('active');
+            tabPerson.classList.remove('active');
+            personList.style.display = 'none';
+            groupList.style.display = 'block';
+            listHead.querySelector('.t').textContent = '热门群推荐';
+        });
+        // 添加/加群按钮：点击后变为已申请，再次点击撤销
+        document.querySelectorAll('.add-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var applied = btn.classList.toggle('done');
+                if (applied) {
+                    btn.dataset.orig = btn.textContent;
+                    btn.textContent = '已申请';
+                } else {
+                    btn.textContent = btn.dataset.orig || '添加';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

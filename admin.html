@@ -1,0 +1,105 @@
+<!-- 姓名：周怡彤 | 学号：24002120118 | 时间：2026-12-04 | 大模型：GLM-5.3-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>后台管理 - QQ</title>
+    <link rel="stylesheet" href="./iconfont.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, sans-serif; }
+        body { background-color: #111111; color: #ffffff; min-height: 100vh; }
+        /* ===== 顶栏 ===== */
+        .zyt-top { background: #1b1c1e; border-bottom: 1px solid #26282c; padding: 14px 20px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10; }
+        .zyt-logo { font-size: 24px; }
+        .zyt-top-title { font-size: 17px; font-weight: bold; }
+        .zyt-top-tag { background: rgba(64,150,255,.15); color: #4096ff; font-size: 12px; border-radius: 6px; padding: 3px 8px; }
+        .zyt-logout { margin-left: auto; background: #2a2c31; color: #ff7875; border: 1px solid #3d2a2a; border-radius: 8px; padding: 7px 14px; font-size: 13px; cursor: pointer; transition: background .2s, transform .15s; }
+        .zyt-logout:hover { background: #3d2a2a; }
+        .zyt-logout:active { transform: scale(.96); }
+        .zyt-api-line { text-align: center; font-size: 12px; color: #666666; padding: 10px 8px 0; }
+        .zyt-main { max-width: 1080px; margin: 0 auto; padding: 16px 20px 40px; }
+        /* ===== 统计卡：渐变色块 ===== */
+        .zyt-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+        .zyt-card { border-radius: 14px; padding: 18px 20px; position: relative; overflow: hidden; transition: transform .2s, box-shadow .2s; animation: zytCardIn .5s ease both; }
+        .zyt-card:nth-child(1) { animation-delay: .05s; } .zyt-card:nth-child(2) { animation-delay: .12s; }
+        .zyt-card:nth-child(3) { animation-delay: .19s; } .zyt-card:nth-child(4) { animation-delay: .26s; }
+        @keyframes zytCardIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+        .zyt-card:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(0,0,0,.45); }
+        .zyt-card-blue   { background: linear-gradient(135deg, #1e6fff, #4096ff); }
+        .zyt-card-green  { background: linear-gradient(135deg, #237804, #52c41a); }
+        .zyt-card-purple { background: linear-gradient(135deg, #531dab, #9254de); }
+        .zyt-card-orange { background: linear-gradient(135deg, #d46b08, #fa8c16); }
+        .zyt-card::after { content: ""; position: absolute; right: -22px; top: -22px; width: 90px; height: 90px; border-radius: 50%; background: rgba(255,255,255,.16); }
+        .zyt-card-icon { font-size: 26px; }
+        .zyt-card-num { font-size: 30px; font-weight: bold; margin-top: 6px; }
+        .zyt-card-label { font-size: 13px; opacity: .85; margin-top: 2px; }
+        /* ===== 图表区 ===== */
+        .zyt-charts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+        @media (max-width: 760px) { .zyt-charts { grid-template-columns: 1fr; } }
+        .zyt-chart-box { background: #1b1c1e; border: 1px solid #26282c; border-radius: 14px; padding: 14px; animation: zytCardIn .5s ease both; }
+        .zyt-chart-box:nth-child(1) { animation-delay: .3s; } .zyt-chart-box:nth-child(2) { animation-delay: .38s; }
+        .zyt-chart-title { font-size: 14px; color: #cccccc; margin-bottom: 8px; }
+        .zyt-chart { width: 100%; height: 280px; }
+        /* ===== 管理入口按钮 ===== */
+        .zyt-entries { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+        @media (max-width: 640px) { .zyt-entries { grid-template-columns: 1fr; } }
+        .zyt-entry { background: #1b1c1e; border: 1px solid #26282c; border-radius: 14px; padding: 18px; text-decoration: none; color: #ffffff; display: flex; align-items: center; gap: 12px; transition: border-color .2s, transform .2s, background .2s; }
+        .zyt-entry:hover { border-color: #4096ff; background: #202227; transform: translateY(-3px); }
+        .zyt-entry-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+        .zyt-entry-title { font-size: 15px; font-weight: bold; }
+        .zyt-entry-sub { font-size: 12px; color: #888888; margin-top: 3px; }
+        .zyt-entry-arrow { margin-left: auto; color: #666666; transition: color .2s, transform .2s; }
+        .zyt-entry:hover .zyt-entry-arrow { color: #4096ff; transform: translateX(4px); }
+    </style>
+</head>
+<body>
+    <div class="zyt-top">
+        <div class="zyt-logo">🐧</div>
+        <div>
+            <div class="zyt-top-title">QQ 后台管理系统</div>
+            <div class="zyt-top-tag" id="zyt-admin-name">管理员</div>
+        </div>
+        <button id="zyt-logout" class="zyt-logout">退出登录</button>
+    </div>
+    <div class="zyt-api-line">接口：GET /api/admin/stat/overview</div>
+    <div class="zyt-main">
+        <div class="zyt-cards" id="zyt-cards">
+            <div class="zyt-card zyt-card-blue"><div class="zyt-card-icon">👥</div><div class="zyt-card-num" id="zyt-num-users">-</div><div class="zyt-card-label">用户总数</div></div>
+            <div class="zyt-card zyt-card-green"><div class="zyt-card-icon">🤝</div><div class="zyt-card-num" id="zyt-num-friends">-</div><div class="zyt-card-label">好友关系数</div></div>
+            <div class="zyt-card zyt-card-purple"><div class="zyt-card-icon">📝</div><div class="zyt-card-num" id="zyt-num-dynamics">-</div><div class="zyt-card-label">动态总数</div></div>
+            <div class="zyt-card zyt-card-orange"><div class="zyt-card-icon">💬</div><div class="zyt-card-num" id="zyt-num-messages">-</div><div class="zyt-card-label">消息总数</div></div>
+        </div>
+        <div class="zyt-charts">
+            <div class="zyt-chart-box">
+                <div class="zyt-chart-title">📊 各分组好友数量</div>
+                <div id="zyt-chart-bar" class="zyt-chart"></div>
+            </div>
+            <div class="zyt-chart-box">
+                <div class="zyt-chart-title">📈 近7天新增用户 / 动态</div>
+                <div id="zyt-chart-line" class="zyt-chart"></div>
+            </div>
+        </div>
+        <div class="zyt-entries">
+            <a class="zyt-entry" href="admin_users.html">
+                <div class="zyt-entry-icon" style="background:rgba(64,150,255,.15);color:#4096ff">👥</div>
+                <div><div class="zyt-entry-title">用户管理</div><div class="zyt-entry-sub">增删改查 · 分页搜索</div></div>
+                <div class="zyt-entry-arrow">›</div>
+            </a>
+            <a class="zyt-entry" href="admin_friends.html">
+                <div class="zyt-entry-icon" style="background:rgba(82,196,26,.15);color:#52c41a">🤝</div>
+                <div><div class="zyt-entry-title">好友管理</div><div class="zyt-entry-sub">分组 · 在线状态</div></div>
+                <div class="zyt-entry-arrow">›</div>
+            </a>
+            <a class="zyt-entry" href="admin_dynamics.html">
+                <div class="zyt-entry-icon" style="background:rgba(146,84,222,.15);color:#9254de">📝</div>
+                <div><div class="zyt-entry-title">动态管理</div><div class="zyt-entry-sub">内容 · 点赞评论</div></div>
+                <div class="zyt-entry-arrow">›</div>
+            </a>
+        </div>
+    </div>
+    <script src="./js/echarts.min.js"></script>
+    <script src="./js/zyt_common.js"></script>
+    <script src="./js/zyt_admin.js"></script>
+</body>
+</html>

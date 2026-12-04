@@ -1,0 +1,92 @@
+<!-- 姓名：周怡彤 | 学号：24002120118 | 时间：2026-12-04 | 大模型：GLM-5.3-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - QQ</title>
+    <link rel="stylesheet" href="./iconfont.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, sans-serif; }
+        body { background-color: #111111; color: #ffffff; min-height: 100vh; overflow-x: hidden; }
+        /* ===== 背景浮动光斑（CSS animation） ===== */
+        .zyt-blob { position: fixed; border-radius: 50%; filter: blur(90px); opacity: .32; z-index: 0; animation: zytFloat 12s ease-in-out infinite alternate; }
+        .zyt-blob1 { width: 420px; height: 420px; background: #1e4fd6; top: -140px; left: -120px; }
+        .zyt-blob2 { width: 360px; height: 360px; background: #4096ff; bottom: -140px; right: -100px; animation-delay: -4s; }
+        .zyt-blob3 { width: 280px; height: 280px; background: #722ed1; top: 38%; left: 58%; animation-delay: -8s; }
+        @keyframes zytFloat {
+            from { transform: translate(0, 0) scale(1); }
+            to   { transform: translate(46px, 34px) scale(1.16); }
+        }
+        /* ===== 接口提示（顶部小灰字） ===== */
+        .zyt-api-line { position: relative; z-index: 1; text-align: center; font-size: 12px; color: #666666; padding: 10px 8px 0; }
+        /* ===== 居中卡片 ===== */
+        .zyt-wrap { position: relative; z-index: 1; min-height: calc(100vh - 34px); display: flex; align-items: center; justify-content: center; padding: 24px 16px 40px; }
+        .zyt-card { width: 360px; max-width: 100%; background: #1b1c1e; border: 1px solid #26282c; border-radius: 16px; padding: 32px 28px 24px; box-shadow: 0 20px 60px rgba(0,0,0,.6); animation: zytCardIn .5s ease both; }
+        @keyframes zytCardIn {
+            from { opacity: 0; transform: translateY(24px) scale(.97); }
+            to   { opacity: 1; transform: none; }
+        }
+        .zyt-logo { font-size: 44px; text-align: center; line-height: 1; animation: zytBob 3s ease-in-out infinite; }
+        @keyframes zytBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        .zyt-title { text-align: center; font-size: 26px; letter-spacing: 8px; margin-top: 10px; background: linear-gradient(90deg, #4096ff, #a0c8ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .zyt-sub { text-align: center; color: #888888; font-size: 13px; margin: 8px 0 22px; }
+        /* ===== 表单 ===== */
+        .zyt-field { margin-bottom: 12px; }
+        .zyt-input { width: 100%; background: #24262b; border: 1px solid #33363b; color: #ffffff; border-radius: 10px; padding: 12px 14px; font-size: 14px; outline: none; transition: border-color .2s, box-shadow .2s; }
+        .zyt-input::placeholder { color: #666666; }
+        .zyt-input:focus { border-color: #4096ff; box-shadow: 0 0 0 3px rgba(64,150,255,.15); }
+        .zyt-input-err { border-color: #f5222d !important; box-shadow: 0 0 0 3px rgba(245,34,45,.15) !important; }
+        .zyt-tip { color: #f5222d; font-size: 12px; min-height: 16px; line-height: 16px; margin-top: 4px; }
+        .zyt-cap-row { display: flex; gap: 10px; align-items: center; }
+        .zyt-cap-input { flex: 1; }
+        .zyt-code { border-radius: 10px; cursor: pointer; flex-shrink: 0; transition: transform .15s; }
+        .zyt-code:active { transform: scale(.95); }
+        /* ===== 按钮 / 链接 ===== */
+        .zyt-btn-main { width: 100%; border: none; border-radius: 10px; padding: 13px; font-size: 16px; font-weight: bold; color: #ffffff; cursor: pointer; background: linear-gradient(90deg, #4096ff, #1e6fff); transition: transform .15s, box-shadow .2s, opacity .2s; margin-top: 4px; }
+        .zyt-btn-main:hover { box-shadow: 0 6px 18px rgba(64,150,255,.35); }
+        .zyt-btn-main:active { transform: scale(.97); }
+        .zyt-btn-main:disabled { opacity: .6; cursor: not-allowed; }
+        .zyt-links { display: flex; justify-content: space-between; margin-top: 16px; font-size: 13px; }
+        .zyt-links a { color: #4096ff; text-decoration: none; transition: opacity .2s; }
+        .zyt-links a:hover { opacity: .8; }
+        .zyt-test { margin-top: 18px; text-align: center; color: #555555; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="zyt-blob zyt-blob1"></div>
+    <div class="zyt-blob zyt-blob2"></div>
+    <div class="zyt-blob zyt-blob3"></div>
+    <div class="zyt-api-line">接口：POST /api/user/login</div>
+    <div class="zyt-wrap">
+        <div class="zyt-card">
+            <div class="zyt-logo">🐧</div>
+            <h1 class="zyt-title">QQ</h1>
+            <p class="zyt-sub">登录你的QQ，继续精彩</p>
+            <div class="zyt-field">
+                <input id="zyt-phone" class="zyt-input" type="text" maxlength="11" placeholder="手机号">
+                <div class="zyt-tip" id="zyt-phone-tip"></div>
+            </div>
+            <div class="zyt-field">
+                <input id="zyt-pwd" class="zyt-input" type="password" maxlength="20" placeholder="密码（6-20位）">
+                <div class="zyt-tip" id="zyt-pwd-tip"></div>
+            </div>
+            <div class="zyt-field">
+                <div class="zyt-cap-row">
+                    <input id="zyt-cap" class="zyt-input zyt-cap-input" type="text" maxlength="4" placeholder="验证码（不区分大小写）">
+                    <canvas id="zyt-code" class="zyt-code" width="110" height="46" title="点击刷新验证码"></canvas>
+                </div>
+                <div class="zyt-tip" id="zyt-cap-tip"></div>
+            </div>
+            <button id="zyt-login-btn" class="zyt-btn-main">登 录</button>
+            <div class="zyt-links">
+                <a href="register.html">没有账号？立即注册</a>
+                <a href="message.html">先逛逛 →</a>
+            </div>
+            <div class="zyt-test">测试账号：13612345678 / 123456（管理员）</div>
+        </div>
+    </div>
+    <script src="./js/zyt_common.js"></script>
+    <script src="./js/zyt_login.js"></script>
+</body>
+</html>

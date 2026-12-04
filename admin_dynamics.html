@@ -1,0 +1,147 @@
+<!-- 姓名：周怡彤 | 学号：24002120118 | 时间：2026-12-04 | 大模型：GLM-5.3-Flash -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动态管理 - QQ后台</title>
+    <link rel="stylesheet" href="./iconfont.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, sans-serif; }
+        body { background-color: #111111; color: #ffffff; min-height: 100vh; }
+        .zyt-top { background: #1b1c1e; border-bottom: 1px solid #26282c; padding: 12px 20px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10; }
+        .zyt-top a { color: #ffffff; text-decoration: none; font-size: 20px; }
+        .zyt-top-title { font-size: 16px; font-weight: bold; }
+        .zyt-top-tag { background: rgba(146,84,222,.15); color: #9254de; font-size: 12px; border-radius: 6px; padding: 3px 8px; }
+        .zyt-api-line { text-align: center; font-size: 12px; color: #666666; padding: 10px 8px 0; }
+        .zyt-main { max-width: 1080px; margin: 0 auto; padding: 14px 20px 40px; }
+        .zyt-toolbar { display: flex; gap: 10px; margin-bottom: 14px; }
+        .zyt-search { flex: 1; display: flex; gap: 8px; }
+        .zyt-input { background: #24262b; border: 1px solid #33363b; color: #ffffff; border-radius: 10px; padding: 10px 14px; font-size: 14px; outline: none; transition: border-color .2s; }
+        .zyt-input:focus { border-color: #4096ff; }
+        .zyt-search .zyt-input { flex: 1; max-width: 320px; }
+        .zyt-btn { border: none; border-radius: 10px; padding: 10px 18px; font-size: 14px; cursor: pointer; transition: transform .15s, background .2s, opacity .2s; }
+        .zyt-btn:active { transform: scale(.96); }
+        .zyt-btn:disabled { opacity: .55; cursor: not-allowed; }
+        .zyt-btn-primary { background: linear-gradient(90deg, #9254de, #531dab); color: #ffffff; font-weight: bold; }
+        .zyt-btn-ghost { background: #2a2c31; color: #cccccc; }
+        .zyt-btn-ghost:hover { background: #33363b; }
+        .zyt-table-box { background: #1b1c1e; border: 1px solid #26282c; border-radius: 14px; overflow-x: auto; }
+        .zyt-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .zyt-table th { background: #222428; color: #999999; text-align: left; padding: 12px 14px; font-weight: normal; white-space: nowrap; }
+        .zyt-table td { padding: 12px 14px; border-top: 1px solid #26282c; vertical-align: middle; }
+        .zyt-table tbody tr { transition: background .15s; }
+        .zyt-table tbody tr:hover { background: #202227; }
+        .zyt-mini-ava { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; margin-right: 8px; vertical-align: middle; }
+        .zyt-content { max-width: 300px; line-height: 1.5; }
+        .zyt-num { display: inline-flex; align-items: center; gap: 5px; color: #cccccc; }
+        .zyt-op-btn { background: none; border: none; cursor: pointer; font-size: 13px; padding: 5px 8px; border-radius: 6px; transition: background .2s; }
+        .zyt-op-edit { color: #4096ff; } .zyt-op-edit:hover { background: rgba(64,150,255,.14); }
+        .zyt-op-del { color: #ff7875; } .zyt-op-del:hover { background: rgba(245,34,45,.14); }
+        .zyt-empty { text-align: center; color: #666666; padding: 40px 0; }
+        .zyt-page-bar { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 0 0; font-size: 13px; color: #999999; }
+        .zyt-modal-mask { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
+        .zyt-modal-mask.show { display: flex; animation: zytFadeIn .2s ease; }
+        @keyframes zytFadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .zyt-modal { width: 400px; max-width: 100%; background: #1b1c1e; border: 1px solid #33363b; border-radius: 14px; padding: 22px; animation: zytPopIn .25s ease both; max-height: 90vh; overflow-y: auto; }
+        @keyframes zytPopIn { from { opacity: 0; transform: translateY(20px) scale(.96); } to { opacity: 1; transform: none; } }
+        .zyt-modal-title { font-size: 16px; font-weight: bold; margin-bottom: 16px; }
+        .zyt-form-item { margin-bottom: 12px; }
+        .zyt-form-label { font-size: 13px; color: #999999; margin-bottom: 6px; display: block; }
+        .zyt-form-label b { color: #ff7875; margin-left: 2px; }
+        .zyt-form-item .zyt-input, .zyt-select, .zyt-textarea { width: 100%; background: #24262b; border: 1px solid #33363b; color: #ffffff; border-radius: 10px; padding: 10px 12px; font-size: 14px; outline: none; transition: border-color .2s; }
+        .zyt-textarea { resize: vertical; min-height: 96px; font-family: inherit; }
+        .zyt-input:focus, .zyt-select:focus, .zyt-textarea:focus { border-color: #4096ff; }
+        .zyt-form-tip { color: #f5222d; font-size: 12px; min-height: 14px; margin-top: 4px; }
+        .zyt-form-row { display: flex; gap: 10px; }
+        .zyt-form-row .zyt-form-item { flex: 1; }
+        .zyt-modal-foot { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
+        .zyt-confirm-mask { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 110; align-items: center; justify-content: center; padding: 16px; }
+        .zyt-confirm-mask.show { display: flex; animation: zytFadeIn .2s ease; }
+        .zyt-confirm { width: 320px; max-width: 100%; background: #1b1c1e; border: 1px solid #3d2a2a; border-radius: 14px; padding: 22px; animation: zytPopIn .25s ease both; }
+        .zyt-confirm-icon { font-size: 30px; text-align: center; margin-bottom: 8px; }
+        .zyt-confirm-text { text-align: center; font-size: 14px; color: #cccccc; line-height: 1.6; margin-bottom: 18px; }
+        .zyt-confirm-foot { display: flex; gap: 10px; }
+        .zyt-confirm-foot .zyt-btn { flex: 1; }
+        .zyt-btn-danger { background: linear-gradient(90deg, #cf1322, #f5222d); color: #ffffff; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="zyt-top">
+        <a href="admin.html">‹</a>
+        <div class="zyt-top-title">动态管理</div>
+        <div class="zyt-top-tag">/admin/dynamics</div>
+    </div>
+    <div class="zyt-api-line">接口：GET /api/admin/dynamics/list · POST /api/admin/dynamics/add · PUT /api/admin/dynamics/update · DELETE /api/admin/dynamics/delete</div>
+    <div class="zyt-main">
+        <div class="zyt-toolbar">
+            <div class="zyt-search">
+                <input id="zyt-kw" class="zyt-input" placeholder="搜索作者 / 内容">
+                <button id="zyt-search-btn" class="zyt-btn zyt-btn-ghost">🔍 搜索</button>
+            </div>
+            <button id="zyt-add-btn" class="zyt-btn zyt-btn-primary">＋ 新增动态</button>
+        </div>
+        <div class="zyt-table-box">
+            <table class="zyt-table">
+                <thead>
+                    <tr><th>ID</th><th>作者</th><th>内容</th><th>点赞</th><th>评论</th><th>发布时间</th><th>操作</th></tr>
+                </thead>
+                <tbody id="zyt-tbody"></tbody>
+            </table>
+        </div>
+        <div class="zyt-page-bar">
+            <button id="zyt-prev" class="zyt-btn zyt-btn-ghost">上一页</button>
+            <span id="zyt-page-info">- / - 页</span>
+            <button id="zyt-next" class="zyt-btn zyt-btn-ghost">下一页</button>
+        </div>
+    </div>
+
+    <!-- 新增/编辑弹窗 -->
+    <div id="zyt-modal-mask" class="zyt-modal-mask">
+        <div class="zyt-modal">
+            <div class="zyt-modal-title" id="zyt-modal-title">新增动态</div>
+            <div id="zyt-modal-form">
+                <div class="zyt-form-item">
+                    <label class="zyt-form-label">作者 <b>*</b></label>
+                    <input id="zyt-i-author" class="zyt-input" maxlength="12" placeholder="请输入作者昵称">
+                    <div class="zyt-form-tip" id="zyt-t-author"></div>
+                </div>
+                <div class="zyt-form-item">
+                    <label class="zyt-form-label">内容 <b>*</b></label>
+                    <textarea id="zyt-i-content" class="zyt-textarea" maxlength="500" placeholder="说点什么吧…（1-500字）"></textarea>
+                    <div class="zyt-form-tip" id="zyt-t-content"></div>
+                </div>
+                <div class="zyt-form-row">
+                    <div class="zyt-form-item">
+                        <label class="zyt-form-label">点赞数</label>
+                        <input id="zyt-i-likes" class="zyt-input" type="number" min="0" value="0">
+                    </div>
+                    <div class="zyt-form-item">
+                        <label class="zyt-form-label">评论数</label>
+                        <input id="zyt-i-comments" class="zyt-input" type="number" min="0" value="0">
+                    </div>
+                </div>
+            </div>
+            <div class="zyt-modal-foot">
+                <button id="zyt-cancel-btn" class="zyt-btn zyt-btn-ghost">取消</button>
+                <button id="zyt-save-btn" class="zyt-btn zyt-btn-primary">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 删除二次确认条 -->
+    <div id="zyt-confirm-mask" class="zyt-confirm-mask">
+        <div class="zyt-confirm">
+            <div class="zyt-confirm-icon">⚠️</div>
+            <div class="zyt-confirm-text" id="zyt-confirm-text">确定删除吗？</div>
+            <div class="zyt-confirm-foot">
+                <button id="zyt-confirm-no" class="zyt-btn zyt-btn-ghost">取消</button>
+                <button id="zyt-confirm-yes" class="zyt-btn zyt-btn-danger">删除</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./js/zyt_common.js"></script>
+    <script src="./js/zyt_admin_dynamics.js"></script>
+</body>
+</html>

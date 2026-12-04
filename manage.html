@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动态页管理</title>
+    <link rel="stylesheet" href="./iconfont.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+        }
+        body {
+            background-color: #111111;
+            color: #ffffff;
+            height: 100vh;
+        }
+        .page {
+            height: 100vh;
+            overflow-y: auto;
+        }
+        /* 顶部导航 */
+        .nav {
+            background: #111111;
+            padding: 16px 16px 12px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .nav-back {
+            font-size: 22px;
+            color: #e8eaee;
+            text-decoration: none;
+            padding: 2px 8px 2px 0;
+            transition: color .2s ease;
+        }
+        .nav-back:active { color: #4096ff; }
+        .nav-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 17px;
+            font-weight: 500;
+        }
+        /* 分组标题 */
+        .section-label {
+            padding: 14px 20px 10px;
+            color: #6b7078;
+            font-size: 13px;
+        }
+        /* 卡片 */
+        .card {
+            background: #1b1c1f;
+            border-radius: 14px;
+            margin: 0 14px;
+            overflow: hidden;
+        }
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 16px;
+            position: relative;
+            animation: rowIn .3s ease both;
+        }
+        @keyframes rowIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .row + .row::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 52px;
+            right: 0;
+            height: 1px;
+            background: #131316;
+        }
+        .row-ico { font-size: 21px; width: 26px; text-align: center; flex-shrink: 0; }
+        .row-body { flex: 1; min-width: 0; }
+        .row-name { font-size: 16px; color: #e8eaee; }
+        .row-desc { font-size: 13px; color: #6b7078; margin-top: 4px; }
+        .op-btn {
+            flex-shrink: 0;
+            border: 1px solid #3d4046;
+            background: #26272b;
+            color: #e8eaee;
+            border-radius: 16px;
+            padding: 6px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all .3s ease;
+        }
+        .op-btn:active { background: #33363b; }
+        /* 空行占位提示 */
+        .empty-tip {
+            color: #565b63;
+            font-size: 13px;
+            text-align: center;
+            padding: 14px;
+        }
+        .home-bar {
+            width: 130px;
+            height: 5px;
+            border-radius: 3px;
+            background: #e8eaee;
+            margin: 26px auto 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- 顶部导航 -->
+        <div class="nav">
+            <a class="nav-back" href="dynamic.html">‹</a>
+            <div class="nav-title">动态页管理</div>
+        </div>
+
+        <!-- 已添加的功能 -->
+        <div class="section-label">已添加的功能</div>
+        <div class="card" id="addedCard">
+            <div class="row">
+                <span class="row-ico">⭐</span>
+                <div class="row-body"><div class="row-name">空间动态</div></div>
+            </div>
+            <div class="row">
+                <span class="row-ico">✨</span>
+                <div class="row-body"><div class="row-name">脑洞秀</div></div>
+                <button class="op-btn">移除</button>
+            </div>
+            <div class="row">
+                <span class="row-ico">🌱</span>
+                <div class="row-body"><div class="row-name">QQ经典农场</div></div>
+                <button class="op-btn">移除</button>
+            </div>
+            <div class="row">
+                <span class="row-ico">▶️</span>
+                <div class="row-body"><div class="row-name">漫剧</div></div>
+                <button class="op-btn">移除</button>
+            </div>
+        </div>
+
+        <!-- 未添加的功能 -->
+        <div class="section-label">未添加的功能</div>
+        <div class="card" id="unaddedCard">
+            <div class="row">
+                <span class="row-ico">🎮</span>
+                <div class="row-body">
+                    <div class="row-name">游戏中心</div>
+                    <div class="row-desc">玩游戏的必备，福利战绩搭子一站搞定</div>
+                </div>
+                <button class="op-btn">添加</button>
+            </div>
+            <div class="row">
+                <span class="row-ico">🕹️</span>
+                <div class="row-body">
+                    <div class="row-name">小游戏</div>
+                    <div class="row-desc">即点即玩，休闲解压如此简单</div>
+                </div>
+                <button class="op-btn">添加</button>
+            </div>
+            <div class="row">
+                <span class="row-ico">💞</span>
+                <div class="row-body">
+                    <div class="row-name">结伴与附近</div>
+                    <div class="row-desc">轻松无压找搭子，扩好友</div>
+                </div>
+                <button class="op-btn">添加</button>
+            </div>
+            <div class="row">
+                <span class="row-ico">📚</span>
+                <div class="row-body">
+                    <div class="row-name">小说与动漫</div>
+                    <div class="row-desc">全网热书免费看，海量短剧随心刷</div>
+                </div>
+                <button class="op-btn">添加</button>
+            </div>
+            <div class="row">
+                <span class="row-ico">👟</span>
+                <div class="row-body">
+                    <div class="row-name">运动</div>
+                    <div class="row-desc">查每日步数，看好友排名</div>
+                </div>
+                <button class="op-btn">添加</button>
+            </div>
+            <div class="row">
+                <span class="row-ico">🏮</span>
+                <div class="row-body">
+                    <div class="row-name">次元市集</div>
+                    <div class="row-desc">上逛逛各种猎奇好物社区</div>
+                </div>
+                <button class="op-btn">添加</button>
+            </div>
+        </div>
+
+        <div class="home-bar"></div>
+    </div>
+
+    <script>
+        // 添加/移除：在两张卡片之间移动功能行（QQ真实行为），行带淡入动画
+        function bindOpBtn(btn) {
+            btn.addEventListener('click', function () {
+                var row = btn.closest('.row');
+                var isAdd = btn.textContent === '添加';
+                var target = isAdd ? document.getElementById('addedCard') : document.getElementById('unaddedCard');
+                btn.textContent = isAdd ? '移除' : '添加';
+                // 重新插入触发 rowIn 动画
+                row.style.animation = 'none';
+                target.appendChild(row);
+                void row.offsetWidth;
+                row.style.animation = '';
+            });
+        }
+        document.querySelectorAll('.op-btn').forEach(bindOpBtn);
+    </script>
+</body>
+</html>
