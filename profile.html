@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人资料</title>
+    <link rel="stylesheet" href="./iconfont.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+        }
+        body {
+            background-color: #111111;
+            color: #ffffff;
+            height: 100vh;
+        }
+        .page {
+            height: 100vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        /* ========== 顶部背景（日落烟花场景，纯CSS绘制） ========== */
+        .bg {
+            height: 300px;
+            position: relative;
+            background: linear-gradient(180deg,
+                #1e2a52 0%, #3a3f6e 22%, #7a4f6d 42%,
+                #c96f52 62%, #e8996b 78%, #f0b47c 100%);
+            overflow: hidden;
+        }
+        /* 烟花：多点径向渐变模拟 */
+        .bg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle 3px at 18% 12%, rgba(255,255,255,.95) 40%, transparent 60%),
+                radial-gradient(circle 2px at 24% 20%, rgba(255,214,150,.9) 40%, transparent 60%),
+                radial-gradient(circle 2px at 12% 24%, rgba(255,255,255,.8) 40%, transparent 60%),
+                radial-gradient(circle 22px at 20% 16%, rgba(255,255,255,.28) 20%, transparent 70%),
+                radial-gradient(circle 3px at 62% 8%, rgba(255,255,255,.95) 40%, transparent 60%),
+                radial-gradient(circle 2px at 70% 14%, rgba(255,214,150,.9) 40%, transparent 60%),
+                radial-gradient(circle 2px at 56% 18%, rgba(255,255,255,.85) 40%, transparent 60%),
+                radial-gradient(circle 2px at 66% 24%, rgba(173,216,230,.9) 40%, transparent 60%),
+                radial-gradient(circle 26px at 64% 14%, rgba(255,255,255,.3) 20%, transparent 70%),
+                radial-gradient(circle 2px at 88% 10%, rgba(255,255,255,.9) 40%, transparent 60%),
+                radial-gradient(circle 2px at 92% 18%, rgba(255,214,150,.85) 40%, transparent 60%),
+                radial-gradient(circle 20px at 90% 14%, rgba(255,255,255,.26) 20%, transparent 70%),
+                radial-gradient(circle 1.5px at 34% 8%, rgba(255,255,255,.8) 40%, transparent 60%),
+                radial-gradient(circle 1.5px at 44% 15%, rgba(255,214,150,.8) 40%, transparent 60%),
+                radial-gradient(circle 1.5px at 80% 6%, rgba(255,255,255,.8) 40%, transparent 60%);
+        }
+        /* 窗框剪影 */
+        .bg::after {
+            content: "";
+            position: absolute;
+            left: 0; right: 0; bottom: 0;
+            height: 88px;
+            background:
+                linear-gradient(180deg, transparent 0%, rgba(20,12,10,.55) 55%, rgba(12,8,6,.85) 100%),
+                linear-gradient(90deg, rgba(15,10,8,.8) 0 14px, transparent 14px calc(100% - 14px), rgba(15,10,8,.8) calc(100% - 14px));
+        }
+        /* 小花（SVG剪影） */
+        .flower {
+            position: absolute;
+            left: 50%;
+            top: 96px;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 170px;
+            z-index: 2;
+        }
+        /* 顶部按钮条 */
+        .top-bar {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            right: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 5;
+        }
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(30,30,32,.72);
+            backdrop-filter: blur(6px);
+            border-radius: 18px;
+            padding: 8px 14px;
+            font-size: 14px;
+            color: #e8eaee;
+            text-decoration: none;
+            transition: background .2s ease;
+        }
+        .pill:active { background: rgba(60,60,64,.8); }
+        .top-bar .right { margin-left: auto; display: flex; gap: 10px; }
+        .close-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(30,30,32,.72);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #e8eaee;
+            text-decoration: none;
+            transition: background .2s ease;
+        }
+        .close-btn:active { background: rgba(60,60,64,.8); }
+        /* ========== 资料卡（叠在背景上） ========== */
+        .card {
+            position: relative;
+            margin: -110px 12px 0;
+            background: #1b1b1e;
+            border-radius: 16px;
+            padding: 18px 16px 12px;
+            z-index: 10;
+            box-shadow: 0 6px 20px rgba(0,0,0,.45);
+        }
+        .card-top {
+            display: flex;
+            gap: 14px;
+        }
+        .big-avatar {
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: linear-gradient(135deg,#4a4e57,#23252b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: #d8dbe2;
+            box-shadow: 0 0 0 2px rgba(255,255,255,.08);
+        }
+        .card-info { flex: 1; min-width: 0; }
+        .info-line1 {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .info-line1 .dot { font-size: 14px; color: #cfd3da; }
+        .switch-btn {
+            background: #2c2e33;
+            border-radius: 15px;
+            padding: 5px 12px;
+            font-size: 13px;
+            color: #e8eaee;
+            transition: background .2s ease;
+        }
+        .switch-btn:active { background: #3a3d43; }
+        .sign {
+            margin-top: 8px;
+            color: #8a8f98;
+            font-size: 14px;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .mood {
+            margin-top: 8px;
+            font-size: 17px;
+            letter-spacing: 4px;
+        }
+        .tag-row { margin-top: 12px; }
+        .add-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #2c2e33;
+            border-radius: 15px;
+            padding: 6px 13px;
+            font-size: 13px;
+            color: #cfd3da;
+            transition: background .2s ease;
+        }
+        .add-tag:active { background: #3a3d43; }
+        .card-foot {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid #26272b;
+            display: flex;
+            align-items: center;
+        }
+        .foot-stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+            color: #cfd3da;
+        }
+        .foot-stat.muted { color: #8a8f98; }
+        .foot-divider {
+            width: 1px;
+            height: 14px;
+            background: #3a3d43;
+            margin: 0 14px;
+        }
+        .qiushow-btn {
+            margin-left: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: #2c2e33;
+            border-radius: 17px;
+            padding: 8px 14px;
+            font-size: 14px;
+            color: #e8eaee;
+            transition: background .2s ease;
+        }
+        .qiushow-btn:active { background: #3a3d43; }
+        /* ========== 菜单列表 ========== */
+        .menu {
+            padding: 8px 4px 0;
+        }
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 19px 18px;
+            font-size: 16px;
+            color: #e8eaee;
+            text-decoration: none;
+            transition: background .2s ease;
+        }
+        .menu-item:active { background: #1c1e23; }
+        .menu-ico { font-size: 21px; width: 26px; text-align: center; flex-shrink: 0; }
+        .menu-item .arrow {
+            margin-left: auto;
+            color: #5a5f68;
+            font-size: 15px;
+        }
+        .menu-extra {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .menu-extra .txt { color: #8a8f98; font-size: 14px; }
+        .mini-badge {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: linear-gradient(135deg,#e8c8a0,#c98a5a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            position: relative;
+        }
+        .red-dot {
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #ff4d4f;
+        }
+        /* ========== 底部快捷栏 ========== */
+        .quick-bar {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px 10px 6px;
+        }
+        .quick-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: #cfd3da;
+            font-size: 13px;
+            text-decoration: none;
+            transition: color .2s ease;
+        }
+        .quick-item:active { color: #4096ff; }
+        .quick-item .qi { font-size: 22px; font-style: normal; }
+        .home-bar {
+            width: 130px;
+            height: 5px;
+            border-radius: 3px;
+            background: #e8eaee;
+            margin: 14px auto 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- 顶部背景与按钮 -->
+        <div class="bg">
+            <div class="top-bar">
+                <a class="pill" href="javascript:void(0)">🗓️ 打卡</a>
+                <div class="right">
+                    <a class="pill" href="javascript:void(0)">😊 状态</a>
+                    <a class="close-btn" href="message.html">✕</a>
+                </div>
+            </div>
+            <!-- 小花剪影 -->
+            <svg class="flower" viewBox="0 0 60 170" xmlns="http://www.w3.org/2000/svg">
+                <g>
+                    <ellipse cx="30" cy="18" rx="9" ry="14" fill="#e8842e"/>
+                    <ellipse cx="18" cy="24" rx="8" ry="12" fill="#f09b3c" transform="rotate(-35 18 24)"/>
+                    <ellipse cx="42" cy="24" rx="8" ry="12" fill="#d9721f" transform="rotate(35 42 24)"/>
+                    <ellipse cx="22" cy="34" rx="7" ry="10" fill="#b85a16" transform="rotate(-15 22 34)"/>
+                    <ellipse cx="38" cy="34" rx="7" ry="10" fill="#c96f2a" transform="rotate(15 38 34)"/>
+                    <circle cx="30" cy="26" r="7" fill="#5a3a10"/>
+                    <path d="M30 40 Q26 90 30 168" stroke="#3a5a20" stroke-width="4" fill="none"/>
+                    <path d="M30 92 Q14 84 10 96 Q22 104 30 96" fill="#2e4a18"/>
+                    <path d="M30 118 Q46 110 50 122 Q38 130 30 122" fill="#3a5a20"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- 资料卡 -->
+        <div class="card">
+            <div class="card-top">
+                <div class="big-avatar">晚</div>
+                <div class="card-info">
+                    <div class="info-line1">
+                        <span class="dot">。</span>
+                        <a class="switch-btn" href="javascript:void(0)">切换账号</a>
+                    </div>
+                    <div class="sign">✎ 编辑个签，展示我的独特态度。</div>
+                    <div class="mood">🌙🌙🌙⭐⭐</div>
+                </div>
+            </div>
+            <div class="tag-row">
+                <a class="add-tag" href="javascript:void(0)">＋ 添加标签</a>
+            </div>
+            <div class="card-foot">
+                <span class="foot-stat muted">🔔 通知</span>
+                <span class="foot-divider"></span>
+                <span class="foot-stat">👍 68</span>
+                <a class="qiushow-btn" href="javascript:void(0)">📷 创建QQ秀</a>
+            </div>
+        </div>
+
+        <!-- 功能菜单 -->
+        <div class="menu">
+            <a class="menu-item" href="javascript:void(0)">
+                <span class="menu-ico">🖼️</span>相册
+                <span class="arrow">›</span>
+            </a>
+            <a class="menu-item" href="javascript:void(0)">
+                <span class="menu-ico">⭐</span>收藏
+                <span class="arrow">›</span>
+            </a>
+            <a class="menu-item" href="javascript:void(0)">
+                <span class="menu-ico">📁</span>文件
+                <span class="arrow">›</span>
+            </a>
+            <a class="menu-item" href="javascript:void(0)">
+                <span class="menu-ico">💳</span>钱包
+                <span class="arrow">›</span>
+            </a>
+            <a class="menu-item" href="javascript:void(0)">
+                <span class="menu-ico">🧧</span>会员中心
+                <span class="menu-extra">
+                    <span class="txt">会员26周年庆</span>
+                    <span class="mini-badge">🎁<span class="red-dot"></span></span>
+                </span>
+                <span class="arrow">›</span>
+            </a>
+            <a class="menu-item" href="javascript:void(0)">
+                <span class="menu-ico">👕</span>个性装扮
+                <span class="menu-extra">
+                    <span class="txt">布偶猫Mikoo</span>
+                    <span class="mini-badge">🐱<span class="red-dot"></span></span>
+                </span>
+                <span class="arrow">›</span>
+            </a>
+        </div>
+
+        <!-- 底部快捷栏 -->
+        <div class="quick-bar">
+            <a class="quick-item" href="settings.html"><i class="qi">⚙️</i>设置</a>
+            <a class="quick-item" href="javascript:void(0)"><i class="qi">☀️</i>日间</a>
+            <a class="quick-item" href="javascript:void(0)"><i class="qi">⛅</i>地天气</a>
+        </div>
+        <div class="home-bar"></div>
+    </div>
+</body>
+</html>

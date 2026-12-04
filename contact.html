@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系人</title>
+    <!-- 引入阿里字体图标 -->
+    <link rel="stylesheet" href="./iconfont.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+        }
+        body {
+            background-color: #111111;
+            color: #ffffff;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .header {
+            background: #222428;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: #555;
+        }
+        .user-info .name {
+            font-size: 16px;
+        }
+        .header-add {
+            margin-left: auto;
+            font-size: 24px;
+        }
+        .search {
+            background: #33363b;
+            margin: 8px 16px;
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: #aaa;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .content {
+            height: calc(100vh - 170px);
+            overflow-y: auto;
+        }
+        .contact-top-item {
+            padding: 18px 20px;
+            border-bottom: 1px solid #292929;
+            display: flex;
+            justify-content: space-between;
+        }
+        .sub-tab {
+            display: flex;
+            background-color: #222428;
+        }
+        .sub-tab div {
+            padding:12px 14px;
+            color:#aaa;
+        }
+        .sub-tab div.active{
+            color:#fff;
+            border-bottom:2px solid #4096ff;
+        }
+        .group-line{
+            padding:16px 20px;
+            display:flex;
+            justify-content:space-between;
+        }
+        /* 底部导航 */
+        .tabbar {
+            display: flex;
+            background: #222428;
+            height: 70px;
+        }
+        .tab-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            text-decoration: none;
+        }
+        .tab-item.active {
+            color: #4096ff;
+        }
+        .tab-icon {
+            font-family: "iconfont" !important;
+            font-size: 24px;
+            margin-bottom: 4px;
+            font-style: normal;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="avatar"></div>
+        <div class="user-info">
+            <div class="name">晚叙</div>
+        </div>
+        <div class="header-add">👥+</div>
+    </div>
+    <div class="search">
+        <span>🔍</span>
+        <span>搜索</span>
+    </div>
+    <div class="content">
+        <div class="contact-top-item">
+            <span>新朋友</span>
+            <span>></span>
+        </div>
+        <div class="contact-top-item">
+            <span>群通知</span>
+            <span>></span>
+        </div>
+        <div class="sub-tab">
+            <div class="active">分组</div>
+            <div>好友</div>
+            <div>群聊</div>
+            <div>频道</div>
+            <div>机器人</div>
+            <div>设备</div>
+        </div>
+        <div class="group-line">
+            <span>▶ 特别关心</span>
+            <span>0/1</span>
+        </div>
+        <div class="group-line">
+            <span>▶ 我的好友</span>
+            <span>6/8</span>
+        </div>
+        <div class="group-line">
+            <span>▶ 女的</span>
+            <span>1/2</span>
+        </div>
+        <div class="group-line">
+            <span>▶ 男的</span>
+            <span>1/2</span>
+        </div>
+    </div>
+    <div class="tabbar">
+        <a href="message.html" class="tab-item">
+            <div class="tab-icon icon-a-xiaoxixiaoxiguanli"></div>
+            <span>消息</span>
+        </a>
+        <a href="contact.html" class="tab-item active">
+            <div class="tab-icon icon-lianxiren"></div>
+            <span>联系人</span>
+        </a>
+        <a href="dynamic.html" class="tab-item">
+            <div class="tab-icon icon-dongtai"></div>
+            <span>动态</span>
+        </a>
+    </div>
+</body>
+</html>

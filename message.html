@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>消息</title>
+    <!-- 引入阿里iconfont字体图标文件，iconfont.css放在同一文件夹 -->
+    <link rel="stylesheet" href="./iconfont.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+        }
+        body {
+            background-color: #111111;
+            color: #ffffff;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .header {
+            background: #222428;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: #555;
+        }
+        .user-info .name {
+            font-size: 16px;
+        }
+        .user-info .status {
+            font-size: 14px;
+            color: #88dd88;
+        }
+        .header-add {
+            margin-left: auto;
+            font-size: 28px;
+        }
+        .search {
+            background: #33363b;
+            margin: 8px 16px;
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: #aaa;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .main-content {
+            height: calc(100vh - 170px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .penguin {
+            width: 160px;
+            opacity: 0.25;
+        }
+        /* 底部导航 */
+        .tabbar {
+            display: flex;
+            background: #222428;
+            height: 70px;
+        }
+        .tab-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            text-decoration: none;
+        }
+        .tab-item.active {
+            color: #4096ff;
+        }
+        /* ========== 关键：iconfont字体配置 ========== */
+        .tab-icon {
+            font-family: "iconfont" !important;
+            font-size: 24px;
+            margin-bottom: 4px;
+            font-style: normal;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* ========== 加号弹出菜单 ========== */
+        .add-mask {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+        }
+        .add-mask.show {
+            display: block;
+        }
+        .add-panel {
+            position: absolute;
+            top: 62px;
+            right: 14px;
+            width: 176px;
+            background: #2c2e33;
+            border-radius: 12px;
+            padding: 6px 0;
+            box-shadow: 0 8px 24px rgba(0,0,0,.5);
+            transform-origin: top right;
+            transition: transform .25s ease, opacity .25s ease;
+        }
+        .add-mask.show .add-panel {
+            animation: addPop .25s ease both;
+        }
+        @keyframes addPop {
+            from { transform: scale(.85); opacity: 0; }
+            to   { transform: scale(1); opacity: 1; }
+        }
+        /* 小三角 */
+        .add-panel::before {
+            content: "";
+            position: absolute;
+            top: -6px;
+            right: 16px;
+            width: 12px;
+            height: 12px;
+            background: #2c2e33;
+            transform: rotate(45deg);
+            border-radius: 2px;
+        }
+        .add-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 18px;
+            color: #e8eaee;
+            font-size: 15px;
+            text-decoration: none;
+            transition: background .2s ease;
+        }
+        .add-item:active {
+            background: #3a3d43;
+        }
+        .add-item .add-ico {
+            width: 26px;
+            text-align: center;
+            font-size: 17px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="profile.html" class="avatar" style="display:block;cursor:pointer;"></a>
+        <div class="user-info">
+            <div class="name">晚叙</div>
+            <div class="status">在线 - 5G</div>
+        </div>
+        <div class="header-add" id="addBtn">+</div>
+    </div>
+    <!-- 加号弹出菜单（点击右上角 + 显示） -->
+    <div class="add-mask" id="addMask">
+        <div class="add-panel">
+            <a class="add-item" href="javascript:void(0)"><span class="add-ico">💬</span>创建群聊</a>
+            <a class="add-item" href="javascript:void(0)"><span class="add-ico">#️⃣</span>创建频道</a>
+            <a class="add-item" href="javascript:void(0)"><span class="add-ico">👤</span>加好友/群</a>
+            <a class="add-item" href="javascript:void(0)"><span class="add-ico">⛶</span>扫一扫</a>
+            <a class="add-item" href="javascript:void(0)"><span class="add-ico">📂</span>传文件</a>
+            <a class="add-item" href="javascript:void(0)"><span class="add-ico">¥</span>收付款</a>
+        </div>
+    </div>
+    <div class="search">
+        <span>🔍</span>
+        <span>搜索</span>
+    </div>
+    <div class="main-content">
+        <div class="penguin">🐧</div>
+    </div>
+  <div class="tabbar">
+  <a href="message.html" class="tab-item active">
+    <div class="tab-icon icon-a-xiaoxixiaoxiguanli"></div>
+    <span>消息</span>
+  </a>
+  <a href="contact.html" class="tab-item">
+    <div class="tab-icon icon-lianxiren"></div>
+    <span>联系人</span>
+  </a>
+  <a href="dynamic.html" class="tab-item">
+    <div class="tab-icon icon-dongtai"></div>
+    <span>动态</span>
+  </a>
+</div>
+<script>
+    // 点击右上角加号：显示/隐藏弹出菜单；点击遮罩任意位置关闭
+    var addBtn = document.getElementById('addBtn');
+    var addMask = document.getElementById('addMask');
+    addBtn.addEventListener('click', function () {
+        addMask.classList.toggle('show');
+    });
+    addMask.addEventListener('click', function () {
+        addMask.classList.remove('show');
+    });
+    // 点击菜单项后也关闭菜单（stopPropagation 防止冒泡触发遮罩关闭前先跳转）
+    document.querySelectorAll('.add-item').forEach(function (item) {
+        item.addEventListener('click', function () {
+            addMask.classList.remove('show');
+        });
+    });
+</script>
+</body>
+</html>

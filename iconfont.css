@@ -1,0 +1,28 @@
+/* 姓名：zyt | 学号：118 | 时间：2026-12-02 | 大模型：GLM-5.3-Flash（iconfont 阿里图标库本地字体文件） */
+@font-face {
+  font-family: "iconfont"; /* Project id 5247239 */
+  src: url('iconfont.woff2?t=1793009942012') format('woff2'),
+       url('iconfont.woff?t=1793009942012') format('woff'),
+       url('iconfont.ttf?t=1793009942012') format('truetype');
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  font-size: 16px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-dongtai:before {
+  content: "\e6a7";
+}
+
+.icon-lianxiren:before {
+  content: "\e633";
+}
+
+.icon-a-xiaoxixiaoxiguanli:before {
+  content: "\e6ed";
+}
+

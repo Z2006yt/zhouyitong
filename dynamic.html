@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动态</title>
+    <!-- 引入阿里字体图标 -->
+    <link rel="stylesheet" href="./iconfont.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+        }
+        body {
+            background-color: #111111;
+            color: #ffffff;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .header {
+            background: #222428;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: #555;
+        }
+        .user-info .name {
+            font-size: 16px;
+        }
+        .header-add {
+            margin-left: auto;
+            font-size: 24px;
+        }
+        .search {
+            background: #33363b;
+            margin: 8px 16px;
+            border-radius: 12px;
+            padding: 12px 16px;
+            color: #aaa;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .content {
+            height: calc(100vh - 170px);
+            overflow-y: auto;
+        }
+        .dynamic-item{
+            padding:18px 20px;
+            border-bottom:1px solid #292929;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+        .dynamic-item span:first-child{
+            display:flex;
+            gap:10px;
+            align-items:center;
+        }
+        /* 底部导航 */
+        .tabbar {
+            display: flex;
+            background: #222428;
+            height: 70px;
+        }
+        .tab-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            text-decoration: none;
+        }
+        .tab-item.active {
+            color: #4096ff;
+        }
+        .tab-icon {
+            font-family: "iconfont" !important;
+            font-size: 24px;
+            margin-bottom: 4px;
+            font-style: normal;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="avatar"></div>
+        <div class="user-info">
+            <div class="name">晚叙</div>
+        </div>
+        <div class="header-add">▦</div>
+    </div>
+    <div class="search">
+        <span>🔍</span>
+        <span>搜索</span>
+    </div>
+    <div class="content">
+        <div class="dynamic-item">
+            <span><span>⭐</span>空间动态</span>
+            <span>></span>
+        </div>
+        <div class="dynamic-item">
+            <span><span>✨</span>脑洞秀</span>
+            <span>></span>
+        </div>
+        <div class="dynamic-item">
+            <span><span>🌿</span>QQ经典农场</span>
+            <span>></span>
+        </div>
+        <div class="dynamic-item">
+            <span><span>▶</span>漫剧</span>
+            <span>></span>
+        </div>
+    </div>
+    <div class="tabbar">
+        <a href="message.html" class="tab-item">
+            <div class="tab-icon icon-a-xiaoxixiaoxiguanli"></div>
+            <span>消息</span>
+        </a>
+        <a href="contact.html" class="tab-item">
+            <div class="tab-icon icon-lianxiren"></div>
+            <span>联系人</span>
+        </a>
+        <a href="dynamic.html" class="tab-item active">
+            <div class="tab-icon icon-dongtai"></div>
+            <span>动态</span>
+        </a>
+    </div>
+</body>
+</html>

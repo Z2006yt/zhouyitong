@@ -18,6 +18,12 @@ bin-release/
 # information for Eclipse / Flash Builder.
 
 # Local excludes
+# Node / 本地工具 / 环境文件
+node_modules/
+.env
+*.log
 .trae/
+.uploads/
+.screenshots/
 .trae-html-share-packages/
 9.2/

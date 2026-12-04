@@ -1,0 +1,30 @@
+{
+  "id": "5247239",
+  "name": "四级",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "1149090",
+      "name": "动态",
+      "font_class": "dongtai",
+      "unicode": "e6a7",
+      "unicode_decimal": 59047
+    },
+    {
+      "icon_id": "27052137",
+      "name": "联系人",
+      "font_class": "lianxiren",
+      "unicode": "e633",
+      "unicode_decimal": 58931
+    },
+    {
+      "icon_id": "45191347",
+      "name": "消息 消息管理",
+      "font_class": "a-xiaoxixiaoxiguanli",
+      "unicode": "e6ed",
+      "unicode_decimal": 59117
+    }
+  ]
+}
