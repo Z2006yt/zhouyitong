@@ -25,9 +25,5 @@ node_modules/
 .trae/
 .uploads/
 .screenshots/
-<<<<<<< HEAD
-=======
-*.log
->>>>>>> 74be8b5... chore: 更新.gitignore忽略本地工具目录
 .trae-html-share-packages/
 9.2/
