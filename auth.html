@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<!-- 姓名：周怡彤 | 学号：24002120118 | 时间：2026-12-09 | 大模型：GLM-5.3-Flash -->
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QQ · 登录</title>
+    <link rel="stylesheet" href="./iconfont.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, sans-serif; }
+        body {
+            background-color: #0d0a12;
+            color: #e8eaee;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .zyt-page {
+            height: 100vh;
+            position: relative;
+            background:
+                radial-gradient(60% 42% at 50% 30%, rgba(88, 58, 128, .55) 0%, rgba(46, 30, 66, .28) 45%, transparent 75%),
+                radial-gradient(45% 30% at 50% 55%, rgba(70, 44, 100, .30) 0%, transparent 70%),
+                linear-gradient(180deg, #191023 0%, #120c1a 40%, #0d0a12 100%);
+        }
+        /* 顶部帮助 */
+        .zyt-top {
+            position: absolute;
+            top: 16px;
+            left: 18px;
+            right: 18px;
+            display: flex;
+            align-items: center;
+            z-index: 6;
+        }
+        .zyt-back {
+            font-size: 24px;
+            color: #e8eaee;
+            padding: 2px 10px 4px 0;
+            cursor: pointer;
+            display: none;
+        }
+        .zyt-back.show { display: block; }
+        .zyt-help {
+            margin-left: auto;
+            color: #b9b3c6;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        /* 视图切换 */
+        .zyt-view {
+            position: absolute;
+            inset: 0;
+            padding: 64px 26px 120px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: zytViewIn .35s ease both;
+        }
+        .zyt-view.active { display: flex; }
+        @keyframes zytViewIn {
+            from { opacity: 0; transform: translateX(24px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+        /* QQ 渐变 logo */
+        .zyt-logo {
+            font-size: 46px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #6aa6ff, #8f7bff 55%, #b47fe6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 26px 0 8px;
+        }
+        /* 头像 */
+        .zyt-avatar {
+            width: 118px;
+            height: 118px;
+            border-radius: 50%;
+            margin-top: 46px;
+            background: linear-gradient(135deg, #4a4e57, #23252b);
+            border: 3px solid rgba(255,255,255,.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 44px;
+            color: #d8dbe2;
+            box-shadow: 0 10px 40px rgba(0,0,0,.5);
+        }
+        .zyt-dot { margin-top: 26px; color: #8a8496; font-size: 16px; }
+        .zyt-switch {
+            margin-top: 14px;
+            color: #7aa7f0;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        /* 大手机号 */
+        .zyt-phone {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-top: 52px;
+        }
+        .zyt-sub {
+            margin-top: 16px;
+            color: #8a8496;
+            font-size: 14px;
+        }
+        /* 表单 */
+        .zyt-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin: 40px 0 10px;
+        }
+        .zyt-form { width: 100%; max-width: 360px; margin-top: 26px; }
+        .zyt-input {
+            width: 100%;
+            background: rgba(58, 50, 66, .55);
+            border: 1px solid transparent;
+            border-radius: 14px;
+            padding: 16px 18px;
+            color: #e8eaee;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            margin-bottom: 16px;
+            transition: border .25s ease, background .25s ease;
+        }
+        .zyt-input::placeholder { color: #8a8496; }
+        .zyt-input:focus { border-color: #6aa6ff; background: rgba(66, 57, 76, .65); }
+        .zyt-input.err { border-color: #e5636f; }
+        .zyt-tip { color: #e5636f; font-size: 12px; margin: -10px 0 12px; text-align: left; padding-left: 8px; display: none; }
+        .zyt-link-left { color: #7aa7f0; font-size: 14px; align-self: flex-start; margin-top: 2px; cursor: pointer; }
+        /* 按钮 */
+        .zyt-btn {
+            width: 100%;
+            max-width: 360px;
+            border: none;
+            border-radius: 26px;
+            padding: 15px 0;
+            font-size: 17px;
+            color: #fff;
+            background: linear-gradient(90deg, #3f8cff, #3f7bff);
+            cursor: pointer;
+            margin-top: 30px;
+            transition: opacity .3s ease, transform .3s ease;
+        }
+        .zyt-btn:active { opacity: .85; transform: scale(.98); }
+        .zyt-btn.ghost {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,.55);
+            margin-top: 14px;
+        }
+        /* 协议 */
+        .zyt-agree-row {
+            margin-top: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #b9b3c6;
+            cursor: pointer;
+        }
+        .zyt-agree-row.center { justify-content: center; }
+        .zyt-radio {
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            border: 1.5px solid #6f6a7e;
+            flex-shrink: 0;
+            position: relative;
+            transition: all .25s ease;
+        }
+        .zyt-agree-row.on .zyt-radio { border-color: #3f8cff; background: #3f8cff; }
+        .zyt-agree-row.on .zyt-radio::after {
+            content: "";
+            position: absolute;
+            left: 5px; top: 2px;
+            width: 4px; height: 8px;
+            border: solid #fff;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+        .zyt-agree-row a { color: #7aa7f0; text-decoration: none; }
+        /* 底部三个圆形入口 */
+        .zyt-bottom {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 34px;
+            display: flex;
+            justify-content: space-evenly;
+            z-index: 5;
+        }
+        .zyt-circle-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            color: #e8eaee;
+        }
+        .zyt-circle {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background .25s ease, transform .25s ease;
+        }
+        .zyt-circle-item:active .zyt-circle { background: rgba(255,255,255,.1); transform: scale(.94); }
+        .zyt-circle svg { width: 24px; height: 24px; stroke: #e8eaee; }
+        .zyt-circle-label { font-size: 13px; color: #c9c4d4; }
+        /* 其他登录方式弹层 */
+        .zyt-mask {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.6);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .3s ease, visibility .3s ease;
+            z-index: 20;
+        }
+        .zyt-mask.show { opacity: 1; visibility: visible; }
+        .zyt-sheet {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #232028;
+            border-radius: 22px 22px 0 0;
+            padding: 18px 20px 46px;
+            transform: translateY(100%);
+            transition: transform .35s ease;
+            z-index: 21;
+        }
+        .zyt-sheet.show { transform: translateY(0); }
+        .zyt-sheet-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #3a3542;
+            color: #c9c4d4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .zyt-sheet-title { font-size: 21px; font-weight: 600; margin: 16px 0 14px; }
+        .zyt-sheet-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: #2d2933;
+            border-radius: 14px;
+            padding: 16px 18px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background .25s ease;
+        }
+        .zyt-sheet-row:active { background: #37313f; }
+        .zyt-sheet-row + .zyt-sheet-row { margin-top: 12px; }
+        .zyt-sheet-ico {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #3a3542;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .zyt-sheet-ico svg { width: 20px; height: 20px; stroke: #e8eaee; }
+        .zyt-sheet-arrow { margin-left: auto; color: #8a8496; }
+        /* Toast */
+        .zyt-toast {
+            position: fixed;
+            left: 50%;
+            top: 12%;
+            transform: translateX(-50%) translateY(-16px);
+            background: rgba(40, 36, 48, .95);
+            color: #e8eaee;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 12px;
+            padding: 12px 20px;
+            font-size: 14px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all .3s ease;
+            z-index: 50;
+            max-width: 80vw;
+        }
+        .zyt-toast.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+        .zyt-toast.err { border-color: rgba(229, 99, 111, .5); }
+        /* Home 条 */
+        .zyt-home-bar {
+            position: fixed;
+            left: 50%;
+            bottom: 8px;
+            transform: translateX(-50%);
+            width: 130px;
+            height: 5px;
+            border-radius: 3px;
+            background: rgba(255,255,255,.85);
+            z-index: 30;
+        }
+    </style>
+</head>
+<body>
+    <div class="zyt-page">
+        <!-- 顶部：返回 / 帮助 -->
+        <div class="zyt-top">
+            <span class="zyt-back" id="zytBack">‹</span>
+            <span class="zyt-help" id="zytHelp">帮助</span>
+        </div>
+
+        <!-- 视图1：一键登录欢迎页 -->
+        <div class="zyt-view active" id="zytViewWelcome">
+            <div class="zyt-logo">QQ</div>
+            <div class="zyt-avatar">晚</div>
+            <div class="zyt-dot">。</div>
+            <div class="zyt-switch" id="zytSwitchAccount">切换账号</div>
+            <button class="zyt-btn" id="zytQuickLogin">一键登录</button>
+            <div class="zyt-agree-row center"><span class="zyt-radio"></span><span>已阅读并同意<a>服务协议</a>和<a>隐私政策</a></span></div>
+        </div>
+
+        <!-- 视图2：账号密码登录 -->
+        <div class="zyt-view" id="zytViewPwd">
+            <div class="zyt-title">账号密码登录</div>
+            <div class="zyt-form">
+                <input class="zyt-input" id="zytAccount" type="text" placeholder="输入QQ号/QID/邮箱">
+                <div class="zyt-tip" id="zytAccountTip">请输入账号</div>
+                <input class="zyt-input" id="zytPwd" type="password" placeholder="输入QQ密码">
+                <div class="zyt-tip" id="zytPwdTip">密码为6-20位</div>
+            </div>
+            <div class="zyt-link-left" id="zytForgot">找回密码</div>
+            <button class="zyt-btn" id="zytLoginBtn">登录</button>
+            <div class="zyt-agree-row center"><span class="zyt-radio"></span><span>已阅读并同意<a>服务协议</a>和<a>隐私政策</a></span></div>
+        </div>
+
+        <!-- 视图3：手机号验证 -->
+        <div class="zyt-view" id="zytViewPhone">
+            <div class="zyt-logo">QQ</div>
+            <div class="zyt-phone" id="zytPhoneMasked">+86 159******58</div>
+            <div class="zyt-sub">该手机号认证服务由中国移动提供</div>
+            <button class="zyt-btn" id="zytPhoneLogin">一键登录</button>
+            <button class="zyt-btn ghost" id="zytOtherPhone">其他手机号登录</button>
+            <div class="zyt-agree-row center"><span class="zyt-radio"></span><span>已阅读并同意<a>服务协议</a>和<a>隐私政策</a><br>以及<a>中国移动认证服务条款</a></span></div>
+        </div>
+
+        <!-- 视图4：注册账号 -->
+        <div class="zyt-view" id="zytViewRegister">
+            <div class="zyt-title">注册账号</div>
+            <div class="zyt-form">
+                <input class="zyt-input" id="zytRegPhone" type="text" placeholder="输入手机号">
+                <div class="zyt-tip" id="zytRegPhoneTip">请输入正确的手机号</div>
+                <input class="zyt-input" id="zytRegNick" type="text" placeholder="设置昵称（2-12位）">
+                <div class="zyt-tip" id="zytRegNickTip">昵称为2-12位字符</div>
+                <input class="zyt-input" id="zytRegPwd" type="password" placeholder="设置密码（6-20位）">
+                <div class="zyt-tip" id="zytRegPwdTip">密码为6-20位</div>
+                <input class="zyt-input" id="zytRegPwd2" type="password" placeholder="确认密码">
+                <div class="zyt-tip" id="zytRegPwd2Tip">两次密码不一致</div>
+            </div>
+            <button class="zyt-btn" id="zytRegBtn">注册</button>
+            <div class="zyt-agree-row center"><span class="zyt-radio"></span><span>已阅读并同意<a>服务协议</a>和<a>隐私政策</a></span></div>
+        </div>
+
+        <!-- 底部三个圆形入口 -->
+        <div class="zyt-bottom">
+            <div class="zyt-circle-item" data-go="pwd">
+                <div class="zyt-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>
+                </div>
+                <span class="zyt-circle-label" data-welcome="账密登录" data-other="手机号登录">账密登录</span>
+            </div>
+            <div class="zyt-circle-item" data-go="sheet">
+                <div class="zyt-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"/><path d="M5.5 19.5c1-3.4 3.6-5.1 6.5-5.1s5.5 1.7 6.5 5.1"/></svg>
+                </div>
+                <span class="zyt-circle-label">其他登录方式</span>
+            </div>
+            <div class="zyt-circle-item" data-go="register">
+                <div class="zyt-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                </div>
+                <span class="zyt-circle-label">注册账号</span>
+            </div>
+        </div>
+
+        <!-- 其他登录方式弹层 -->
+        <div class="zyt-mask" id="zytMask"></div>
+        <div class="zyt-sheet" id="zytSheet">
+            <div class="zyt-sheet-close" id="zytSheetClose">✕</div>
+            <div class="zyt-sheet-title">其他登录方式</div>
+            <div class="zyt-sheet-row" id="zytRowPhone">
+                <span class="zyt-sheet-ico">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.8h2"/></svg>
+                </span>
+                手机号登录
+                <span class="zyt-sheet-arrow">›</span>
+            </div>
+            <div class="zyt-sheet-row" id="zytRowWx">
+                <span class="zyt-sheet-ico">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M9.5 4.5c-3.3 0-6 2.2-6 5 0 1.6.9 3 2.3 3.9l-.6 2.1 2.3-1.2c.6.2 1.3.3 2 .3"/><path d="M20.5 14.6c0-2.4-2.3-4.3-5.1-4.3s-5.1 1.9-5.1 4.3 2.3 4.3 5.1 4.3c.6 0 1.2-.1 1.7-.3l2 1-.5-1.8c1.2-.8 1.9-2 1.9-3.2z"/></svg>
+                </span>
+                微信登录QQ
+                <span class="zyt-sheet-arrow">›</span>
+            </div>
+        </div>
+
+        <div class="zyt-toast" id="zytToast"></div>
+        <div class="zyt-home-bar"></div>
+    </div>
+
+    <script src="./js/zyt_auth.js"></script>
+</body>
+</html>

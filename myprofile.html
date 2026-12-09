@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>个人主页</title>
-    <link rel="stylesheet" href="./iconfont.css">
+    <!-- 你最新的阿里iconfont在线链接 -->
+    <link rel="stylesheet" href="https://at.alicdn.com/t/c/font_5247239_6kxnktmebtg.css">
     <style>
         * {
             margin: 0;
@@ -21,6 +22,13 @@
             height: 100vh;
             overflow-y: auto;
             position: relative;
+        }
+        /* ========== 图标基础样式 ========== */
+        .iconfont {
+            font-size: inherit;
+            color: inherit;
+            font-style: normal;
+            line-height: 1;
         }
         /* ========== 顶部背景（与个人资料页同款日落烟花） ========== */
         .bg {
@@ -93,6 +101,7 @@
             transition: background .2s ease;
         }
         .round-btn:active { background: rgba(60,60,64,.8); }
+        .round-btn .iconfont { font-size: 17px; }
         /* ========== 资料卡 ========== */
         .card {
             position: relative;
@@ -131,7 +140,9 @@
             padding: 5px 12px;
             font-size: 13px;
             color: #e8eaee;
+            text-decoration: none;
         }
+        .status-pill .iconfont { font-size: 14px; }
         .qq-line {
             margin-top: 10px;
             display: flex;
@@ -160,6 +171,7 @@
             color: #e8eaee;
             padding-top: 4px;
         }
+        .like-col .iconfont { font-size: 19px; }
         .like-col .num { font-size: 12px; color: #8a8f98; }
         /* 卡内行 */
         .card-row {
@@ -182,7 +194,12 @@
         }
         .card-row .arrow { margin-left: auto; color: #5a5f68; font-size: 15px; }
         .sign-text { color: #cfd3da; }
-        .mood { font-size: 17px; letter-spacing: 4px; }
+        .mood {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .mood .iconfont { font-size: 18px; }
         .vip-pill {
             background: linear-gradient(90deg,#3a2c14,#57401c);
             color: #ffb84d;
@@ -198,7 +215,12 @@
             padding: 1px 9px;
             font-size: 11px;
         }
-        .medals { font-size: 18px; letter-spacing: 3px; overflow: hidden; white-space: nowrap; }
+        .medals {
+            font-size: 18px;
+            letter-spacing: 3px;
+            overflow: hidden;
+            white-space: nowrap;
+        }
         /* ========== 完成度 / QQ空间 ========== */
         .sub-card {
             background: #1b1b1e;
@@ -211,7 +233,8 @@
             font-size: 15px;
             color: #e8eaee;
         }
-        .sub-card .sc-ico { font-size: 20px; }
+        .sub-card .sc-ico { font-size: 20px; display: inline-flex; }
+        .sub-card .sc-ico .iconfont { font-size: 20px; }
         .sub-card .right {
             margin-left: auto;
             color: #8a8f98;
@@ -261,9 +284,15 @@
             <div class="top-bar">
                 <a class="round-btn" href="profile.html">‹</a>
                 <div class="right">
-                    <a class="round-btn" href="javascript:void(0)">⠿</a>
-                    <a class="round-btn" href="javascript:void(0)">🔔</a>
-                    <a class="round-btn" href="settings.html">⚙️</a>
+                    <a class="round-btn" href="javascript:void(0)">
+                        <i class="iconfont icon-erweima"></i>
+                    </a>
+                    <a class="round-btn" href="javascript:void(0)">
+                        <i class="iconfont icon-tongzhi"></i>
+                    </a>
+                    <a class="round-btn" href="settings.html">
+                        <i class="iconfont icon-shezhi"></i>
+                    </a>
                 </div>
             </div>
             <svg class="flower" viewBox="0 0 60 175" xmlns="http://www.w3.org/2000/svg">
@@ -288,7 +317,9 @@
                 <div class="card-info">
                     <div class="info-line1">
                         <span class="dot">。</span>
-                        <a class="status-pill" href="javascript:void(0)">😊 状态</a>
+                        <a class="status-pill" href="javascript:void(0)">
+                            <i class="iconfont icon-face-smile-plus"></i>状态
+                        </a>
                     </div>
                     <div class="qq-line">
                         QQ: 3563918393
@@ -296,7 +327,7 @@
                     </div>
                 </div>
                 <div class="like-col">
-                    <span>👍</span>
+                    <i class="iconfont icon-dianzan"></i>
                     <span class="num">66</span>
                 </div>
             </div>
@@ -306,7 +337,13 @@
                 <span class="arrow">›</span>
             </div>
             <div class="card-row">
-                <span class="mood">🌙🌙🌙⭐⭐</span>
+                <span class="mood">
+                    <i class="iconfont icon-yueliang"></i>
+                    <i class="iconfont icon-yueliang"></i>
+                    <i class="iconfont icon-yueliang"></i>
+                    <i class="iconfont icon-xingxing"></i>
+                    <i class="iconfont icon-xingxing"></i>
+                </span>
                 <span class="vip-pill">VIP</span>
                 <span class="hot-pill">🔥646</span>
                 <span class="hot-pill">🧊极寒</span>
@@ -320,13 +357,13 @@
 
         <!-- 资料完成度 -->
         <div class="sub-card">
-            <span class="sc-ico">📄</span>资料完成度90%
+            <span class="sc-ico"><i class="iconfont icon-ziliao"></i></span>资料完成度90%
             <span class="right">去完善 ›</span>
         </div>
 
         <!-- QQ空间 -->
         <div class="sub-card">
-            <span class="sc-ico">⭐</span>QQ空间
+            <span class="sc-ico"><i class="iconfont icon-qqkongjian"></i></span>QQ空间
             <span class="right hot">分享新鲜事 ›</span>
         </div>
 
@@ -342,3 +379,4 @@
     </div>
 </body>
 </html>
+

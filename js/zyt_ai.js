@@ -56,7 +56,7 @@
     if (!text || zytSending) return;
     if (!zytGetToken()) {
       zytToast('请先登录后再使用AI助手', 'err');
-      setTimeout(function () { location.href = 'login.html?from=ai.html'; }, 800);
+      setTimeout(function () { location.href = 'auth.html?from=ai.html'; }, 800);
       return;
     }
     inputEl.value = '';

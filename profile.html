@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>个人资料</title>
-    <link rel="stylesheet" href="./iconfont.css">
+    <!-- 使用你真实的阿里iconfont在线链接 -->
+    <link rel="stylesheet" href="https://at.alicdn.com/t/c/font_5247239_najov4s46jl.css">
     <style>
         * {
             margin: 0;
@@ -21,6 +22,12 @@
             height: 100vh;
             overflow-y: auto;
             position: relative;
+        }
+        .iconfont {
+            font-size: inherit;
+            color: inherit;
+            font-style: normal;
+            line-height: 1;
         }
         /* ========== 顶部背景（日落烟花场景，纯CSS绘制） ========== */
         .bg {
@@ -98,6 +105,7 @@
             transition: background .2s ease;
         }
         .pill:active { background: rgba(60,60,64,.8); }
+        .pill .iconfont { font-size: 16px; }
         .top-bar .right { margin-left: auto; display: flex; gap: 10px; }
         .close-btn {
             width: 36px;
@@ -200,6 +208,7 @@
             font-size: 14px;
             color: #cfd3da;
         }
+        .foot-stat .iconfont { font-size: 15px; }
         .foot-stat.muted { color: #8a8f98; }
         .foot-divider {
             width: 1px;
@@ -235,7 +244,13 @@
             transition: background .2s ease;
         }
         .menu-item:active { background: #1c1e23; }
-        .menu-ico { font-size: 21px; width: 26px; text-align: center; flex-shrink: 0; }
+        .menu-ico {
+            font-size: 21px;
+            width: 26px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .menu-ico .iconfont { font-size: 21px; }
         .menu-item .arrow {
             margin-left: auto;
             color: #5a5f68;
@@ -285,7 +300,13 @@
             transition: color .2s ease;
         }
         .quick-item:active { color: #4096ff; }
-        .quick-item .qi { font-size: 22px; font-style: normal; }
+        .quick-item .qi {
+            font-size: 22px;
+            font-style: normal;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
         .home-bar {
             width: 130px;
             height: 5px;
@@ -300,9 +321,13 @@
         <!-- 顶部背景与按钮 -->
         <div class="bg">
             <div class="top-bar">
-                <a class="pill" href="javascript:void(0)">🗓️ 打卡</a>
+                <a class="pill" href="javascript:void(0)">
+                    <i class="iconfont icon-daka"></i>打卡
+                </a>
                 <div class="right">
-                    <a class="pill" href="javascript:void(0)">😊 状态</a>
+                    <a class="pill" href="javascript:void(0)">
+                        <i class="iconfont icon-face-smile-plus"></i>状态
+                    </a>
                     <a class="close-btn" href="message.html">✕</a>
                 </div>
             </div>
@@ -339,9 +364,13 @@
                 <a class="add-tag" href="javascript:void(0)">＋ 添加标签</a>
             </div>
             <div class="card-foot">
-                <span class="foot-stat muted">🔔 通知</span>
+                <span class="foot-stat muted">
+                    <i class="iconfont icon-tongzhi"></i>通知
+                </span>
                 <span class="foot-divider"></span>
-                <span class="foot-stat">👍 68</span>
+                <span class="foot-stat">
+                    <i class="iconfont icon-dianzan"></i>68
+                </span>
                 <a class="qiushow-btn" href="javascript:void(0)">📷 创建QQ秀</a>
             </div>
         </div>
@@ -349,23 +378,23 @@
         <!-- 功能菜单 -->
         <div class="menu">
             <a class="menu-item" href="javascript:void(0)">
-                <span class="menu-ico">🖼️</span>相册
+                <span class="menu-ico"><i class="iconfont icon-xiangce"></i></span>相册
                 <span class="arrow">›</span>
             </a>
             <a class="menu-item" href="javascript:void(0)">
-                <span class="menu-ico">⭐</span>收藏
+                <span class="menu-ico"><i class="iconfont icon-shoucang"></i></span>收藏
                 <span class="arrow">›</span>
             </a>
             <a class="menu-item" href="javascript:void(0)">
-                <span class="menu-ico">📁</span>文件
+                <span class="menu-ico"><i class="iconfont icon-wenjian"></i></span>文件
                 <span class="arrow">›</span>
             </a>
             <a class="menu-item" href="javascript:void(0)">
-                <span class="menu-ico">💳</span>钱包
+                <span class="menu-ico"><i class="iconfont icon-qianbao"></i></span>钱包
                 <span class="arrow">›</span>
             </a>
             <a class="menu-item" href="javascript:void(0)">
-                <span class="menu-ico">🧧</span>会员中心
+                <span class="menu-ico"><i class="iconfont icon-qq"></i></span>会员中心
                 <span class="menu-extra">
                     <span class="txt">会员26周年庆</span>
                     <span class="mini-badge">🎁<span class="red-dot"></span></span>
@@ -373,7 +402,7 @@
                 <span class="arrow">›</span>
             </a>
             <a class="menu-item" href="javascript:void(0)">
-                <span class="menu-ico">👕</span>个性装扮
+                <span class="menu-ico"><i class="iconfont icon-gexingzhuangban"></i></span>个性装扮
                 <span class="menu-extra">
                     <span class="txt">布偶猫Mikoo</span>
                     <span class="mini-badge">🐱<span class="red-dot"></span></span>
@@ -384,11 +413,17 @@
 
         <!-- 底部快捷栏 -->
         <div class="quick-bar">
-            <a class="quick-item" href="settings.html"><i class="qi">⚙️</i>设置</a>
-            <a class="quick-item" href="javascript:void(0)"><i class="qi">☀️</i>日间</a>
-            <a class="quick-item" href="javascript:void(0)"><i class="qi">⛅</i>地天气</a>
+            <a class="quick-item" href="settings.html">
+                <i class="qi iconfont icon-shezhi"></i>设置
+            </a>
+            <a class="quick-item" href="javascript:void(0)">
+                <i class="qi iconfont icon-taiyang"></i>日间
+            </a>
+            <a class="quick-item" href="javascript:void(0)">
+                <i class="qi iconfont icon-liyongqitadanweidianganguaxiandexianlu"></i>当地天气</a>
         </div>
         <div class="home-bar"></div>
     </div>
 </body>
 </html>
+

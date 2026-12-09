@@ -123,7 +123,7 @@ if (!zytCheckAuth()) {
     document.getElementById('zyt-logout').addEventListener('click', function () {
       zytClearToken();
       zytToast('已退出登录', 'ok');
-      setTimeout(function () { location.href = 'login.html'; }, 600);
+      setTimeout(function () { location.href = 'auth.html'; }, 600);
     });
 
     zytLoadOverview();

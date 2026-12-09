@@ -30,7 +30,7 @@ function zytGetUser() {
 /* ---------- 鉴权检查：无 token 跳转登录页 ---------- */
 function zytCheckAuth() {
   if (!zytGetToken()) {
-    location.href = 'login.html';
+    location.href = 'auth.html';
     return false;
   }
   return true;
@@ -39,7 +39,7 @@ function zytCheckAuth() {
 /* ---------- 统一请求封装 ----------
  * zytRequest(path, { method, body })
  * 自动携带 Authorization: Bearer <token>
- * 返回 code===401 时清 token 跳 login.html（页面可设 window.zytNoAuth=true 豁免）
+ * 返回 code===401 时清 token 跳 auth.html（页面可设 window.zytNoAuth=true 豁免）
  */
 async function zytRequest(path, opts) {
   opts = opts || {};
@@ -70,7 +70,7 @@ async function zytRequest(path, opts) {
   if (json && json.code === 401 && !window.zytNoAuth) {
     zytClearToken();
     zytToast('登录已过期，请重新登录', 'err');
-    setTimeout(function () { location.href = 'login.html'; }, 800);
+    setTimeout(function () { location.href = 'auth.html'; }, 800);
     throw new Error('401 未授权');
   }
   return json;
