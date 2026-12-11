@@ -1,4 +1,4 @@
-<!-- 姓名：周怡彤 | 学号：24002120118 | 时间：2026-12-04 | 大模型：GLM-5.3-Flash -->
+<!-- 姓名：周怡彤 | 学号：24002120118 | 时间：2026-12-11 | 大模型：GLM-5.3-Flash -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -9,11 +9,11 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, sans-serif; }
         body { background-color: #111111; color: #ffffff; min-height: 100vh; }
-        .zyt-top { background: #1b1c1e; border-bottom: 1px solid #26282c; padding: 12px 20px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10; }
+        .zyt-top { background: #222428; border-bottom: 1px solid #2e3036; padding: 12px 20px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10; }
         .zyt-top a { color: #ffffff; text-decoration: none; font-size: 20px; }
         .zyt-top-title { font-size: 16px; font-weight: bold; }
         .zyt-top-tag { background: rgba(82,196,26,.15); color: #52c41a; font-size: 12px; border-radius: 6px; padding: 3px 8px; }
-        .zyt-api-line { text-align: center; font-size: 12px; color: #666666; padding: 10px 8px 0; }
+        .zyt-api-line { text-align: center; font-size: 12px; color: #777777; padding: 10px 8px 0; }
         .zyt-main { max-width: 1080px; margin: 0 auto; padding: 14px 20px 40px; }
         .zyt-toolbar { display: flex; gap: 10px; margin-bottom: 14px; }
         .zyt-search { flex: 1; display: flex; gap: 8px; }
@@ -24,14 +24,14 @@
         .zyt-btn:active { transform: scale(.96); }
         .zyt-btn:disabled { opacity: .55; cursor: not-allowed; }
         .zyt-btn-primary { background: linear-gradient(90deg, #52c41a, #237804); color: #ffffff; font-weight: bold; }
-        .zyt-btn-ghost { background: #2a2c31; color: #cccccc; }
-        .zyt-btn-ghost:hover { background: #33363b; }
-        .zyt-table-box { background: #1b1c1e; border: 1px solid #26282c; border-radius: 14px; overflow-x: auto; }
+        .zyt-btn-ghost { background: #33363b; color: #cccccc; }
+        .zyt-btn-ghost:hover { background: #3a3d43; }
+        .zyt-table-box { background: #222428; border: 1px solid #2e3036; border-radius: 10px; overflow-x: auto; }
         .zyt-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-        .zyt-table th { background: #222428; color: #999999; text-align: left; padding: 12px 14px; font-weight: normal; white-space: nowrap; }
-        .zyt-table td { padding: 12px 14px; border-top: 1px solid #26282c; vertical-align: middle; }
+        .zyt-table th { background: #2c2e33; color: #999999; text-align: left; padding: 12px 14px; font-weight: normal; white-space: nowrap; }
+        .zyt-table td { padding: 12px 14px; border-top: 1px solid #2e3036; vertical-align: middle; }
         .zyt-table tbody tr { transition: background .15s; }
-        .zyt-table tbody tr:hover { background: #202227; }
+        .zyt-table tbody tr:hover { background: #2c2e33; }
         .zyt-mini-ava { width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; margin-right: 8px; vertical-align: middle; }
         .zyt-group-tag { border-radius: 6px; padding: 3px 8px; font-size: 12px; background: rgba(64,150,255,.14); color: #69b1ff; }
         .zyt-online { display: inline-flex; align-items: center; gap: 6px; }
@@ -41,12 +41,12 @@
         .zyt-op-btn { background: none; border: none; cursor: pointer; font-size: 13px; padding: 5px 8px; border-radius: 6px; transition: background .2s; }
         .zyt-op-edit { color: #4096ff; } .zyt-op-edit:hover { background: rgba(64,150,255,.14); }
         .zyt-op-del { color: #ff7875; } .zyt-op-del:hover { background: rgba(245,34,45,.14); }
-        .zyt-empty { text-align: center; color: #666666; padding: 40px 0; }
+        .zyt-empty { text-align: center; color: #777777; padding: 40px 0; }
         .zyt-page-bar { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 0 0; font-size: 13px; color: #999999; }
         .zyt-modal-mask { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
         .zyt-modal-mask.show { display: flex; animation: zytFadeIn .2s ease; }
         @keyframes zytFadeIn { from { opacity: 0; } to { opacity: 1; } }
-        .zyt-modal { width: 400px; max-width: 100%; background: #1b1c1e; border: 1px solid #33363b; border-radius: 14px; padding: 22px; animation: zytPopIn .25s ease both; max-height: 90vh; overflow-y: auto; }
+        .zyt-modal { width: 400px; max-width: 100%; background: #222428; border: 1px solid #33363b; border-radius: 10px; padding: 22px; animation: zytPopIn .25s ease both; max-height: 90vh; overflow-y: auto; }
         @keyframes zytPopIn { from { opacity: 0; transform: translateY(20px) scale(.96); } to { opacity: 1; transform: none; } }
         .zyt-modal-title { font-size: 16px; font-weight: bold; margin-bottom: 16px; }
         .zyt-form-item { margin-bottom: 12px; }
@@ -59,7 +59,7 @@
         .zyt-modal-foot { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; }
         .zyt-confirm-mask { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 110; align-items: center; justify-content: center; padding: 16px; }
         .zyt-confirm-mask.show { display: flex; animation: zytFadeIn .2s ease; }
-        .zyt-confirm { width: 320px; max-width: 100%; background: #1b1c1e; border: 1px solid #3d2a2a; border-radius: 14px; padding: 22px; animation: zytPopIn .25s ease both; }
+        .zyt-confirm { width: 320px; max-width: 100%; background: #222428; border: 1px solid #3d2a2a; border-radius: 10px; padding: 22px; animation: zytPopIn .25s ease both; }
         .zyt-confirm-icon { font-size: 30px; text-align: center; margin-bottom: 8px; }
         .zyt-confirm-text { text-align: center; font-size: 14px; color: #cccccc; line-height: 1.6; margin-bottom: 18px; }
         .zyt-confirm-foot { display: flex; gap: 10px; }
