@@ -44,7 +44,7 @@ CREATE TABLE `zyt_dynamics` (
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '发布时间',
   PRIMARY KEY (`id`),
   KEY `zyt_idx_time` (`create_time`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='空间动态表';
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='空间动态表';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -53,7 +53,7 @@ CREATE TABLE `zyt_dynamics` (
 
 LOCK TABLES `zyt_dynamics` WRITE;
 /*!40000 ALTER TABLE `zyt_dynamics` DISABLE KEYS */;
-INSERT INTO `zyt_dynamics` VALUES (1,'晚叙',0,'第一版原型终于跑通了，界面参考了QQ的布局，手感不错～','images/dz1.svg',1,128,18,'2026-11-26 09:30:00'),(2,'苏晚晴',1,'图书馆的秋天，一杯热美式一本书，就是最好的下午。','images/dz2.svg',2,96,12,'2026-11-26 20:10:00'),(3,'陈默',6,'代码合并成功的那一刻，比奶茶还甜。','images/dz3.svg',3,152,23,'2026-11-27 12:00:00'),(4,'江小鱼',3,'摸鱼一天，进度为零，但快乐是真实的。','images/dz4.svg',4,87,9,'2026-11-27 18:45:00'),(5,'林一诺',2,'坚持晨跑第30天，冬天的风都是甜甜的。','images/dz5.svg',5,66,7,'2026-11-28 07:20:00'),(6,'周子安',4,'今晚球局五连胜，手感来了挡都挡不住！','images/dz6.svg',6,143,25,'2026-11-28 21:30:00'),(7,'温言',5,'把上周的错题整理完了，离目标又近了一步。','images/dz1.svg',0,54,6,'2026-11-29 15:12:00'),(8,'陆知行',7,'今天的训练量：卧推80kg×5组，突破自己！','images/dz2.svg',7,178,30,'2026-11-30 19:05:00'),(9,'顾星辞',1,'社团招新结束，认识了好多有趣的新同学。','images/dz3.svg',2,45,5,'2026-12-01 10:40:00'),(10,'白鹿鸣',4,'新画的插画上线了，配色灵感来自今天的晚霞。','images/dz4.svg',3,199,28,'2026-12-01 17:22:00'),(11,'沈北辰',6,'辩论赛拿到最佳辩手，谢谢队友们的神助攻！','images/dz5.svg',4,120,16,'2026-12-01 21:00:00'),(12,'晚叙',0,'数据库重建脚本写完了，一键就能恢复全部测试数据，安心。','images/dz6.svg',5,31,4,'2026-12-01 23:30:00');
+INSERT INTO `zyt_dynamics` VALUES (1,'晚叙',0,'第一版原型终于跑通了，界面参考了QQ的布局，手感不错～','images/dz1.svg',1,128,18,'2026-11-26 09:30:00'),(2,'苏晚晴',1,'图书馆的秋天，一杯热美式一本书，就是最好的下午。','images/dz2.svg',2,96,12,'2026-11-26 20:10:00'),(3,'陈默',6,'代码合并成功的那一刻，比奶茶还甜。','images/dz3.svg',3,152,23,'2026-11-27 12:00:00'),(4,'江小鱼',3,'摸鱼一天，进度为零，但快乐是真实的。','images/dz4.svg',4,87,9,'2026-12-05 14:30:00'),(5,'林一诺',2,'坚持晨跑第30天，冬天的风都是甜甜的。','images/dz5.svg',5,66,7,'2026-12-06 09:15:00'),(6,'周子安',4,'今晚球局五连胜，手感来了挡都挡不住！','images/dz6.svg',6,143,25,'2026-12-06 20:40:00'),(7,'温言',5,'把上周的错题整理完了，离目标又近了一步。','images/dz1.svg',0,54,6,'2026-12-07 11:20:00'),(8,'陆知行',7,'今天的训练量：卧推80kg×5组，突破自己！','images/dz2.svg',7,178,30,'2026-12-08 18:05:00'),(9,'顾星辞',1,'社团招新结束，认识了好多有趣的新同学。','images/dz3.svg',2,45,5,'2026-12-08 21:30:00'),(10,'白鹿鸣',4,'新画的插画上线了，配色灵感来自今天的晚霞。','images/dz4.svg',3,199,28,'2026-12-09 16:00:00'),(11,'沈北辰',6,'辩论赛拿到最佳辩手，谢谢队友们的神助攻！','images/dz5.svg',4,120,16,'2026-12-10 10:25:00'),(12,'晚叙',0,'数据库重建脚本写完了，一键就能恢复全部测试数据，安心。','images/dz6.svg',5,31,4,'2026-12-11 09:40:00');
 /*!40000 ALTER TABLE `zyt_dynamics` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -75,7 +75,7 @@ CREATE TABLE `zyt_friends` (
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '添加时间',
   PRIMARY KEY (`id`),
   KEY `zyt_idx_user` (`user_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='好友表';
+) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='好友表';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -103,7 +103,7 @@ CREATE TABLE `zyt_messages` (
   `send_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '发送时间',
   PRIMARY KEY (`id`),
   KEY `zyt_idx_friend` (`friend_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=39 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='聊天消息表';
+) ENGINE=InnoDB AUTO_INCREMENT=40 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='聊天消息表';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -135,7 +135,7 @@ CREATE TABLE `zyt_users` (
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '注册时间',
   PRIMARY KEY (`id`),
   UNIQUE KEY `zyt_uk_username` (`username`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='用户表';
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='用户表';
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -144,7 +144,7 @@ CREATE TABLE `zyt_users` (
 
 LOCK TABLES `zyt_users` WRITE;
 /*!40000 ALTER TABLE `zyt_users` DISABLE KEYS */;
-INSERT INTO `zyt_users` VALUES (1,'13612345678','e10adc3949ba59abbe56e057f20f883e','晚叙',0,'在线','代码即诗，生活即歌。','admin','2026-09-01 10:00:00'),(2,'13800001111','e10adc3949ba59abbe56e057f20f883e','苏晚晴',1,'在线','把日子过成诗。','user','2026-11-26 09:12:00'),(3,'13911112222','e10adc3949ba59abbe56e057f20f883e','陈默',6,'在线','少说话，多写代码。','user','2026-11-27 14:30:00'),(4,'15022223333','e10adc3949ba59abbe56e057f20f883e','林一诺',2,'隐身','安静地努力。','user','2026-11-28 20:05:00'),(5,'15833334444','e10adc3949ba59abbe56e057f20f883e','江小鱼',3,'在线','摸鱼是门手艺。','user','2026-11-29 08:47:00'),(6,'18644445555','e10adc3949ba59abbe56e057f20f883e','周子安',4,'离开','球场见真章。','user','2026-11-30 19:21:00'),(7,'13755556666','e10adc3949ba59abbe56e057f20f883e','温言',5,'在线','温柔且坚定。','user','2026-12-01 11:38:00'),(8,'18966667777','e10adc3949ba59abbe56e057f20f883e','陆知行',7,'在线','知行合一。','user','2026-12-01 22:10:00');
+INSERT INTO `zyt_users` VALUES (1,'13612345678','e10adc3949ba59abbe56e057f20f883e','晚叙',0,'在线','代码即诗，生活即歌。','admin','2026-09-01 10:00:00'),(2,'13800001111','e10adc3949ba59abbe56e057f20f883e','苏晚晴',1,'在线','把日子过成诗。','user','2026-11-26 09:12:00'),(3,'13911112222','e10adc3949ba59abbe56e057f20f883e','陈默',6,'在线','少说话，多写代码。','user','2026-11-27 14:30:00'),(4,'15022223333','e10adc3949ba59abbe56e057f20f883e','林一诺',2,'隐身','安静地努力。','user','2026-11-28 20:05:00'),(5,'15833334444','e10adc3949ba59abbe56e057f20f883e','江小鱼',3,'在线','摸鱼是门手艺。','user','2026-12-05 10:00:00'),(6,'18644445555','e10adc3949ba59abbe56e057f20f883e','周子安',4,'离开','球场见真章。','user','2026-12-08 15:30:00'),(7,'13755556666','e10adc3949ba59abbe56e057f20f883e','温言',5,'在线','温柔且坚定。','user','2026-12-10 09:20:00'),(8,'18966667777','e10adc3949ba59abbe56e057f20f883e','陆知行',7,'在线','知行合一。','user','2026-12-11 08:15:00');
 /*!40000 ALTER TABLE `zyt_users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -157,4 +157,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-04 16:26:07
+-- Dump completed on 2026-12-11 14:23:15
