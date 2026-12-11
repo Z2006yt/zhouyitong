@@ -1,4 +1,4 @@
-<!-- 姓名：周怡彤 | 学号：24002120118 | 时间：2026-12-04 | 大模型：GLM-5.3-Flash -->
+<!-- 姓名：周怡彤 | 学号：24002120118 | 时间：2026-12-11 | 大模型：GLM-5.3-Flash -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -24,12 +24,17 @@
         .zyt-card { border-radius: 14px; padding: 18px 20px; position: relative; overflow: hidden; transition: transform .2s, box-shadow .2s; animation: zytCardIn .5s ease both; }
         .zyt-card:nth-child(1) { animation-delay: .05s; } .zyt-card:nth-child(2) { animation-delay: .12s; }
         .zyt-card:nth-child(3) { animation-delay: .19s; } .zyt-card:nth-child(4) { animation-delay: .26s; }
+        .zyt-card:nth-child(5) { animation-delay: .33s; } .zyt-card:nth-child(6) { animation-delay: .40s; }
+        .zyt-card:nth-child(7) { animation-delay: .47s; }
         @keyframes zytCardIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
         .zyt-card:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(0,0,0,.45); }
         .zyt-card-blue   { background: linear-gradient(135deg, #1e6fff, #4096ff); }
         .zyt-card-green  { background: linear-gradient(135deg, #237804, #52c41a); }
         .zyt-card-purple { background: linear-gradient(135deg, #531dab, #9254de); }
         .zyt-card-orange { background: linear-gradient(135deg, #d46b08, #fa8c16); }
+        .zyt-card-cyan   { background: linear-gradient(135deg, #08979c, #13c2c2); }
+        .zyt-card-pink   { background: linear-gradient(135deg, #c41d7f, #eb2f96); }
+        .zyt-card-gold   { background: linear-gradient(135deg, #d48806, #faad14); }
         .zyt-card::after { content: ""; position: absolute; right: -22px; top: -22px; width: 90px; height: 90px; border-radius: 50%; background: rgba(255,255,255,.16); }
         .zyt-card-icon { font-size: 26px; }
         .zyt-card-num { font-size: 30px; font-weight: bold; margin-top: 6px; }
@@ -39,10 +44,11 @@
         @media (max-width: 760px) { .zyt-charts { grid-template-columns: 1fr; } }
         .zyt-chart-box { background: #1b1c1e; border: 1px solid #26282c; border-radius: 14px; padding: 14px; animation: zytCardIn .5s ease both; }
         .zyt-chart-box:nth-child(1) { animation-delay: .3s; } .zyt-chart-box:nth-child(2) { animation-delay: .38s; }
+        .zyt-chart-box:nth-child(3) { animation-delay: .46s; grid-column: 1 / -1; }
         .zyt-chart-title { font-size: 14px; color: #cccccc; margin-bottom: 8px; }
         .zyt-chart { width: 100%; height: 280px; }
         /* ===== 管理入口按钮 ===== */
-        .zyt-entries { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+        .zyt-entries { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 16px; }
         @media (max-width: 640px) { .zyt-entries { grid-template-columns: 1fr; } }
         .zyt-entry { background: #1b1c1e; border: 1px solid #26282c; border-radius: 14px; padding: 18px; text-decoration: none; color: #ffffff; display: flex; align-items: center; gap: 12px; transition: border-color .2s, transform .2s, background .2s; }
         .zyt-entry:hover { border-color: #4096ff; background: #202227; transform: translateY(-3px); }
@@ -51,6 +57,8 @@
         .zyt-entry-sub { font-size: 12px; color: #888888; margin-top: 3px; }
         .zyt-entry-arrow { margin-left: auto; color: #666666; transition: color .2s, transform .2s; }
         .zyt-entry:hover .zyt-entry-arrow { color: #4096ff; transform: translateX(4px); }
+        /* ===== AI 统计信息条 ===== */
+        .zyt-ai-info { margin-top: 16px; background: #1b1c1e; border: 1px solid #26282c; border-radius: 12px; padding: 12px 16px; font-size: 13px; color: #999999; text-align: center; animation: zytCardIn .5s ease both; animation-delay: .52s; }
     </style>
 </head>
 <body>
@@ -62,13 +70,16 @@
         </div>
         <button id="zyt-logout" class="zyt-logout">退出登录</button>
     </div>
-    <div class="zyt-api-line">接口：GET /api/admin/stat/overview</div>
+    <div class="zyt-api-line">接口：GET /api/admin/stat/overview · GET /api/admin/stat/ai</div>
     <div class="zyt-main">
         <div class="zyt-cards" id="zyt-cards">
             <div class="zyt-card zyt-card-blue"><div class="zyt-card-icon">👥</div><div class="zyt-card-num" id="zyt-num-users">-</div><div class="zyt-card-label">用户总数</div></div>
             <div class="zyt-card zyt-card-green"><div class="zyt-card-icon">🤝</div><div class="zyt-card-num" id="zyt-num-friends">-</div><div class="zyt-card-label">好友关系数</div></div>
             <div class="zyt-card zyt-card-purple"><div class="zyt-card-icon">📝</div><div class="zyt-card-num" id="zyt-num-dynamics">-</div><div class="zyt-card-label">动态总数</div></div>
             <div class="zyt-card zyt-card-orange"><div class="zyt-card-icon">💬</div><div class="zyt-card-num" id="zyt-num-messages">-</div><div class="zyt-card-label">消息总数</div></div>
+            <div class="zyt-card zyt-card-cyan"><div class="zyt-card-icon">🤖</div><div class="zyt-card-num" id="zyt-num-ai-sessions">-</div><div class="zyt-card-label">AI会话数</div></div>
+            <div class="zyt-card zyt-card-pink"><div class="zyt-card-icon">💭</div><div class="zyt-card-num" id="zyt-num-ai-messages">-</div><div class="zyt-card-label">AI消息数</div></div>
+            <div class="zyt-card zyt-card-gold"><div class="zyt-card-icon">🪙</div><div class="zyt-card-num" id="zyt-num-ai-tokens">-</div><div class="zyt-card-label">总Tokens(in+out)</div></div>
         </div>
         <div class="zyt-charts">
             <div class="zyt-chart-box">
@@ -78,6 +89,10 @@
             <div class="zyt-chart-box">
                 <div class="zyt-chart-title">📈 近7天新增用户 / 动态</div>
                 <div id="zyt-chart-line" class="zyt-chart"></div>
+            </div>
+            <div class="zyt-chart-box">
+                <div class="zyt-chart-title">📈 近7天 AI 消息量与Token用量</div>
+                <div id="zyt-chart-ai" class="zyt-chart"></div>
             </div>
         </div>
         <div class="zyt-entries">
@@ -96,7 +111,13 @@
                 <div><div class="zyt-entry-title">动态管理</div><div class="zyt-entry-sub">内容 · 点赞评论</div></div>
                 <div class="zyt-entry-arrow">›</div>
             </a>
+            <a class="zyt-entry" href="admin_ai.html">
+                <div class="zyt-entry-icon" style="background:rgba(19,194,194,.15);color:#13c2c2">🤖</div>
+                <div><div class="zyt-entry-title">AI 会话管理</div><div class="zyt-entry-sub">会话查看 · 删除</div></div>
+                <div class="zyt-entry-arrow">›</div>
+            </a>
         </div>
+        <div class="zyt-ai-info" id="zyt-ai-info">AI 统计加载中…</div>
     </div>
     <script src="./js/echarts.min.js"></script>
     <script src="./js/zyt_common.js"></script>

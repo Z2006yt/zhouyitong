@@ -26,6 +26,61 @@ CREATE DATABASE /*!32312 IF NOT EXISTS*/ `zyt_qq` /*!40100 DEFAULT CHARACTER SET
 USE `zyt_qq`;
 
 --
+-- Table structure for table `zyt_ai_messages`
+--
+
+DROP TABLE IF EXISTS `zyt_ai_messages`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `zyt_ai_messages` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `session_id` int NOT NULL,
+  `role` varchar(12) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'user',
+  `content` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tokens_in` int NOT NULL DEFAULT '0',
+  `tokens_out` int NOT NULL DEFAULT '0',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `zyt_ai_messages`
+--
+
+LOCK TABLES `zyt_ai_messages` WRITE;
+/*!40000 ALTER TABLE `zyt_ai_messages` DISABLE KEYS */;
+INSERT INTO `zyt_ai_messages` VALUES (1,1,'user','怎么改个性签名？',0,0,'2026-12-06 14:30:05'),(2,1,'assistant','进入个人资料页就能改啦：点底部「我的」→ 头像进入编辑资料 → 点击「个性签名」一栏，输入新内容保存即可，最多100字哦～',132,76,'2026-12-06 14:30:06'),(3,1,'user','那消息撤回有时间限制吗？',0,0,'2026-12-06 14:32:10'),(4,1,'assistant','有的，普通消息在发出2分钟内长按即可撤回；撤回后5分钟内还能点「重新编辑」快速改完重发～',145,68,'2026-12-06 14:32:11'),(5,1,'user','好友分组怎么新建？',0,0,'2026-12-06 14:35:20'),(6,1,'assistant','在好友列表页长按任意分组名，选「添加分组」并输入名称即可；之后在好友资料页点「分组」就能把TA移进去～',158,92,'2026-12-06 14:35:21'),(13,3,'user','怎么设置特别关心？',0,0,'2026-12-11 15:55:12'),(14,3,'assistant','哈哈，被你问住啦，不过我可以说说我的看法：多尝试、多总结，总会有收获的！（关于「怎么设置特别关心？」）',5,26,'2026-12-11 15:55:12'),(15,4,'user','朋友圈和QQ空间的区别是什么？',0,0,'2026-12-11 15:55:12'),(16,4,'assistant','别着急，慢慢来。要不要先喝口水，休息一下再继续？（关于「朋友圈和QQ空间的区别是什么？」）',8,23,'2026-12-11 15:55:12');
+/*!40000 ALTER TABLE `zyt_ai_messages` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `zyt_ai_sessions`
+--
+
+DROP TABLE IF EXISTS `zyt_ai_sessions`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `zyt_ai_sessions` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL DEFAULT '1',
+  `title` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '新会话',
+  `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `zyt_ai_sessions`
+--
+
+LOCK TABLES `zyt_ai_sessions` WRITE;
+/*!40000 ALTER TABLE `zyt_ai_sessions` DISABLE KEYS */;
+INSERT INTO `zyt_ai_sessions` VALUES (1,1,'QQ使用咨询','2026-12-06 14:30:00'),(3,1,'怎么设置特别关心？','2026-12-11 15:55:12'),(4,1,'朋友圈和QQ空间的区别是','2026-12-11 15:55:12');
+/*!40000 ALTER TABLE `zyt_ai_sessions` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `zyt_dynamics`
 --
 
@@ -147,6 +202,10 @@ LOCK TABLES `zyt_users` WRITE;
 INSERT INTO `zyt_users` VALUES (1,'13612345678','e10adc3949ba59abbe56e057f20f883e','晚叙',0,'在线','代码即诗，生活即歌。','admin','2026-09-01 10:00:00'),(2,'13800001111','e10adc3949ba59abbe56e057f20f883e','苏晚晴',1,'在线','把日子过成诗。','user','2026-11-26 09:12:00'),(3,'13911112222','e10adc3949ba59abbe56e057f20f883e','陈默',6,'在线','少说话，多写代码。','user','2026-11-27 14:30:00'),(4,'15022223333','e10adc3949ba59abbe56e057f20f883e','林一诺',2,'隐身','安静地努力。','user','2026-11-28 20:05:00'),(5,'15833334444','e10adc3949ba59abbe56e057f20f883e','江小鱼',3,'在线','摸鱼是门手艺。','user','2026-12-05 10:00:00'),(6,'18644445555','e10adc3949ba59abbe56e057f20f883e','周子安',4,'离开','球场见真章。','user','2026-12-08 15:30:00'),(7,'13755556666','e10adc3949ba59abbe56e057f20f883e','温言',5,'在线','温柔且坚定。','user','2026-12-10 09:20:00'),(8,'18966667777','e10adc3949ba59abbe56e057f20f883e','陆知行',7,'在线','知行合一。','user','2026-12-11 08:15:00');
 /*!40000 ALTER TABLE `zyt_users` ENABLE KEYS */;
 UNLOCK TABLES;
+
+--
+-- Dumping routines for database 'zyt_qq'
+--
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -157,4 +216,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-11 14:23:15
+-- Dump completed on 2026-12-11 15:55:37

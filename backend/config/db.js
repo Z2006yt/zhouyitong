@@ -1,5 +1,5 @@
-// 姓名：周怡彤 | 学号：24002120118 | 时间：2026-12-04 | 大模型：GLM-5.3-Flash
-// 数据库配置：连接池 + 幂等建库建表种子（ensureDatabase）
+// 姓名：周怡彤 | 学号：24002120118 | 时间：2026-12-11 | 大模型：GLM-5.3-Flash
+// 数据库配置：连接池 + 幂等建库建表种子（ensureDatabase），含 AI 会话/消息两张新表
 const mysql = require('mysql2/promise');
 
 const DB_HOST = process.env.DB_HOST || 'localhost';
@@ -75,6 +75,21 @@ const TABLE_SQL = [
     content VARCHAR(500) NOT NULL,
     likes INT NOT NULL DEFAULT 0,
     comments INT NOT NULL DEFAULT 0,
+    create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  `CREATE TABLE IF NOT EXISTS zyt_ai_sessions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL DEFAULT 1,
+    title VARCHAR(60) NOT NULL DEFAULT '新会话',
+    create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+  `CREATE TABLE IF NOT EXISTS zyt_ai_messages (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    session_id INT NOT NULL,
+    role VARCHAR(12) NOT NULL DEFAULT 'user',
+    content TEXT NOT NULL,
+    tokens_in INT NOT NULL DEFAULT 0,
+    tokens_out INT NOT NULL DEFAULT 0,
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`
 ];
@@ -161,6 +176,38 @@ const SEED_SQL = {
     (10, '林夏栀', 1, '周末去看了展，人不多刚刚好',         22,  4,  '2026-11-28 15:30:00')`
 };
 
+// AI 会话/消息种子：仅当两表皆空时插入（幂等，重启不重复）；token 用量按实验要求计入 assistant 行
+async function seedAiTables() {
+  const [sc] = await pool.query('SELECT COUNT(*) AS c FROM zyt_ai_sessions');
+  const [mc] = await pool.query('SELECT COUNT(*) AS c FROM zyt_ai_messages');
+  if (sc[0].c > 0 || mc[0].c > 0) return;
+  const [s1] = await pool.query(
+    "INSERT INTO zyt_ai_sessions (user_id, title, create_time) VALUES (1, 'QQ使用咨询', '2026-12-06 14:30:00')"
+  );
+  const [s2] = await pool.query(
+    "INSERT INTO zyt_ai_sessions (user_id, title, create_time) VALUES (1, '闲聊助手', '2026-12-09 20:10:00')"
+  );
+  const msgs = [
+    [s1.insertId, 'user',      '怎么改个性签名？', 0, 0, '2026-12-06 14:30:05'],
+    [s1.insertId, 'assistant', '进入个人资料页就能改啦：点底部「我的」→ 头像进入编辑资料 → 点击「个性签名」一栏，输入新内容保存即可，最多100字哦～', 132, 76, '2026-12-06 14:30:06'],
+    [s1.insertId, 'user',      '那消息撤回有时间限制吗？', 0, 0, '2026-12-06 14:32:10'],
+    [s1.insertId, 'assistant', '有的，普通消息在发出2分钟内长按即可撤回；撤回后5分钟内还能点「重新编辑」快速改完重发～', 145, 68, '2026-12-06 14:32:11'],
+    [s1.insertId, 'user',      '好友分组怎么新建？', 0, 0, '2026-12-06 14:35:20'],
+    [s1.insertId, 'assistant', '在好友列表页长按任意分组名，选「添加分组」并输入名称即可；之后在好友资料页点「分组」就能把TA移进去～', 158, 92, '2026-12-06 14:35:21'],
+    [s2.insertId, 'user',      '今天好累，聊点开心的吧', 0, 0, '2026-12-10 21:05:12'],
+    [s2.insertId, 'assistant', '辛苦啦～讲个冷笑话给你充电：为什么手机越来越瘦？因为它一直在「减屏」！笑完记得早点休息哦～', 118, 85, '2026-12-10 21:05:13'],
+    [s2.insertId, 'user',      '哈哈，再来一个', 0, 0, '2026-12-11 09:15:30'],
+    [s2.insertId, 'assistant', '好嘞！小明的猫为什么总盯着电脑？因为它也想当「鼠标」，顺便帮主人戳屏幕～新的一天要元气满满呀！', 96, 64, '2026-12-11 09:15:31']
+  ];
+  for (const m of msgs) {
+    await pool.query(
+      'INSERT INTO zyt_ai_messages (session_id, role, content, tokens_in, tokens_out, create_time) VALUES (?, ?, ?, ?, ?, ?)',
+      m
+    );
+  }
+  console.log('[db] 表 zyt_ai_sessions/zyt_ai_messages 已完成种子数据初始化');
+}
+
 async function ensureDatabase() {
   await createDatabase();
   for (const sql of TABLE_SQL) {
@@ -173,6 +220,7 @@ async function ensureDatabase() {
       console.log(`[db] 表 ${table} 已完成种子数据初始化`);
     }
   }
+  await seedAiTables();
   console.log(`[db] 数据库 ${DB_NAME} 就绪`);
 }
 

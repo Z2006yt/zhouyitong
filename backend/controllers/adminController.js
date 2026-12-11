@@ -1,5 +1,5 @@
-// 姓名：周怡彤 | 学号：24002120118 | 时间：2026-12-04 | 大模型：GLM-5.3-Flash
-// 后台管理：统计总览 + users/friends/dynamics 通用 CRUD
+// 姓名：周怡彤 | 学号：24002120118 | 时间：2026-12-11 | 大模型：GLM-5.3-Flash
+// 后台管理：统计总览 + AI 用量统计 + users/friends/dynamics 通用 CRUD
 const { pool } = require('../config/db');
 const { ok, fail, parsePage, md5, toMMDD } = require('../utils/helper');
 
@@ -95,6 +95,54 @@ exports.overview = async (req, res) => {
     ok(res, { user_count, friend_count, dynamic_count, message_count, group_stats: groups, new_users_7d, new_dynamics_7d });
   } catch (e) {
     fail(res, '获取统计数据失败');
+  }
+};
+
+// GET /api/admin/stat/ai（需 token）：AI 会话数/消息数/Token 用量/费用估算 + 近 7 天逐日用量（零补齐）
+exports.aiStat = async (req, res) => {
+  try {
+    const [s] = await pool.query('SELECT COUNT(*) AS c FROM zyt_ai_sessions');
+    const [m] = await pool.query(
+      'SELECT COUNT(*) AS c, COALESCE(SUM(tokens_in), 0) AS tin, COALESCE(SUM(tokens_out), 0) AS tout FROM zyt_ai_messages'
+    );
+    // 费用估算：输入/1e6*LLM_PRICE_IN + 输出/1e6*LLM_PRICE_OUT（元/百万 token，读 .env，缺省 2/8）
+    const priceIn = Number(process.env.LLM_PRICE_IN) || 2;
+    const priceOut = Number(process.env.LLM_PRICE_OUT) || 8;
+    const cost = (Number(m[0].tin) / 1e6) * priceIn + (Number(m[0].tout) / 1e6) * priceOut;
+
+    // 近 7 天（含今天）逐日 AI 消息数与 token 总量，缺数据日期补 0
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      days.push(toMMDD(d));
+    }
+    const [daily] = await pool.query(
+      `SELECT DATE(create_time) AS d, COUNT(*) AS messages, COALESCE(SUM(tokens_in + tokens_out), 0) AS tokens
+       FROM zyt_ai_messages
+       WHERE create_time >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+       GROUP BY DATE(create_time)`
+    );
+    const map = {};
+    daily.forEach((r) => {
+      map[toMMDD(new Date(r.d))] = { messages: r.messages, tokens: Number(r.tokens) };
+    });
+
+    ok(res, {
+      session_count: s[0].c,
+      ai_message_count: m[0].c,
+      tokens_in_total: Number(m[0].tin),
+      tokens_out_total: Number(m[0].tout),
+      cost_estimate: Number(cost.toFixed(2)),
+      model: (process.env.LLM_MODEL || process.env.AI_MODEL || 'qwen-turbo').trim(),
+      daily_usage: days.map((date) => ({
+        date,
+        messages: (map[date] && map[date].messages) || 0,
+        tokens: (map[date] && map[date].tokens) || 0
+      }))
+    });
+  } catch (e) {
+    fail(res, '获取AI统计失败');
   }
 };
 

@@ -1,12 +1,14 @@
-// 姓名：周怡彤 | 学号：24002120118 | 时间：2026-12-04 | 大模型：GLM-5.3-Flash
-/* zyt_admin.js —— 后台仪表盘逻辑：统计卡 / ECharts柱状图+折线图 / 退出登录 / resize自适应 */
+// 姓名：周怡彤 | 学号：24002120118 | 时间：2026-12-11 | 大模型：GLM-5.3-Flash
+/* zyt_admin.js —— 后台仪表盘逻辑：统计卡 / ECharts柱状图+折线图+AI双系列折线图 / AI统计信息条 / 退出登录 / resize自适应 */
 
 if (!zytCheckAuth()) {
   // 无 token 已由 zytCheckAuth 跳转 login.html
 } else {
   (function () {
+    const el = function (id) { return document.getElementById(id); };
     let zytBarChart = null;
     let zytLineChart = null;
+    let zytAiChart = null;
 
     /* 数字滚动动画 */
     function zytCountUp(elNode, target) {
@@ -90,6 +92,81 @@ if (!zytCheckAuth()) {
       });
     }
 
+    /* AI 折线图：近7天 AI 消息量与Token用量 双系列 */
+    function zytRenderAiLine(dailyUsage) {
+      const dom = el('zyt-chart-ai');
+      zytAiChart = echarts.init(dom);
+      zytAiChart.setOption({
+        tooltip: { trigger: 'axis' },
+        legend: { data: ['AI消息数', 'Token用量'], textStyle: { color: '#999' }, top: 0 },
+        grid: { left: 48, right: 20, top: 32, bottom: 28 },
+        xAxis: {
+          type: 'category',
+          data: dailyUsage.map(function (x) { return x.date; }),
+          boundaryGap: false,
+          axisLine: { lineStyle: { color: '#444' } },
+          axisLabel: { color: '#999' }
+        },
+        yAxis: { type: 'value', minInterval: 1, splitLine: { lineStyle: { color: '#26282c' } }, axisLabel: { color: '#999' } },
+        series: [
+          {
+            name: 'AI消息数',
+            type: 'line',
+            smooth: true,
+            data: dailyUsage.map(function (x) { return x.messages || 0; }),
+            symbolSize: 7,
+            lineStyle: { color: '#4096ff', width: 2.5 },
+            itemStyle: { color: '#4096ff' },
+            areaStyle: { color: 'rgba(64,150,255,.14)' }
+          },
+          {
+            name: 'Token用量',
+            type: 'line',
+            smooth: true,
+            data: dailyUsage.map(function (x) { return x.tokens || 0; }),
+            symbolSize: 7,
+            lineStyle: { color: '#faad14', width: 2.5 },
+            itemStyle: { color: '#faad14' },
+            areaStyle: { color: 'rgba(250,173,20,.14)' }
+          }
+        ]
+      });
+    }
+
+    /* AI 统计信息条：无数据显示 0 / ¥0.00 */
+    function zytFillAiInfo(d) {
+      let cost = d && d.cost_estimate !== undefined && d.cost_estimate !== null ? Number(d.cost_estimate) : 0;
+      if (isNaN(cost)) cost = 0;
+      const model = d && d.model ? d.model : '-';
+      el('zyt-ai-info').textContent =
+        '当前模型：' + model +
+        ' · 累计输入 tokens ' + (d ? (d.tokens_in_total || 0) : 0) +
+        ' · 输出 tokens ' + (d ? (d.tokens_out_total || 0) : 0) +
+        ' · 预估费用 ¥' + cost.toFixed(2);
+    }
+
+    /* 拉取 AI 统计（/api/admin/stat/ai） */
+    async function zytLoadAiStat() {
+      try {
+        const res = await zytRequest('/api/admin/stat/ai');
+        console.log('AI统计接口返回', res);
+        if (res.code !== 0 || !res.data) {
+          zytToast(res.msg || '获取AI统计失败', 'err');
+          zytFillAiInfo(null);
+          return;
+        }
+        const d = res.data;
+        zytCountUp(el('zyt-num-ai-sessions'), d.session_count || 0);
+        zytCountUp(el('zyt-num-ai-messages'), d.ai_message_count || 0);
+        zytCountUp(el('zyt-num-ai-tokens'), (d.tokens_in_total || 0) + (d.tokens_out_total || 0));
+        zytRenderAiLine(d.daily_usage || []);
+        zytFillAiInfo(d);
+      } catch (e) {
+        // 网络错误已在 zytRequest 中统一提示，信息条兜底为 0
+        zytFillAiInfo(null);
+      }
+    }
+
     /* 拉取统计数据 */
     async function zytLoadOverview() {
       try {
@@ -117,6 +194,7 @@ if (!zytCheckAuth()) {
     window.addEventListener('resize', function () {
       if (zytBarChart) zytBarChart.resize();
       if (zytLineChart) zytLineChart.resize();
+      if (zytAiChart) zytAiChart.resize();
     });
 
     /* 退出登录：清 token 回登录页 */
@@ -127,5 +205,6 @@ if (!zytCheckAuth()) {
     });
 
     zytLoadOverview();
+    zytLoadAiStat();
   })();
 }
