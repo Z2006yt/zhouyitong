@@ -30,7 +30,8 @@ function zytGetUser() {
 /* ---------- 鉴权检查：无 token 跳转登录页 ---------- */
 function zytCheckAuth() {
   if (!zytGetToken()) {
-    location.href = 'auth.html';
+    // 登录成功后回到当前页（如 admin.html），避免一律跳 message.html
+    location.href = 'auth.html?from=' + encodeURIComponent(location.pathname.split('/').pop() || 'message.html');
     return false;
   }
   return true;
@@ -70,7 +71,7 @@ async function zytRequest(path, opts) {
   if (json && json.code === 401 && !window.zytNoAuth) {
     zytClearToken();
     zytToast('登录已过期，请重新登录', 'err');
-    setTimeout(function () { location.href = 'auth.html'; }, 800);
+    setTimeout(function () { location.href = 'auth.html?from=' + encodeURIComponent(location.pathname.split('/').pop() || 'message.html'); }, 800);
     throw new Error('401 未授权');
   }
   return json;
