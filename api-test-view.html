@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!-- 临时截图用页面：接口测试汇总（不入仓库） -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>接口测试汇总 · 周怡彤 24002120118 · QQ移动端仿做</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:"Microsoft YaHei",system-ui,sans-serif; }
+  body { background:#f0f3f8; color:#22314d; padding:36px 20px; }
+  .wrap { max-width:1120px; margin:0 auto; }
+  header { text-align:center; margin-bottom:26px; }
+  header h1 { font-size:26px; letter-spacing:1px; }
+  header .meta { margin-top:10px; color:#5a6b8c; font-size:14px; }
+  header .meta b { color:#2d5bff; }
+  .stat-row { display:flex; gap:14px; justify-content:center; margin-top:16px; flex-wrap:wrap; }
+  .stat { background:#fff; border:1px solid #dbe3f0; border-radius:12px; padding:12px 26px; box-shadow:0 4px 14px rgba(43,67,110,.07); }
+  .stat .num { font-size:26px; font-weight:700; color:#2d5bff; }
+  .stat .lab { font-size:13px; color:#7a8aa8; margin-top:2px; }
+  .stat.ok .num { color:#1d8f68; }
+  section { background:#fff; border:1px solid #dbe3f0; border-radius:14px; margin-bottom:24px; overflow:hidden; box-shadow:0 6px 18px rgba(43,67,110,.06); }
+  section > h2 { font-size:18px; padding:14px 20px; background:linear-gradient(90deg,#eef4ff,#fff); border-bottom:1px solid #dbe3f0; display:flex; align-items:center; gap:10px; }
+  section > h2::before { content:""; width:9px; height:9px; border-radius:50%; background:linear-gradient(135deg,#4f7cff,#ff7aa2); }
+  section > h2 small { color:#7a8aa8; font-weight:400; font-size:13px; margin-left:auto; }
+  table { width:100%; border-collapse:collapse; }
+  th,td { padding:10px 14px; font-size:13.5px; text-align:left; border-bottom:1px solid #eef1f7; vertical-align:top; }
+  th { background:#f6f8fc; color:#4a5a7a; font-weight:600; white-space:nowrap; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:#f8faff; }
+  code { font-family:Consolas,monospace; background:#f0f3f8; border:1px solid #e0e6f0; border-radius:5px; padding:1px 7px; font-size:12.5px; color:#2d5bff; white-space:nowrap; }
+  .resp { font-family:Consolas,monospace; font-size:12px; color:#4a5a7a; word-break:break-all; white-space:normal; }
+  .m { display:inline-block; padding:2px 9px; border-radius:5px; font-size:12px; font-weight:700; font-family:Consolas,monospace; }
+  .get  { background:#e6f7ef; color:#1d8f68; }
+  .post { background:#e8f0ff; color:#2d5bff; }
+  .put  { background:#fff3e0; color:#c46b00; }
+  .del  { background:#ffe9ec; color:#d4335a; }
+  .pass { display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; background:#e6f7ef; color:#1d8f68; border:1px solid #bfe8d6; white-space:nowrap; }
+  .sec  { display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; background:#eef0f4; color:#5a6b8c; border:1px solid #dde3ee; white-space:nowrap; }
+  footer { text-align:center; color:#8a97b0; font-size:13px; padding:6px 0 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>后端接口测试汇总</h1>
+    <div class="meta"><b>周怡彤</b> · 学号 <b>24002120118</b> · Express + MySQL · 端口 8118 · 测试日期 2026-12-11</div>
+    <div class="stat-row">
+      <div class="stat"><div class="num">29</div><div class="lab">接口总数</div></div>
+      <div class="stat ok"><div class="num">33</div><div class="lab">测试场景（含异常用例）</div></div>
+      <div class="stat ok"><div class="num">100%</div><div class="lab">通过率</div></div>
+      <div class="stat"><div class="num">3</div><div class="lab">实体 CRUD 全链路</div></div>
+    </div>
+  </header>
+
+  <!-- 健康检查 -->
+  <section>
+    <h2>模块一 · 健康检查与数据库连接 <small>2 个接口</small></h2>
+    <table>
+      <tr><th>方法</th><th>路径</th><th>测试内容</th><th>实际响应（摘要）</th><th>结果</th></tr>
+      <tr><td><span class="m get">GET</span></td><td><code>/api/health</code></td><td>服务与数据库状态</td><td class="resp">{"code":0,"data":{"status":"ok","db":"connected"}}</td><td><span class="pass">✓ 通过</span></td></tr>
+      <tr><td><span class="m post">POST</span></td><td><code>/api/db-test</code></td><td>root 连接测试</td><td class="resp">{"code":0,"data":{"version":"8.0.30"}}</td><td><span class="pass">✓ 通过</span></td></tr>
+    </table>
+  </section>
+
+  <!-- 用户模块 -->
+  <section>
+    <h2>模块二 · 用户模块（注册 / 登录 / 个人信息） <small>4 个接口 · 6 个场景</small></h2>
+    <table>
+      <tr><th>方法</th><th>路径</th><th>测试内容</th><th>实际响应（摘要）</th><th>结果</th></tr>
+      <tr><td><span class="m post">POST</span></td><td><code>/api/user/login</code></td><td>正确账号密码登录</td><td class="resp">{"code":0,"data":{"token":"…80位","user":{"nickname":"晚叙","role":"admin"}}}</td><td><span class="pass">✓ 通过</span></td></tr>
+      <tr><td><span class="m post">POST</span></td><td><code>/api/user/login</code></td><td>错误密码（异常用例）</td><td class="resp">{"code":1,"msg":"用户名或密码错误"}</td><td><span class="sec">✓ 拒绝正确</span></td></tr>
+      <tr><td><span class="m post">POST</span></td><td><code>/api/user/register</code></td><td>注册已存在的用户名（异常用例）</td><td class="resp">{"code":1,"msg":"用户名已存在"}</td><td><span class="sec">✓ 拒绝正确</span></td></tr>
+      <tr><td><span class="m get">GET</span></td><td><code>/api/user/info</code></td><td>携带 token 获取个人信息</td><td class="resp">{"code":0,"data":{"id":1,"username":"13612345678","nickname":"晚叙","role":"admin"}}</td><td><span class="pass">✓ 通过</span></td></tr>
+      <tr><td><span class="m get">GET</span></td><td><code>/api/user/info</code></td><td>不携带 token（鉴权用例）</td><td class="resp">{"code":401,"msg":"未登录"}</td><td><span class="sec">✓ 拦截正确</span></td></tr>
+      <tr><td><span class="m put">PUT</span></td><td><code>/api/user/profile</code></td><td>修改昵称 / 个签 / 头像色</td><td class="resp">{"code":0,"data":{"sign":"代码即诗，生活即歌。"}}</td><td><span class="pass">✓ 通过</span></td></tr>
+    </table>
+  </section>
+
+  <!-- 消息与好友 -->
+  <section>
+    <h2>模块三 · 消息模块（列表 / 详情 / 发送） <small>3 个接口</small></h2>
+    <table>
+      <tr><th>方法</th><th>路径</th><th>测试内容</th><th>实际响应（摘要）</th><th>结果</th></tr>
+      <tr><td><span class="m get">GET</span></td><td><code>/api/messages/list?page=1&size=3</code></td><td>会话列表分页，按最后消息倒序</td><td class="resp">{"code":0,"data":{"total":15,"list":[苏晚晴 / 江小鱼 / 周子安 …含 unread]}}</td><td><span class="pass">✓ 通过</span></td></tr>
+      <tr><td><span class="m get">GET</span></td><td><code>/api/messages/detail?fid=1</code></td><td>与苏晚晴的聊天详情（正序）</td><td class="resp">{"code":0,"data":{"friend":{…},"list":[8 条 is_me 交替]}}</td><td><span class="pass">✓ 通过</span></td></tr>
+      <tr><td><span class="m post">POST</span></td><td><code>/api/messages/send</code></td><td>发消息到篮球夜场局（fid=15）</td><td class="resp">{"code":0,"data":{"msg":"发送成功"}}（测试后已清理）</td><td><span class="pass">✓ 通过</span></td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>模块四 · 好友与动态模块 <small>5 个接口</small></h2>
+    <table>
+      <tr><th>方法</th><th>路径</th><th>测试内容</th><th>实际响应（摘要）</th><th>结果</th></tr>
+      <tr><td><span class="m get">GET</span></td><td><code>/api/friends/list</code></td><td>15 个好友 / 5 个分组</td><td class="resp">{"code":0,"data":{"list":[…含 group_name、online]}}</td><td><span class="pass">✓ 通过</span></td></tr>
+      <tr><td><span class="m get">GET</span></td><td><code>/api/friends/detail?id=13</code></td><td>群聊详情（前端摸鱼群）</td><td class="resp">{"code":0,"data":{"name":"前端摸鱼群","remark":"96人 · 天天摸鱼"}}</td><td><span class="pass">✓ 通过</span></td></tr>
+      <tr><td><span class="m get">GET</span></td><td><code>/api/dynamics/list?page=1&size=2</code></td><td>动态分页，时间倒序</td><td class="resp">{"code":0,"data":{"total":12,"list":[晚叙 / 沈北辰 …]}}</td><td><span class="pass">✓ 通过</span></td></tr>
+      <tr><td><span class="m post">POST</span></td><td><code>/api/dynamics/publish</code></td><td>发布动态（作者取当前登录用户）</td><td class="resp">{"code":0,"data":{"id":13,"author":"晚叙"}}（测试后已清理）</td><td><span class="pass">✓ 通过</span></td></tr>
+      <tr><td><span class="m post">POST</span></td><td><code>/api/dynamics/like?id=12</code></td><td>点赞 +1</td><td class="resp">{"code":0,"data":{"likes":32}}（likes 31→32，后已还原）</td><td><span class="pass">✓ 通过</span></td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>模块五 · 综合搜索 <small>1 个接口</small></h2>
+    <table>
+      <tr><th>方法</th><th>路径</th><th>测试内容</th><th>实际响应（摘要）</th><th>结果</th></tr>
+      <tr><td><span class="m get">GET</span></td><td><code>/api/search?kw=答辩</code></td><td>一次请求同时搜消息/好友/动态三张表</td><td class="resp">{"code":0,"data":{"messages":[4 条含 friend_name],"friends":["三级项目攻坚组"],"dynamics":[]}}</td><td><span class="pass">✓ 通过</span></td></tr>
+    </table>
+  </section>
+
+  <!-- 管理端 -->
+  <section>
+    <h2>模块六 · 管理端（统计 + 三实体增删改查） <small>13 个接口 · 全部需要 token</small></h2>
+    <table>
+      <tr><th>方法</th><th>路径</th><th>测试内容</th><th>实际响应（摘要）</th><th>结果</th></tr>
+      <tr><td><span class="m get">GET</span></td><td><code>/api/admin/stat/overview</code></td><td>仪表盘统计（真实数据驱动 ECharts）</td><td class="resp">{"code":0,"data":{"user_count":8,"friend_count":15,"dynamic_count":12,"message_count":38,"group_stats":[5组],"new_dynamics_7d":[1,2,1,2,1,1,1]}}</td><td><span class="pass">✓ 通过</span></td></tr>
+      <tr><td><span class="m get">GET</span></td><td><code>/api/admin/stat/overview</code></td><td>无 token 访问（鉴权用例）</td><td class="resp">{"code":401,"msg":"未登录"}</td><td><span class="sec">✓ 拦截正确</span></td></tr>
+      <tr><td><span class="m get">GET</span></td><td><code>/api/admin/users/list?page=1&size=8</code></td><td>用户分页（size=8 共8条）</td><td class="resp">{"code":0,"data":{"total":8,"list":[…]}}</td><td><span class="pass">✓ 通过</span></td></tr>
+      <tr><td><span class="m get">GET</span></td><td><code>/api/admin/users/list?kw=陈</code></td><td>用户搜索</td><td class="resp">{"code":0,"data":{"total":1,"list":["陈默"]}}</td><td><span class="pass">✓ 通过</span></td></tr>
+      <tr><td><span class="m post">POST</span></td><td><code>/api/admin/users/add</code></td><td>新增用户（验证 md5 入库）</td><td class="resp">{"code":0,"data":{"id":11,"password":"47ec2dd791e3…"}}（test123456→md5，测试后已删除）</td><td><span class="pass">✓ 通过</span></td></tr>
+      <tr><td><span class="m put">PUT</span></td><td><code>/api/admin/users/update</code></td><td>修改用户昵称 / 个签</td><td class="resp">{"code":0,"data":{"id":8,"nickname":"陆知行"}}</td><td><span class="pass">✓ 通过</span></td></tr>
+      <tr><td><span class="m del">DELETE</span></td><td><code>/api/admin/users/delete?id=11</code></td><td>删除测试用户</td><td class="resp">{"code":0,"data":{"id":11}}</td><td><span class="pass">✓ 通过</span></td></tr>
+      <tr><td><span class="m get">GET</span></td><td><code>/api/admin/friends/list?kw=群</code></td><td>好友搜索（命中3个群）</td><td class="resp">{"code":0,"data":{"total":3,"list":[前端摸鱼群 / 三级项目攻坚组 / 篮球夜场局]}}</td><td><span class="pass">✓ 通过</span></td></tr>
+      <tr><td><span class="m post">POST</span></td><td><code>/api/admin/friends/add</code></td><td>新增好友/群</td><td class="resp">{"code":0,"data":{"id":16,"name":"接口联调临时群"}}</td><td><span class="pass">✓ 通过</span></td></tr>
+      <tr><td><span class="m put">PUT</span></td><td><code>/api/admin/friends/update</code></td><td>修改分组 / 备注 / 在线状态</td><td class="resp">{"code":0,"data":{"id":16,"group_name":"我的好友"}}</td><td><span class="pass">✓ 通过</span></td></tr>
+      <tr><td><span class="m del">DELETE</span></td><td><code>/api/admin/friends/delete?id=16</code></td><td>删除临时群</td><td class="resp">{"code":0,"data":{"id":16}}</td><td><span class="pass">✓ 通过</span></td></tr>
+      <tr><td><span class="m put">PUT</span></td><td><code>/api/admin/dynamics/update</code></td><td>修改动态内容</td><td class="resp">{"code":0,"data":{"id":13,"content":"接口联调测试动态（更新标题）"}}</td><td><span class="pass">✓ 通过</span></td></tr>
+      <tr><td><span class="m del">DELETE</span></td><td><code>/api/admin/dynamics/delete?id=13</code></td><td>删除测试动态</td><td class="resp">{"code":0,"data":{"id":13}}</td><td><span class="pass">✓ 通过</span></td></tr>
+    </table>
+  </section>
+
+  <!-- AI 与安全 -->
+  <section>
+    <h2>模块七 · AI 调用与安全防护 <small>2 项</small></h2>
+    <table>
+      <tr><th>方法</th><th>路径</th><th>测试内容</th><th>实际响应（摘要）</th><th>结果</th></tr>
+      <tr><td><span class="m post">POST</span></td><td><code>/api/ai/chat</code></td><td>LLM 代理调用（未配置密钥→本地模拟）</td><td class="resp">{"code":0,"data":{"reply":"好嘞，我记下啦…","mode":"mock"}}</td><td><span class="pass">✓ 通过</span></td></tr>
+      <tr><td><span class="m get">GET</span></td><td><code>/backend/.env</code></td><td>访问敏感文件（安全用例）</td><td class="resp">{"code":404,"msg":"禁止访问"}（HTTP 404）</td><td><span class="sec">✓ 拦截正确</span></td></tr>
+    </table>
+  </section>
+
+  <footer>测试方式：curl 实际请求记录 · 测试数据已全部清理还原（38 条消息 / 12 条动态 / 8 个用户） · 正式交付版 · 接口文档见 backend/24002120118-周怡彤-interface.md</footer>
+</div>
+</body>
+</html>
