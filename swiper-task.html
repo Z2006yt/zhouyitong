@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<!--
+  作者: 周怡彤
+  建立时间: 2026-11-06
+  最后修改: 2026-11-11（三次课作业：在原 4 个演示台基础上新增演示五与三项作业内容）
+  使用大模型: DeepSeek-V4.1-Flash
+  功能名称: Swiper 轮播课堂作业 —— 大国重器光影展（新增：第六件展品 / creative 电影墙 / 键盘控制 / 提示词验证台）
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swiper 课堂操作任务 · 大国重器光影展 · 补全 JS</title>
+<!-- Swiper 官方组件库已通过 CDN 引入好，学生只需在底部 <script> 中写初始化代码 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<script src=" https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<!-- zyt_cdn-fallback —— 周怡彤：上面两行原始 CDN 引入保持不动；校园网/断网时 CDN 拿不到，这里兜底加载本地同版本 Swiper 11，保证页面照样能动 -->
+<link rel="stylesheet" href="swiper/swiper-bundle.min.css">
+<script>
+  // 功能: 检测 CDN 版 Swiper 是否加载成功，未成功则同步载入本地同版本库（离线兜底）
+  if (typeof Swiper === "undefined") {
+    document.write('<script src="swiper/swiper-bundle.min.js"><\/script>');
+  }
+</script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:#f6f8fc;color:#1f2937}
+  .wy-wrap{max-width:1000px;margin:0 auto;padding:40px 20px 60px}
+
+  /* 头部 */
+  .wy-head{background:linear-gradient(135deg,#0f2b5b,#1d5bbf);border-radius:20px;padding:36px 38px;color:#fff;margin-bottom:14px;box-shadow:0 12px 30px rgba(15,43,91,.3)}
+  .wy-head .wy-badge{display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);font-size:13px;letter-spacing:2px;margin-bottom:14px}
+  .wy-head h1{font-size:30px;letter-spacing:1px;line-height:1.4}
+  .wy-head h1 b{color:#ffd166}
+  .wy-head p{margin-top:12px;font-size:14.5px;color:#d9e3f5;line-height:2}
+  .wy-goals{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .wy-goals i{font-style:normal;font-size:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);padding:6px 14px;border-radius:8px}
+
+  /* 任务说明框 */
+  .wy-rule{background:#fffbea;border:1px solid #fde68a;border-radius:16px;padding:18px 22px;margin-bottom:30px;font-size:14px;color:#7c5e10;line-height:2}
+  .wy-rule b{color:#b45309}
+  .wy-rule code{background:#fef3c7;color:#92400e;padding:1px 7px;border-radius:5px;font-family:Consolas,monospace;font-size:13px}
+
+  /* 章节 */
+  .wy-sec{background:#fff;border-radius:18px;padding:28px 30px;margin-bottom:26px;border:1px solid #e8ecf5;box-shadow:0 4px 14px rgba(31,41,55,.06);position:relative;overflow:hidden}
+  .wy-sec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(#0f2b5b,#1d5bbf)}
+  .wy-sec-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .wy-sec-head .wy-no{flex:none;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#0f2b5b,#1d5bbf);color:#fff;font-size:19px;font-weight:bold;display:flex;align-items:center;justify-content:center}
+  .wy-sec-head h2{font-size:20px;color:#111827}
+  .wy-sec-head small{display:block;font-weight:normal;color:#9ca3af;font-size:13px;margin-top:3px}
+  .wy-sec p.wy-txt{font-size:14.5px;color:#374151;line-height:2;margin-bottom:10px}
+  .wy-sec p.wy-txt b{color:#0f2b5b}
+  .wy-sec code{background:#eef2ff;color:#1d4ed8;padding:1px 7px;border-radius:5px;font-family:Consolas,monospace;font-size:13px}
+
+  /* 任务要求卡 */
+  .wy-req{background:#f0fdf4;border:1.5px dashed #16a34a;border-radius:12px;padding:14px 18px;margin:14px 0 6px}
+  .wy-req h3{font-size:14.5px;color:#15803d;margin-bottom:6px}
+  .wy-req p{font-size:13.5px;color:#166534;line-height:2}
+  .wy-req code{background:#dcfce7;color:#15803d;padding:1px 7px;border-radius:5px;font-family:Consolas,monospace;font-size:12.5px}
+  .wy-req .wy-star{color:#e8890c;font-size:13px;display:block;margin-top:6px}
+
+  /* 演示台 */
+  .wy-demo{margin:18px 0 6px}
+  .wy-demo .wy-demo-tag{display:inline-block;font-size:12.5px;color:#0f2b5b;background:#e8f0ff;border:1px solid #c7d8f8;border-radius:999px;padding:4px 14px;margin-bottom:12px}
+  .wy-swiper{width:100%;max-width:760px;margin:0 auto;border-radius:16px;overflow:visible!important}
+  .wy-swiper .swiper{border-radius:16px;box-shadow:0 10px 26px rgba(15,43,91,.18)}
+  .wy-swiper .swiper-slide{position:relative;height:290px}
+  .wy-swiper .swiper-slide img{width:100%;height:100%;object-fit:cover;display:block}
+  .wy-swiper .wy-cap{
+    position:absolute;left:0;right:0;bottom:0;padding:34px 20px 14px;color:#fff;
+    background:linear-gradient(transparent,rgba(5,15,35,.82));
+  }
+  .wy-swiper .wy-cap h3{font-size:18px;letter-spacing:1px}
+  .wy-swiper .wy-cap p{font-size:13px;color:#dbe6f8;margin-top:4px}
+  /* 分页器配色 */
+  .wy-swiper .swiper-pagination-bullet{background:#0f2b5b;opacity:.35}
+  .wy-swiper .swiper-pagination-bullet-active{background:#e8890c;opacity:1;width:22px;border-radius:6px}
+  /* 导航按钮配色 */
+  .wy-swiper .swiper-button-next,.wy-swiper .swiper-button-prev{
+    width:42px;height:42px;border-radius:50%;background:rgba(15,43,91,.65);color:#fff;
+    --swiper-navigation-size:18px;transition:background .2s;
+  }
+  .wy-swiper .swiper-button-next:hover,.wy-swiper .swiper-button-prev:hover{background:#e8890c}
+
+  /* 效果切换按钮 */
+  .wy-fx{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+  .wy-fx button{
+    border:1.5px solid #c7d8f8;background:#fff;color:#1d5bbf;font-size:13.5px;
+    padding:8px 18px;border-radius:999px;cursor:pointer;transition:all .2s;font-family:inherit;
+  }
+  .wy-fx button:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(29,91,191,.18)}
+  .wy-fx button.wy-on{background:linear-gradient(135deg,#0f2b5b,#1d5bbf);color:#fff;border-color:transparent}
+
+  /* zyt_fx-note —— 周怡彤：新增效果 / 超纲能力的说明条（三次课作业新增） */
+  .zyt_fx-note{margin-top:12px;font-size:13.2px;color:#3f4a5a;background:#f3f6fd;border-left:3px solid #1d5bbf;border-radius:0 8px 8px 0;padding:9px 14px;line-height:1.95}
+  .zyt_fx-note b{color:#0f2b5b}
+  .zyt_fx-note a{color:#1d5bbf;font-weight:bold}
+  /* zyt_kbd —— 周怡彤：键盘按键样式提示 */
+  .zyt_kbd{display:inline-block;min-width:20px;text-align:center;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:5px;background:#fff;padding:0 6px;margin:0 2px;font-family:Consolas,monospace;font-size:12px;color:#0f2b5b}
+  /* zyt_creative —— 周怡彤：电影墙（creative）效果下卡片的圆角，让堆叠更像"选片墙" */
+  .swiper-creative .swiper-slide{border-radius:14px;overflow:hidden}
+  /* zyt_task-bar —— 周怡彤：三次课作业任务条 */
+  .zyt_task-bar{background:#eef4ff;border:1px solid #c7d8f8;border-radius:16px;padding:16px 22px;margin-bottom:26px;font-size:14px;color:#243b6b;line-height:2.05}
+  .zyt_task-bar b{color:#0f2b5b}
+  .zyt_task-bar a{color:#b45309;font-weight:bold}
+
+  .wy-back{text-align:center;margin-top:28px}
+  .wy-back a{display:inline-block;text-decoration:none;color:#0f2b5b;font-size:14.5px;font-weight:bold;background:#fff;border:1px solid #dbe4ff;border-radius:999px;padding:10px 26px;transition:transform .2s,box-shadow .2s}
+  .wy-back a:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,43,91,.15)}
+
+  footer{text-align:center;margin-top:34px;color:#9ca3af;font-size:13px;line-height:2}
+</style>
+</head>
+<body>
+<div class="wy-wrap">
+
+  <div class="wy-head">
+    <span class="wy-badge">高 职 · 高 级 网 页 设 计 · 课 堂 操 作 任 务</span>
+    <h1>Swiper 轮播组件 · <b>大国重器光影展（学生版）</b></h1>
+    <p>HTML 骨架和 CSS 样式已经全部搭好，图片也备齐了——但这个页面的轮播<b>一个都不会动</b>！
+    因为所有 <b>&lt;script&gt; 里的 JS 初始化代码都被抽走了</b>。你的任务：把 4 个轮播全部"救活"。</p>
+    <div class="wy-goals"><i>任务 1 · 救活最小轮播</i><i>任务 2 · 装上圆点和箭头</i><i>任务 3 · 让它自己翻页</i><i>任务 4 · 六种效果随心换</i></div>
+  </div>
+
+  <div class="wy-rule">
+    <b>[表情] 任务说明（先读再动手）：</b><br>
+    ① Swiper 组件库已通过 CDN 引入（页面第 8、9 行），<b>不需要</b>再写引入代码；<br>
+    ② 每个"演示台"下面的绿色卡片就是该任务的要求，JS 代码统一写在页面最底部的 <code>&lt;script&gt;</code> 区域内；<br>
+    ③ 每完成一个任务就<b>刷新页面验证</b>：能拖、能点、会自己翻，才算通过；<br>
+    ④ 控制台（F12）报错是你要最好的朋友——先读报错，再改代码。
+  </div>
+
+  <!-- zyt_task-bar —— 周怡彤：三次课三大任务索引（2026-11-11 提交，原有 4 个演示台全部保留） -->
+  <div class="zyt_task-bar">
+    <b>📌 三次课三大任务（2026-11-11 提交 GitHub）：</b><br>
+    <b>任务一 · 提示词工程师</b> —— 四条需求 → 两轮提示词 → 答案贴回页面验证，见新增的「演示五 · 提示词验证台」，完整对话见
+    <a href="swiper-ai-log.html">提示词与 AI 对话记录 →</a><br>
+    <b>任务二 · creative 电影墙</b> —— 课堂未讲的第 7 种效果，见「演示四」新增的第 7 个按钮
+    <code>creative 电影墙</code><br>
+    <b>任务三 · 综合创作 + 超纲能力</b> —— 第六件展品「爱达·魔都号」（AI 生成横版 16:9，五个演示台都已补上）+ 超纲能力
+    <code>keyboard 键盘控制</code>（演示二）
+  </div>
+
+  <!-- 任务 1 -->
+  <div class="wy-sec">
+    <div class="wy-sec-head">
+      <span class="wy-no">1</span>
+      <h2>救活最小轮播<small>三行 JS · 让照片可以拖动</small></h2>
+    </div>
+    <p class="wy-txt">下面是"最小轮播"骨架：三层结构齐全，但因为没有初始化，照片<b>僵在第一张</b>。请写出初始化代码，让它至少<b>可以按住拖动</b>。</p>
+    <div class="wy-req">
+      <h3>[表情] 任务 1 要求</h3>
+      <p>在页面底部 <code>&lt;script&gt;</code> 中初始化 <code>#wySw1</code>，让它成为可拖动的轮播（最基础写法，一个空配置对象即可）。</p>
+      <span class="wy-star">[表情] 验证标准：按住鼠标左右拖动，照片能跟着手走</span>
+    </div>
+    <div class="wy-demo">
+      <span class="wy-demo-tag">[表情] 演示一 · 最小轮播（救活后按住拖一拖）</span>
+      <div class="wy-swiper">
+        <div class="swiper" id="wySw1">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="swiper-imgs/tiangong_1.jpg" alt="天宫空间站"><div class="wy-cap"><h3>天宫空间站</h3><p>2022 年全面建成 · 中国人的太空家园</p></div></div>
+            <div class="swiper-slide"><img src="swiper-imgs/fuxing_1.jpg" alt="复兴号动车组"><div class="wy-cap"><h3>复兴号动车组</h3><p>350 km/h · 世界商业运营最高时速</p></div></div>
+            <div class="swiper-slide"><img src="swiper-imgs/c919_1.jpg" alt="C919大飞机"><div class="wy-cap"><h3>C919 大飞机</h3><p>2023 年商业首航 · 国产干线客机翱翔蓝天</p></div></div>
+            <div class="swiper-slide"><img src="swiper-imgs/fendouzhe_1.jpg" alt="奋斗者号"><div class="wy-cap"><h3>奋斗者号</h3><p>10909 米 · 触碰地球第四极马里亚纳海沟</p></div></div>
+            <div class="swiper-slide"><img src="swiper-imgs/fast_1.jpg" alt="中国天眼"><div class="wy-cap"><h3>中国天眼 FAST</h3><p>500 米口径 · 世界最大单口径射电望远镜</p></div></div>
+            <!-- zyt_slide6 —— 周怡彤：任务三新增第六件展品（AI 生成横版 16:9） -->
+            <div class="swiper-slide"><img src="swiper-imgs/aida_modu.jpg" alt="爱达·魔都号"><div class="wy-cap"><h3>爱达·魔都号</h3><p>2024 年 1 月首航 · 首艘国产大型邮轮</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 任务 2 -->
+  <div class="wy-sec">
+    <div class="wy-sec-head">
+      <span class="wy-no">2</span>
+      <h2>装上遥控器<small>pagination 圆点 + navigation 箭头</small></h2>
+    </div>
+    <p class="wy-txt">HTML 里已经埋好了三个"遥控器"元素：<code>#wyPag2</code>（圆点）、<code>#wyPrev2</code> / <code>#wyNext2</code>（左右箭头）。请通过配置让它们"通电"。</p>
+    <div class="wy-req">
+      <h3>[表情] 任务 2 要求</h3>
+      <p>初始化 <code>#wySw2</code>，实现 4 个效果：<b>① 无缝循环</b>（loop）<b>② 切换动画时长 600 毫秒</b>（speed）<b>③ 圆点分页器且可点击跳转</b>（pagination，别漏 el）<b>④ 两侧箭头可切换</b>（navigation）。</p>
+      <span class="wy-star">[表情] 验证标准：点圆点能跳转、点箭头能翻页、最后一张继续往后翻会回到第一张</span>
+    </div>
+    <div class="wy-demo">
+      <span class="wy-demo-tag">[表情] 演示二 · 圆点可点 + 箭头可切</span>
+      <div class="wy-swiper">
+        <div class="swiper" id="wySw2">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="swiper-imgs/tiangong_1.jpg" alt="天宫空间站"><div class="wy-cap"><h3>天宫空间站</h3><p>三舱结构 · 神舟乘组常年值守</p></div></div>
+            <div class="swiper-slide"><img src="swiper-imgs/fuxing_1.jpg" alt="复兴号动车组"><div class="wy-cap"><h3>复兴号动车组</h3><p>京张高铁智能驾驶 · 百年京张到智能京张</p></div></div>
+            <div class="swiper-slide"><img src="swiper-imgs/c919_1.jpg" alt="C919大飞机"><div class="wy-cap"><h3>C919 大飞机</h3><p>让中国人的大飞机梦照进现实</p></div></div>
+            <div class="swiper-slide"><img src="swiper-imgs/fendouzhe_1.jpg" alt="奋斗者号"><div class="wy-cap"><h3>奋斗者号</h3><p>坐底万米 · 深海探测进入"中国时代"</p></div></div>
+            <div class="swiper-slide"><img src="swiper-imgs/fast_1.jpg" alt="中国天眼"><div class="wy-cap"><h3>中国天眼 FAST</h3><p>南仁东先生 22 年铸就的观天巨目</p></div></div>
+            <!-- zyt_slide6 —— 周怡彤：任务三新增第六件展品 -->
+            <div class="swiper-slide"><img src="swiper-imgs/aida_modu.jpg" alt="爱达·魔都号"><div class="wy-cap"><h3>爱达·魔都号</h3><p>13.55 万吨 · 323.6 米 · 中国造船人的"三颗明珠"</p></div></div>
+          </div>
+          <div class="swiper-pagination" id="wyPag2"></div>
+          <div class="swiper-button-prev" id="wyPrev2"></div>
+          <div class="swiper-button-next" id="wyNext2"></div>
+        </div>
+      </div>
+      <!-- zyt_kbd-note —— 周怡彤：任务三超纲能力说明（keyboard 键盘控制，新增） -->
+      <div class="zyt_fx-note">
+        <b>超纲能力 · keyboard 键盘控制</b>（任务三 ②，课堂没讲过）：先用鼠标<b>点击一次轮播</b>让它获得焦点，再按
+        <span class="zyt_kbd">←</span><span class="zyt_kbd">→</span> 即可翻页；按
+        <span class="zyt_kbd">PageUp</span>/<span class="zyt_kbd">PageDown</span> 同样有效。
+        它由 <code>keyboard.enabled</code> 开启，Swiper 11 的 a11y 模块会顺手给容器加上
+        <code>tabindex="0"</code>，容器能获得焦点才能接收键盘事件。
+      </div>
+    </div>
+  </div>
+
+  <!-- 任务 3 -->
+  <div class="wy-sec">
+    <div class="wy-sec-head">
+      <span class="wy-no">3</span>
+      <h2>让它自己翻页<small>autoplay 自动播放 + loop 无缝续播</small></h2>
+    </div>
+    <p class="wy-txt">网页 Banner 最常见的形态：<b>自己会翻页</b>。<code>autoplay.delay</code> 控制每张停留的毫秒数，<code>disableOnInteraction: false</code> 表示用户手动滑动之后自动播放<b>不停止</b>。</p>
+    <div class="wy-req">
+      <h3>[表情] 任务 3 要求</h3>
+      <p>初始化 <code>#wySw3</code>，实现：<b>① 循环播放</b> <b>② 每 2.6 秒自动翻页</b> <b>③ 用户拖动之后自动播放继续</b> <b>④ 保留底部圆点分页器（#wyPag3）</b>。</p>
+      <span class="wy-star">[表情] 验证标准：什么都不做它会自己翻；拖一下松手后，它还能接着自动翻</span>
+    </div>
+    <div class="wy-demo">
+      <span class="wy-demo-tag">[表情] 演示三 · 每 2.6 秒自动翻页（救活后什么都不用做，看着就行）</span>
+      <div class="wy-swiper">
+        <div class="swiper" id="wySw3">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="swiper-imgs/tiangong_1.jpg" alt="天宫空间站"><div class="wy-cap"><h3>天宫空间站</h3><p>巡天遥看一千河</p></div></div>
+            <div class="swiper-slide"><img src="swiper-imgs/fuxing_1.jpg" alt="复兴号动车组"><div class="wy-cap"><h3>复兴号动车组</h3><p>中国速度 · 风驰电掣</p></div></div>
+            <div class="swiper-slide"><img src="swiper-imgs/c919_1.jpg" alt="C919大飞机"><div class="wy-cap"><h3>C919 大飞机</h3><p>蓝天之上 · 大国担当</p></div></div>
+            <div class="swiper-slide"><img src="swiper-imgs/fendouzhe_1.jpg" alt="奋斗者号"><div class="wy-cap"><h3>奋斗者号</h3><p>万米深潜 · 无畏探索</p></div></div>
+            <div class="swiper-slide"><img src="swiper-imgs/fast_1.jpg" alt="中国天眼"><div class="wy-cap"><h3>中国天眼 FAST</h3><p>仰望星空 · 脚踏实地</p></div></div>
+            <!-- zyt_slide6 —— 周怡彤：任务三新增第六件展品 -->
+            <div class="swiper-slide"><img src="swiper-imgs/aida_modu.jpg" alt="爱达·魔都号"><div class="wy-cap"><h3>爱达·魔都号</h3><p>向海图强 · 大邮轮时代</p></div></div>
+          </div>
+          <div class="swiper-pagination" id="wyPag3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 任务 4 -->
+  <div class="wy-sec">
+    <div class="wy-sec-head">
+      <span class="wy-no">4</span>
+      <h2>六种效果随心换<small>effect 参数 + 进阶：按钮实时切换</small></h2>
+    </div>
+    <p class="wy-txt">改一个 <code>effect</code> 参数，轮播立刻换一种"性格"：slide / fade / cube / coverflow / flip / cards。上面的 6 个按钮已经绑好了点击事件（读取 <code>btn.dataset.fx</code>），JS 还需要你补两段。</p>
+    <div class="wy-req">
+      <h3>[表情] 任务 4 要求</h3>
+      <p><b>基础分</b>：初始化 <code>#wySw4</code>，实现循环 + 自动播放（3.2 秒）+ 圆点分页器（#wyPag4），初始效果为 <code>'slide'</code>，动画时长 800 毫秒。</p>
+      <p><b>进阶分</b>：补全按钮点击事件中的 TODO——实现点击按钮<b>切换效果</b>。提示：Swiper 动态换 effect 不能只改参数，需要<b>先销毁旧实例再重建</b>（destroy + new）。</p>
+      <span class="wy-star">[表情] 验证标准：基础分——轮播自动翻页；进阶分——点 cube 按钮变 3D 立方体、点 fade 变淡入淡出</span>
+    </div>
+    <div class="wy-fx">
+      <button class="wy-on" data-fx="slide">slide 平推（默认·稳重）</button>
+      <button data-fx="fade">fade 淡入淡出（优雅）</button>
+      <button data-fx="cube">cube 3D 立方体（炫酷）</button>
+      <button data-fx="coverflow">coverflow 画廊堆叠（沉浸）</button>
+      <button data-fx="flip">flip 翻页（复古）</button>
+      <button data-fx="cards">cards 卡片（俏皮）</button>
+      <!-- zyt_fx7 —— 周怡彤：任务二新增第 7 个按钮，effect: "creative"（课堂未讲） -->
+      <button data-fx="creative">creative 电影墙（第 7 种·课堂未讲）★</button>
+    </div>
+    <div class="wy-demo">
+      <span class="wy-demo-tag">[表情] 演示四 · 效果实验台（点按钮切换 effect）</span>
+      <div class="wy-swiper">
+        <div class="swiper" id="wySw4">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="swiper-imgs/tiangong_1.jpg" alt="天宫空间站"><div class="wy-cap"><h3>天宫空间站</h3><p>试试上面的效果按钮</p></div></div>
+            <div class="swiper-slide"><img src="swiper-imgs/fuxing_1.jpg" alt="复兴号动车组"><div class="wy-cap"><h3>复兴号动车组</h3><p>同一组照片，六种讲述方式</p></div></div>
+            <div class="swiper-slide"><img src="swiper-imgs/c919_1.jpg" alt="C919大飞机"><div class="wy-cap"><h3>C919 大飞机</h3><p>企业官网爱用 fade</p></div></div>
+            <div class="swiper-slide"><img src="swiper-imgs/fendouzhe_1.jpg" alt="奋斗者号"><div class="wy-cap"><h3>奋斗者号</h3><p>游戏网站爱用 cube</p></div></div>
+            <div class="swiper-slide"><img src="swiper-imgs/fast_1.jpg" alt="中国天眼"><div class="wy-cap"><h3>中国天眼 FAST</h3><p>相册页面爱用 coverflow</p></div></div>
+            <!-- zyt_slide6 —— 周怡彤：任务三新增第六件展品 -->
+            <div class="swiper-slide"><img src="swiper-imgs/aida_modu.jpg" alt="爱达·魔都号"><div class="wy-cap"><h3>爱达·魔都号</h3><p>第七种效果 creative 用它试试"电影墙"</p></div></div>
+          </div>
+          <div class="swiper-pagination" id="wyPag4"></div>
+        </div>
+      </div>
+      <!-- zyt_creative-note —— 周怡彤：任务二 creative 电影墙参数说明（新增） -->
+      <div class="zyt_fx-note">
+        <b>第 7 种效果 · creative（自定义变换）</b>：点「creative 电影墙」后，<b>上一张</b>缩小左移、逆时针倾斜 8° 并后退
+        （<code>translate:['-45%',0,-180]</code> + <code>rotate:[0,0,8]</code> + <code>scale:0.82</code>），
+        <b>下一张</b>从右侧放大推进落位（<code>translate:['100%',0,0]</code> + <code>scale:1.15</code>），
+        像在电影选片墙上抽走一张、推进一张。
+        <code>prev</code> / <code>next</code> 的 transform 分别描述"已经翻过去那张"和"还没进场那张"的位移 / 角度 / 缩放，<b>正在播放的那张永远是原点</b>。
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增：任务一 · 提示词验证台（三次课作业，原有 4 个演示台保持不变） -->
+  <div class="wy-sec" id="zyt_sec_verify">
+    <div class="wy-sec-head">
+      <span class="wy-no">5</span>
+      <h2>提示词验证台<small>任务一 · 需求 → 提示词 → AI 答案 → 贴回页面逐条验证</small></h2>
+    </div>
+    <p class="wy-txt">这一台<b>不是手写的</b>：配置是把下面四条需求"翻译"给 AI 之后，把<b>第二轮答案原样贴进页面</b>的结果。要求逐条验证，不许凭感觉说"应该没问题"。</p>
+    <div class="wy-req">
+      <h3>[表情] 任务一 四条需求</h3>
+      <p><b>①</b> 无缝隙循环（loop）　<b>②</b> 3.2 秒自动翻页，且手动操作后<b>不停止</b>自动播放　<b>③</b> 圆点分页器<b>可点击</b>　<b>④</b> 初始效果为 <code>cube</code></p>
+      <span class="wy-star">[表情] 验证方式：刷新后看它是否自己翻（②）、点圆点是否跳转（③）、立方体是否转起来（④）、第 6 张能否绕回第 1 张（①）</span>
+    </div>
+    <div class="wy-demo">
+      <span class="wy-demo-tag">[表情] 演示五 · AI 第二轮答案上线（#zyt_mySwi4 · cube · 3.2s · loop · 圆点可点）</span>
+      <div class="wy-swiper">
+        <div class="swiper" id="zyt_mySwi4">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="swiper-imgs/tiangong_1.jpg" alt="天宫空间站"><div class="wy-cap"><h3>天宫空间站</h3><p>2022 年全面建成 · 中国人的太空家园</p></div></div>
+            <div class="swiper-slide"><img src="swiper-imgs/fuxing_1.jpg" alt="复兴号动车组"><div class="wy-cap"><h3>复兴号动车组</h3><p>350 km/h · 世界商业运营最高时速</p></div></div>
+            <div class="swiper-slide"><img src="swiper-imgs/c919_1.jpg" alt="C919大飞机"><div class="wy-cap"><h3>C919 大飞机</h3><p>2023 年商业首航 · 国产干线客机</p></div></div>
+            <div class="swiper-slide"><img src="swiper-imgs/fendouzhe_1.jpg" alt="奋斗者号"><div class="wy-cap"><h3>奋斗者号</h3><p>10909 米 · 触碰地球第四极</p></div></div>
+            <div class="swiper-slide"><img src="swiper-imgs/fast_1.jpg" alt="中国天眼"><div class="wy-cap"><h3>中国天眼 FAST</h3><p>500 米口径 · 世界最大单口径射电望远镜</p></div></div>
+            <div class="swiper-slide"><img src="swiper-imgs/aida_modu.jpg" alt="爱达·魔都号"><div class="wy-cap"><h3>爱达·魔都号</h3><p>2024 年 1 月首航 · 首艘国产大型邮轮</p></div></div>
+          </div>
+          <div class="swiper-pagination" id="zyt_pagVerify"></div>
+        </div>
+      </div>
+      <div class="zyt_fx-note">
+        <b>验证结论（一句话）：</b>刷新后以立方体方式每 3.2 秒自动翻转、拖动松手后仍继续自动播放、圆点可点击跳转、第 6 张之后无缝回到第 1 张 —— 四条需求全部满足。
+        两轮提示词与 AI 原始回答全文见 <a href="swiper-ai-log.html">提示词与 AI 对话记录 →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wy-back"><a href="index.html">← 返回课堂实践中心</a>　<a href="swiper-lesson.html">查看教师讲解版 →</a>　<a href="swiper-ai-log.html">提示词与 AI 对话记录 →</a></div>
+
+  <footer>Swiper 课堂操作任务 · 大国重器光影展（学生版） · 高级网页设计 · 2026-2027-1</footer>
+</div>
+
+<script>
+  // ══════════════════════════════════════════════════════════
+  //  [表情] 学生作答区：把 4 个轮播全部救活（参考各演示台上方的绿色任务卡）
+  // ══════════════════════════════════════════════════════════
+
+  // ── 任务 1：初始化 #wySw1，让它至少可以拖动 ──
+  // TODO: 在这里写你的代码
+     var swiper = new Swiper("#wySw1", {});
+
+  // ── 任务 2：初始化 #wySw2，循环 + 600ms + 圆点可点 + 箭头切换 ──
+  // TODO: 在这里写你的代码
+var wySw2 = new Swiper("#wySw2", {
+  speed: 600,
+  loop: true,
+  pagination: {
+    el: "#wyPag2",
+    clickable: true,
+  },
+  navigation: {
+    nextEl: "#wyNext2",
+    prevEl: "#wyPrev2",
+  },
+  // zyt_keyboard —— 周怡彤：任务三超纲能力，键盘 ← → 翻页（Swiper 11 必须写对象，且 onlyInViewport 只在轮播进入视口时响应）
+  keyboard: {
+    enabled: true,
+    onlyInViewport: true,
+  },
+});
+
+  // ── 任务 3：初始化 #wySw3，循环 + 2.6 秒自动翻页 + 拖动后不停 + 圆点 ──
+  // TODO: 在这里写你的代码
+ var wySw3 = new Swiper("#wySw3", {
+   spaceBetween: 30,
+   centeredSlides: true,
+   autoplay: {
+     delay: 2600,
+     disableOnInteraction: false,
+   },
+   pagination: {
+     el: "#wyPag3",
+     clickable: true,
+   },
+   navigation: {
+     nextEl: "#wyNext3",
+     prevEl: "#wyPrev3",
+   },
+ });
+
+  // ── 任务 4：初始化 #wySw4，循环 + 3.2 秒自动播放 + 圆点 + 初始 effect ──
+  // 作者：杨祺轩（2026-11-06 完成）
+  var yqxFx = 'slide';   // 当前轮播效果名称，默认 slide
+  var yqxSw4 = null;     // 轮播实例（销毁重建时需要用到）
+
+  // 该函数用于按指定效果创建 #wySw4 轮播实例，销毁重建时复用同一份配置
+  function yqx_buildSw4(fx) {
+    return new Swiper("#wySw4", {
+      effect: fx,                                   // 切换效果：slide/fade/cube/coverflow/flip/cards
+      // zyt_creativeEffect —— 周怡彤：任务二新增第 7 种效果 creative「电影墙」的参数（仅 effect 为 creative 时生效）
+      creativeEffect: {
+        prev: {                                     // 上一张：缩小 + 左移 + 后退 + 逆时针转 8 度，像被推远的旧胶片
+          translate: ["-45%", 0, -180],
+          rotate: [0, 0, 8],
+          scale: 0.82,
+          opacity: 0.65,
+          shadow: true,
+        },
+        next: {                                     // 下一张：从右侧满幅放大进场，像新胶片贴上前台
+          translate: ["100%", 0, 0],
+          scale: 1.15,
+          opacity: 0.9,
+          shadow: true,
+        },
+        limitProgress: 2,                           // 相邻两张也参与动画，堆叠层次更明显
+      },
+      speed: 800,                                   // 切换动画时长 800 毫秒
+      loop: true,                                   // 无缝循环
+      autoplay: {                                   // 自动播放
+        delay: 3200,                                // 每 3.2 秒翻一页
+        disableOnInteraction: false,                // 用户拖动后继续自动播放
+      },
+      pagination: {                                 // 底部圆点分页器
+        el: "#wyPag4",
+        clickable: true,
+      },
+    });
+  }
+  yqxSw4 = yqx_buildSw4(yqxFx);                     // 初始用 slide 效果创建
+
+
+  // ── 任务 4 进阶：补全按钮点击事件，实现六种效果实时切换 ──
+  // 提示 1：动态换 effect 只改参数是无效的，必须销毁旧实例再重建（destroy + new）
+  // 提示 2：按钮上已有 data-fx 属性，用 btn.dataset.fx 读取要切换的效果名
+  document.querySelectorAll('.wy-fx button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      // TODO 1：先给当前按钮加 wy-on 类、其余按钮去掉 wy-on（高亮当前按钮）
+      document.querySelectorAll('.wy-fx button').forEach(function(b){
+        b.classList.remove('wy-on');
+      });
+      btn.classList.add('wy-on');
+
+      // TODO 2：销毁旧的 wySw4 实例（deleteInstance + cleanStyles，清掉旧效果留下的行内样式）
+      yqxSw4.destroy(true, true);
+
+      // TODO 3：用新 effect 重建实例（把其它配置原样保留）
+      yqxFx = btn.dataset.fx;                       // 从按钮的 data-fx 读取新效果名
+      yqxSw4 = yqx_buildSw4(yqxFx);
+    });
+  });
+
+
+  // ══════════════════════════════════════════════════════════
+  //  zyt_verify —— 周怡彤：任务一「提示词验证台」（演示五）初始化
+  //  以下配置即提示词第二轮 AI 答案的落地版，四条需求逐项对应
+  // ══════════════════════════════════════════════════════════
+  // 功能: 初始化 #zyt_mySwi4，实现 ① loop 无缝循环 ② 3.2 秒自动播放且交互后不停 ③ 圆点可点击 ④ 初始 cube
+  var zyt_swVerify = new Swiper("#zyt_mySwi4", {
+    effect: "cube",                                 // ④ 初始效果：立方体
+    cubeEffect: {                                   // 立方体的立体参数（阴影 + 跟随投影）
+      shadow: true,
+      shadowOffset: 20,
+      shadowScale: 0.94,
+    },
+    speed: 800,                                     // 切换动画 800ms
+    loop: true,                                     // ① 无缝循环
+    autoplay: {                                     // ② 自动播放
+      delay: 3200,                                  //    每 3.2 秒翻一页
+      disableOnInteraction: false,                  //    手动拖动 / 点圆点后不停止
+    },
+    pagination: {                                   // ③ 圆点分页器
+      el: "#zyt_pagVerify",
+      clickable: true,
+    },
+  });
+</script>
+</body>
+</html>

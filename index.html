@@ -1,227 +1,930 @@
 ﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>图标陈列 · Icon Archive</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  /* ===== zyt 设计 token ===== */
-  :root {
-    --zyt-bg: #F5F3EE;
-    --zyt-ink: #1C1917;
-    --zyt-muted: #6B635A;
-    --zyt-border: #D9D4C7;
-    --zyt-card: #FFFFFF;
-    --zyt-accent-warm: #8B4513;   /* iconfont-1 对应 */
-    --zyt-accent-cool: #3A6FF8;  /* iconfont-2 对应 */
-    --zyt-serif: 'Playfair Display', Georgia, serif;
-    --zyt-sans: 'Inter', -apple-system, sans-serif;
-    --zyt-grotesk: 'Space Grotesk', 'Inter', sans-serif;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>周怡彤的《高级网页设计》课堂实践</title>
+  <style>
+    :root {
+      --bg-1: #f4f7ff;
+      --bg-2: #eef6ff;
+      --card: rgba(255, 255, 255, 0.88);
+      --card-strong: #ffffff;
+      --primary: #4f7cff;
+      --primary-deep: #2d5bff;
+      --accent: #ff7aa2;
+      --accent-soft: #ffd7e6;
+      --text: #22314d;
+      --muted: #6b7a99;
+      --line: rgba(79, 124, 255, 0.14);
+      --shadow: 0 16px 40px rgba(51, 73, 128, 0.12);
+      --success: #39b38a;
+      --warning: #f9a826;
+    }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-  body {
-    font-family: var(--zyt-sans);
-    background-color: var(--zyt-bg);
-    color: var(--zyt-ink);
-    line-height: 1.6;
-    min-height: 100vh;
-    padding: 4rem 1.5rem;
-  }
+    html {
+      scroll-behavior: smooth;
+    }
 
-  .zyt_container {
-    max-width: 960px;
-    margin: 0 auto;
-  }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(143, 196, 255, 0.26), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(255, 156, 182, 0.2), transparent 24%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      min-height: 100vh;
+    }
 
-  /* —— 头部 —— */
-  .zyt_header {
-    text-align: center;
-    margin-bottom: 4rem;
-  }
-  .zyt_eyebrow {
-    font-family: var(--zyt-sans);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.2em;
-    color: var(--zyt-muted);
-    margin-bottom: 1.5rem;
-  }
-  .zyt_title {
-    font-family: var(--zyt-serif);
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.01em;
-    margin-bottom: 1.25rem;
-  }
-  .zyt_subtitle {
-    font-size: 1.05rem;
-    color: var(--zyt-muted);
-    max-width: 520px;
-    margin: 0 auto;
-  }
+    .page {
+      width: min(1100px, calc(100% - 32px));
+      margin: 32px auto 48px;
+    }
 
-  /* —— 卡片网格 —— */
-  .zyt_grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-    gap: 1.5rem;
-  }
-  .zyt_card {
-    display: block;
-    background: var(--zyt-card);
-    border: 1px solid var(--zyt-border);
-    padding: 2.5rem 2rem;
-    text-decoration: none;
-    color: var(--zyt-ink);
-    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
-    position: relative;
-    overflow: hidden;
-  }
-  .zyt_card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%;
-    height: 3px;
-    background: var(--zyt-accent);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-  .zyt_card:hover {
-    border-color: var(--zyt-accent);
-    box-shadow: 0 8px 32px rgba(28, 25, 23, 0.08);
-    transform: translateY(-2px);
-  }
-  .zyt_card:hover::before { opacity: 1; }
+    .hero {
+      background: linear-gradient(135deg, rgba(79, 124, 255, 0.95), rgba(72, 180, 255, 0.9));
+      color: #fff;
+      border-radius: 28px;
+      padding: 40px 38px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
 
-  .zyt_card[data-variant="warm"] { --zyt-accent: var(--zyt-accent-warm); }
-  .zyt_card[data-variant="cool"] { --zyt-accent: var(--zyt-accent-cool); }
-  .zyt_card[data-variant="green"] { --zyt-accent: #3E7C59; }
-  .zyt_card[data-variant="red"] { --zyt-accent: #FF3B5C; }
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+    }
 
-  .zyt_card_num {
-    font-family: var(--zyt-serif);
-    font-size: 0.875rem;
-    color: var(--zyt-muted);
-    font-style: italic;
-    margin-bottom: 1rem;
-  }
-  .zyt_card_title {
-    font-family: var(--zyt-serif);
-    font-size: 1.75rem;
-    font-weight: 600;
-    margin-bottom: 0.75rem;
-  }
-  .zyt_card_desc {
-    font-size: 0.92rem;
-    color: var(--zyt-muted);
-    margin-bottom: 1.5rem;
-  }
-  .zyt_card_meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 0.8rem;
-    color: var(--zyt-muted);
-    border-top: 1px solid var(--zyt-border);
-    padding-top: 1rem;
-  }
-  .zyt_card_meta .zyt_tag {
-    display: inline-block;
-    padding: 0.2rem 0.6rem;
-    border: 1px solid var(--zyt-border);
-    font-family: var(--zyt-grotesk);
-    font-size: 0.7rem;
-    letter-spacing: 0.05em;
-    color: var(--zyt-ink);
-  }
-  .zyt_card:hover .zyt_card_meta .zyt_tag {
-    border-color: var(--zyt-accent);
-    color: var(--zyt-accent);
-  }
-  .zyt_card_arrow {
-    font-family: var(--zyt-grotesk);
-    font-weight: 500;
-    letter-spacing: 0.05em;
-  }
+    .hero::before {
+      width: 240px;
+      height: 240px;
+      right: -50px;
+      top: -70px;
+    }
 
-  /* —— 页脚 —— */
-  .zyt_footer {
-    margin-top: 5rem;
-    text-align: center;
-    font-size: 0.8rem;
-    color: var(--zyt-muted);
-  }
+    .hero::after {
+      width: 180px;
+      height: 180px;
+      left: -30px;
+      bottom: -60px;
+    }
 
-  @media (max-width: 480px) {
-    body { padding: 2.5rem 1rem; }
-    .zyt_card { padding: 2rem 1.5rem; }
-  }
-</style>
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 7px 14px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 3vw, 3rem);
+      line-height: 1.2;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      margin-top: 14px;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 760px;
+    }
+
+    .top-meta {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .meta-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.9rem;
+    }
+
+    .content {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .catalog {
+      padding: 28px 28px 18px;
+    }
+
+    .section-title {
+      margin: 0 0 18px;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 0 0 6px rgba(79, 124, 255, 0.12);
+    }
+
+    .modules {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .module-card {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--card-strong), rgba(240, 246, 255, 0.9));
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px 16px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 8px 18px rgba(43, 67, 110, 0.05);
+    }
+
+    .module-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 30px rgba(61, 77, 120, 0.12);
+      border-color: rgba(79, 124, 255, 0.32);
+    }
+
+    .module-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .module-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), #7ea2ff);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.25);
+    }
+
+    .module-tag {
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--success);
+      background: rgba(57, 179, 138, 0.08);
+      border: 1px solid rgba(57, 179, 138, 0.15);
+    }
+
+    .module-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+    }
+
+    .module-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    .prompt {
+      padding: 26px 24px;
+    }
+
+    .prompt-box {
+      background: linear-gradient(180deg, rgba(255, 122, 162, 0.08), rgba(79,124,255,0.04));
+      border: 1px solid rgba(255, 122, 162, 0.2);
+      border-radius: 18px;
+      padding: 18px 18px 14px;
+    }
+
+    .prompt-box h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: var(--primary-deep);
+    }
+
+    .prompt-box blockquote {
+      margin: 0;
+      color: var(--text);
+      line-height: 1.8;
+      font-size: 0.96rem;
+    }
+
+    .summary {
+      margin-top: 30px;
+      padding: 24px 26px;
+    }
+
+    .summary-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .summary-list li {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(79, 124, 255, 0.04);
+      border: 1px solid rgba(79, 124, 255, 0.09);
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .summary-list strong {
+      color: var(--primary-deep);
+    }
+
+    /* zyt_group-title —— 周怡彤：目录分组标题（新增实践入口区块） */
+    .zyt_group-title {
+      grid-column: 1 / -1;
+      margin: 14px 0 2px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--line);
+      font-size: 1.12rem;
+      color: var(--primary-deep);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .zyt_group-title small {
+      font-weight: normal;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* zyt_fs-* —— 周怡彤：全栈展示模块（深色面板，与截图的星空科技风统一） */
+    .zyt_fs-showcase {
+      grid-column: 1 / -1;
+      margin-top: 6px;
+      border-radius: 22px;
+      padding: 22px 20px 24px;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(79, 140, 255, 0.22), transparent 30%),
+        radial-gradient(circle at 88% 92%, rgba(53, 214, 196, 0.16), transparent 32%),
+        linear-gradient(160deg, #0b1026 0%, #121a3a 55%, #0a1230 100%);
+      border: 1px solid rgba(120, 160, 240, 0.22);
+      box-shadow: 0 18px 40px rgba(10, 16, 40, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+    .zyt_fs-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .zyt_fs-head h3 {
+      margin: 0;
+      color: #eef3ff;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .zyt_fs-head h3::before {
+      content: "";
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4f8cff, #35d6c4);
+      box-shadow: 0 0 10px rgba(79, 140, 255, 0.7);
+    }
+    .zyt_fs-sub { color: #9fb0d6; font-size: 0.8rem; white-space: nowrap; }
+    .zyt_fs-desc { color: #b9c7e6; font-size: 0.86rem; line-height: 1.75; margin: 0 0 16px; }
+    .zyt_fs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .zyt_fs-thumb {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: zoom-in;
+      border: 1px solid rgba(120, 160, 240, 0.22);
+      background: #0a1230;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .zyt_fs-thumb:hover,
+    .zyt_fs-thumb:focus-visible {
+      transform: translateY(-3px);
+      border-color: rgba(79, 140, 255, 0.6);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+      outline: none;
+    }
+    .zyt_fs-thumb img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .zyt_fs-thumb:hover img { transform: scale(1.05); }
+    .zyt_fs-num {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(79, 140, 255, 0.85);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: bold;
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(4px);
+    }
+    .zyt_fs-cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 9px 10px 8px;
+      background: linear-gradient(180deg, transparent, rgba(6, 12, 30, 0.92));
+      color: #cfdbf5;
+      font-size: 0.76rem;
+      line-height: 1.45;
+    }
+    .zyt_fs-cap b { display: block; color: #fff; font-size: 0.82rem; margin-bottom: 2px; }
+
+    /* zyt_fs-lb —— 周怡彤：点击缩略图后的放大灯箱 */
+    .zyt_fs-lb {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(5, 8, 20, 0.86);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .zyt_fs-lb.open { display: flex; }
+    .zyt_fs-lb-inner {
+      max-width: 1100px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .zyt_fs-lb-img {
+      max-width: 100%;
+      max-height: 78vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(120, 160, 240, 0.3);
+      background: #0a1230;
+    }
+    .zyt_fs-lb-cap { color: #cfdbf5; font-size: 0.9rem; text-align: center; max-width: 820px; line-height: 1.6; }
+    .zyt_fs-lb-cap b { color: #fff; }
+    .zyt_fs-lb-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(120, 160, 240, 0.35);
+      background: rgba(20, 30, 60, 0.7);
+      color: #eaf0ff;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease;
+      user-select: none;
+    }
+    .zyt_fs-lb-btn:hover { background: rgba(79, 140, 255, 0.85); }
+    .zyt_fs-prev { left: 18px; }
+    .zyt_fs-next { right: 18px; }
+    .zyt_fs-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(120, 160, 240, 0.35);
+      background: rgba(20, 30, 60, 0.7);
+      color: #eaf0ff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease;
+    }
+    .zyt_fs-close:hover { background: rgba(255, 90, 90, 0.72); }
+    .zyt_fs-counter {
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #9fb0d6;
+      font-size: 0.85rem;
+      background: rgba(20, 30, 60, 0.6);
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(120, 160, 240, 0.25);
+    }
+    @media (max-width: 560px) {
+      .zyt_fs-lb-btn { width: 38px; height: 38px; font-size: 1.2rem; }
+      .zyt_fs-prev { left: 8px; }
+      .zyt_fs-next { right: 8px; }
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 20px 0 10px;
+    }
+
+    @media (max-width: 780px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 28px 20px;
+      }
+
+      .catalog,
+      .prompt,
+      .summary {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="zyt_container">
-
-  <header class="zyt_header">
-    <p class="zyt_eyebrow">CURATED · 2026</p>
-    <h1 class="zyt_title">图标作为艺术形式</h1>
-    <p class="zyt_subtitle">两种截然不同的呈现方式，探索图标在当代界面设计中的表达力与可能性。</p>
-  </header>
-
-  <main class="zyt_grid">
-
-    <a href="iconfont-1.html" class="zyt_card" data-variant="warm">
-      <p class="zyt_card_num">— I.</p>
-      <h2 class="zyt_card_title">Font Awesome 字体图标</h2>
-      <p class="zyt_card_desc">经典字体图标方案。通过 CSS 类名直接调用数百个预绘图标，零额外请求，适合快速构建与统一风格。</p>
-      <div class="zyt_card_meta">
-        <span class="zyt_tag">FONT ICON</span>
-        <span class="zyt_card_arrow">进入 →</span>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="tag">课堂实践 · 课程导航页</div>
+        <h1>周怡彤的《高级网页设计》课堂实践</h1>
+        <p class="subtitle">
+          这里汇总了本课程中已完成的网页案例与后续学习模块，展示前端基础、布局与图标应用的阶段性成果。
+        </p>
+        <div class="top-meta">
+          <span class="meta-pill">课程主题：高级网页设计</span>
+          <span class="meta-pill">课题：原生代码实践</span>
+          <span class="meta-pill">目录：持续更新</span>
+        </div>
       </div>
-    </a>
+    </header>
 
-    <a href="iconfont-2.html" class="zyt_card" data-variant="cool">
-      <p class="zyt_card_num">— II.</p>
-      <h2 class="zyt_card_title">Lucide SVG 图标</h2>
-      <p class="zyt_card_desc">现代 SVG 图标方案。每个图标都是矢量路径，可自由调整颜色、描边粗细与尺寸，精确控制每一处细节。</p>
-      <div class="zyt_card_meta">
-        <span class="zyt_tag">SVG · LINEAR</span>
-        <span class="zyt_card_arrow">进入 →</span>
-      </div>
-    </a>
+    <main class="content">
+      <section class="panel catalog" aria-labelledby="catalog-title">
+        <h2 id="catalog-title" class="section-title">课堂目录</h2>
+        <div class="modules">
+          <a class="module-card" href="./flex.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon">✦</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>Flex复习</h3>
+            <p>复习弹性布局示例，包括导航栏、三栏布局、卡片布局与侧边栏结构。</p>
+          </a>
 
-    <a href="iconfont-3.html" class="zyt_card" data-variant="green">
-      <p class="zyt_card_num">— III.</p>
-      <h2 class="zyt_card_title">移动端底导航 · 字体图标</h2>
-      <p class="zyt_card_desc">「藏集」市集 App。iconfont 字体图标驱动四项固定底导航，含数字徽章与红点，宽度自适应演示。</p>
-      <div class="zyt_card_meta">
-        <span class="zyt_tag">FONT-CLASS · TABBAR</span>
-        <span class="zyt_card_arrow">进入 →</span>
-      </div>
-    </a>
+          <a class="module-card" href="./svg.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon">⬢</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>SVG图标</h3>
+            <p>使用 SVG 图标与交互切换效果，展示图标导航的制作思路与实现方式。</p>
+          </a>
 
-    <a href="iconfont-4.html" class="zyt_card" data-variant="red">
-      <p class="zyt_card_num">— IV.</p>
-      <h2 class="zyt_card_title">移动端底导航 · SVG</h2>
-      <p class="zyt_card_desc">「Pulse」社交 App。iconfont SVG symbol 雪碧图驱动同款底导航，currentColor 控色，红点呼吸动效。</p>
-      <div class="zyt_card_meta">
-        <span class="zyt_tag">SVG-SYMBOL · TABBAR</span>
-        <span class="zyt_card_arrow">进入 →</span>
-      </div>
-    </a>
+          <a class="module-card" href="./font/date%20Type.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #35b8a0, #1687a7);">▣</div>
+              <span class="module-tag">后续模板</span>
+            </div>
+            <h3>数据类型与运算符</h3>
+            <p>学习 JavaScript 数据类型、运算符、类型转换、循环判断与基础算法实践。</p>
+          </a>
 
-  </main>
+          <a class="module-card" href="./object.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #e9a23b, #dc6b45);">{ }</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>JS对象</h3>
+            <p>练习对象的创建、属性与方法、对象遍历，以及引用赋值的特点。</p>
+          </a>
 
-  <footer class="zyt_footer">
-    图标艺术陈列室 · Icon Archive ｜ <a href="shijian.html" style="color:inherit;">课堂实践导航 →</a>
-  </footer>
+          <a class="module-card" href="./JSobject.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #ff7a59, #e84a5f);">{ }</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>JS对象的应用</h3>
+            <p>通过学生明信片案例练习对象属性、方法、this 指向与年级更新。</p>
+          </a>
 
-</div>
+          <a class="module-card" href="./font/function.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #537cce, #35a8b5);">ƒ</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>JS函数</h3>
+            <p>通过猜数字小游戏了解匿名函数、箭头函数、随机数生成与函数调用。</p>
+          </a>
+
+          <a class="module-card" href="./function_apply.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #7359a5, #537cce);">ƒ()</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>函数的三个方法应用</h3>
+            <p>结合抓小球游戏，了解函数方法、事件监听与定时器的应用。</p>
+          </a>
+
+          <a class="module-card" href="./JS_obj_fun005.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #7359a5, #be5b88);">JS</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>JS内部对象</h3>
+            <p>通过示例了解 Math、Date 与数组对象的常用属性和方法。</p>
+          </a>
+
+          <a class="module-card" href="./event005.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #248a78, #58b88a);">↕</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>事件的冒泡与捕获</h3>
+            <p>观察事件在 DOM 元素间的传播顺序，并练习停止冒泡和事件监听。</p>
+          </a>
+
+          <!-- zyt_group-title —— 周怡彤：以下为后续新建实践页面入口（2026-11-06 补充） -->
+          <h3 class="zyt_group-title">图标 · 组件 · 交互实践 <small>后续新建页面入口</small></h3>
+
+          <a class="module-card" href="./iconfont-1.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #6b5ce7, #8e7cf3);">Fw</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>Font Awesome 图标陈列室</h3>
+            <p>字体图标方式加载 Font Awesome，收藏陈列室风格分类展示与点击复制。</p>
+          </a>
+
+          <a class="module-card" href="./iconfont-2.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #0ea5e9, #2563eb);">Lu</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>Lucide SVG 图标装置</h3>
+            <p>SVG 方式加载 Lucide 图标，控制面板实时调节描边粗细、尺寸与颜色。</p>
+          </a>
+
+          <a class="module-card" href="./iconfont-3.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #2f5d3a, #5a8a5e);">藏</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>移动端底导航 · 字体图标</h3>
+            <p>「藏集」市集案例：iconfont 字体图标实现固定自适应底导航、数字徽章与红点。</p>
+          </a>
+
+          <a class="module-card" href="./iconfont-4.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #ff3b5c, #ff7a8a);">P</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>移动端底导航 · SVG 图标</h3>
+            <p>「Pulse」社交案例：SVG symbol 引用实现底导航，呼吸红点与徽章交互。</p>
+          </a>
+
+          <a class="module-card" href="./tab-news.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #b3341f, #d95b3a);">闻</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>新闻 Tab 选项卡</h3>
+            <p>国内/省内/国际/最热四栏新闻切换，外部 JS 封装可复用选项卡组件。</p>
+          </a>
+
+          <a class="module-card" href="./zyt_clickrank.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #e2661a, #f08c3a);">榜</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>点击排行侧边栏</h3>
+            <p>按效果图一比一纯 CSS 还原点击排行组件，含徽章、下划线与双 Tab 切换。</p>
+          </a>
+
+          <a class="module-card" href="./swiper-task.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #0f2b5b, #1d5bbf);">轮</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>Swiper 轮播课堂任务</h3>
+            <p>「大国重器光影展」：Swiper 组件初始化与轮播交互补全练习。</p>
+          </a>
+
+          <!-- zyt_entry —— 周怡彤：三次课作业的提示词与 AI 对话记录入口 -->
+          <a class="module-card" href="./swiper-ai-log.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #b45309, #f59e0b);">AI</div>
+              <span class="module-tag">作业留档</span>
+            </div>
+            <h3>提示词与 AI 对话记录</h3>
+            <p>三次课作业过程留档：两轮提示词、AI 原始回答、creative 参数拆解与答辩四连问。</p>
+          </a>
+
+          <!-- zyt_entry —— 周怡彤：古诗卡片（上图下文 + 本地 Node 数据服务器 db/server.js:3004） -->
+          <a class="module-card" href="./zyt_poem.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #7a4a1e, #b08a5a);">诗</div>
+              <span class="module-tag">数据驱动</span>
+            </div>
+            <h3>古诗卡片 · 上图下文</h3>
+            <p>Express 数据服务器（端口 3004）读取 db/db.json 的 poems 并渲染为卡片网格。</p>
+          </a>
+
+          <!-- zyt_group-title —— 周怡彤：移动端触摸事件课堂实践（4 关递进，2026-11-18 新增） -->
+          <h3 class="zyt_group-title">移动端触摸事件 · 4 关递进 <small>观察 → 手势 → 综合 → 设备能力</small></h3>
+
+          <a class="module-card" href="./mobile-events.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #4f8cff, #35d6c4);">触</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>第 1 关 · 事件侦探</h3>
+            <p>触摸事件探针记录 touchstart / move / end / cancel / click 的真实顺序，附观察记录表与验收三问。</p>
+          </a>
+
+          <a class="module-card" href="./mobile-gesture.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #d9542b, #ffb347);">食</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>第 2 关 · 手势卡片</h3>
+            <p>中华美食卡片左右滑动切换：40px 阈值、300ms 冷却、边界提示与 touch-action: pan-y。</p>
+          </a>
+
+          <a class="module-card" href="./mobile-zoom.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #0f4c5c, #2a9d8f);">图</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>第 3 关 · 图片查看器</h3>
+            <p>双指缩放 1~4x、双击 1x/2x、放大后单指拖动，以两指中点为锚点保证缩放不跳。</p>
+          </a>
+
+          <a class="module-card" href="./mobile-sensor.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #6b3a12, #d99a3a);">摇</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>第 4 关 · 摇一摇 + 倾斜视差</h3>
+            <p>摇一摇抽菜谱（阈值 18 + 1.5s 冷却）与 deviceorientation 倾斜视差，含 iOS 授权、无传感器降级与拖动模拟。</p>
+          </a>
+
+          <!-- zyt_group-title —— 周怡彤：三级项目 · QQ 移动端仿做（2026-12-16 新增） -->
+          <h3 class="zyt_group-title">三级项目 · QQ 移动端仿做 <small>前后端分离 · 原生 HTML/CSS/JS</small></h3>
+
+          <a class="module-card" href="./message.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #1a6dd6, #4096ff);">Q</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>QQ 移动端前台（11 页）</h3>
+            <p>消息、联系人、动态三大基础页与加号菜单、个人资料、设置、加好友、动态页管理、个人主页、登录注册一体页（图形验证码）等扩展页，页面间真实跳转。</p>
+          </a>
+
+          <a class="module-card" href="./admin.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #0d7a5f, #2dbd8b);">管</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>QQ 后台管理与仪表盘</h3>
+            <p>用户/好友/动态/AI会话四实体增删改查、搜索分页，ECharts 图表由接口真实数据驱动；完整功能需本地启动后端（双击 start.bat）。</p>
+          </a>
+
+          <a class="module-card" href="./ai.html" target="_blank" rel="noopener noreferrer">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #5b2dbd, #9a6bff);">AI</div>
+              <span class="module-tag">已完成</span>
+            </div>
+            <h3>AI 助手（LLM 应用）</h3>
+            <p>多轮会话式 AI 助手：会话新建/重命名/删除、历史持久化到 MySQL、上下文自动压缩、Token 用量统计与费用估算，经后端代理调用大模型。</p>
+          </a>
+
+          <!-- zyt_group-title —— 周怡彤：全栈展示（AI 服务平台截图，2026-11-27 新增） -->
+          <h3 class="zyt_group-title">全栈展示 · AI 服务平台 <small>前后端联调 · 六大能力模块</small></h3>
+
+          <!-- zyt_fs-showcase —— 周怡彤：全栈项目截图展示（缩略图网格，点击可放大查看） -->
+          <div class="zyt_fs-showcase" id="zyt_fsShowcase">
+            <div class="zyt_fs-head">
+              <h3>课程综合项目 · AI 服务平台</h3>
+              <span class="zyt_fs-sub">Express · 端口 8118 · 硅基流动 / 七牛云</span>
+            </div>
+            <p class="zyt_fs-desc">前后端联调的 AI 服务平台：后端 Express 统一对接大模型 API，前端覆盖在线客服、知识库 RAG、图像识别、语音识别、AI 聊天等能力，并支持硅基流动 / 七牛云多平台热切换。点击下方截图可放大查看。</p>
+            <div class="zyt_fs-grid" id="zyt_fsGrid">
+              <!-- 周怡彤：缩略图由 JS 统一渲染，数据集中在 zyt_fsData 便于维护 -->
+            </div>
+          </div>
+
+          <div class="module-card" aria-label="后续模块待更新" style="cursor: default; opacity: 0.9;">
+            <div class="module-top">
+              <div class="module-icon" style="background: linear-gradient(135deg, #ffb14a, #ff7a59);">＋</div>
+              <span class="module-tag" style="color: var(--warning); background: rgba(249, 168, 38, 0.09); border-color: rgba(249,168,38,0.15);">待更新</span>
+            </div>
+            <h3>其余模块</h3>
+            <p>后续课程内容将持续补充，敬请期待更多网页设计与前端实践案例。</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel prompt" aria-labelledby="prompt-title">
+        <div class="prompt-box">
+          <h3 id="prompt-title">本提示词</h3>
+          <blockquote>
+            之前创建的页面，包括本目录下的所有网页的超链接，使用原生代码，不使用 CDN，新页面名称为 index.html，主题为周怡彤的《高级网页设计》课堂实践，美化页面，课堂目录中包含 Flex 复习、SVG 图标、数据类型与运算符、JS对象、JS对象的应用、JS函数、JS内部对象、事件的冒泡与捕获。页面中包括本提示词。
+          </blockquote>
+        </div>
+      </aside>
+    </main>
+
+    <section class="panel summary" aria-labelledby="summary-title">
+      <h2 id="summary-title" class="section-title">学习成果概览</h2>
+      <ul class="summary-list">
+        <li><strong>Flex复习：</strong> 掌握常用布局结构与响应式排版。</li>
+        <li><strong>SVG图标：</strong> 了解图标的交互式展示与切换。</li>
+        <li><strong>数据类型与运算符：</strong> 练习 JavaScript 基础语法、类型判断与运算逻辑。</li>
+        <li><strong>JS对象：</strong> 掌握对象创建、属性方法、遍历与引用赋值。</li>
+        <li><strong>JS对象的应用：</strong> 使用对象组织学生信息与行为方法。</li>
+        <li><strong>JS函数：</strong> 使用函数拆分猜数字游戏逻辑。</li>
+        <li><strong>JS内部对象：</strong> 练习 Math、Date 与数组对象的使用。</li>
+        <li><strong>事件的冒泡与捕获：</strong> 理解 DOM 事件传播与监听机制。</li>
+        <li><strong>函数的三个方法应用：</strong> 结合抓小球游戏了解函数方法与事件监听。</li>
+      </ul>
+    </section>
+
+    <footer>
+      © 2026 周怡彤 · 高级网页设计课堂实践
+    </footer>
+  </div>
+
+  <!-- zyt_fs-lb —— 周怡彤：全栈展示图片放大灯箱（支持左右切换、Esc 关闭、键盘方向键） -->
+  <div class="zyt_fs-lb" id="zyt_fsLb" role="dialog" aria-modal="true" aria-label="全栈展示截图放大">
+    <div class="zyt_fs-counter" id="zyt_fsCounter">1 / 7</div>
+    <button class="zyt_fs-close" id="zyt_fsClose" type="button" aria-label="关闭">✕</button>
+    <button class="zyt_fs-lb-btn zyt_fs-prev" id="zyt_fsPrev" type="button" aria-label="上一张">‹</button>
+    <div class="zyt_fs-lb-inner">
+      <img class="zyt_fs-lb-img" id="zyt_fsLbImg" src="" alt="" />
+      <div class="zyt_fs-lb-cap" id="zyt_fsLbCap"></div>
+    </div>
+    <button class="zyt_fs-lb-btn zyt_fs-next" id="zyt_fsNext" type="button" aria-label="下一张">›</button>
+  </div>
+
+  <script>
+    // 功能: 全栈展示截图数据（相对首页的图片路径、标题、说明），集中管理便于维护
+    var zyt_fsData = [
+      { src: "fullstack/01-food-siliconflow.jpg", title: "中华美食街 · 在线客服", desc: "提示词工程约束回答范围（营业时间 / 招牌菜 / 配送），平台：硅基流动" },
+      { src: "fullstack/02-service-qwen.jpg", title: "在线客服", desc: "Qwen2.5-7B 模型，覆盖订单查询、配送、退换货、发票等常见问题" },
+      { src: "fullstack/03-kb-rag.jpg", title: "知识库客服", desc: "RAG 检索增强：上传 txt / md / docx / pdf 等文档，基于知识库作答" },
+      { src: "fullstack/04-vision-qwen3vl.jpg", title: "图像识别", desc: "Qwen3-VL 多模态模型，上传图片返回中文描述（主体 / 场景 / 色彩）" },
+      { src: "fullstack/05-asr-sensevoice.jpg", title: "语音识别", desc: "SenseVoiceSmall 模型，上传语音文件返回识别文字，支持一键复制" },
+      { src: "fullstack/06-ai-chat.jpg", title: "AI 聊天", desc: "通用对话助手，硅基流动 / 七牛云双平台热切换，含平台不可用降级提示" },
+      { src: "fullstack/07-food-qiniu.jpg", title: "中华美食街 · 在线客服", desc: "同一页面切换到七牛云平台，验证多平台切换与降级可用性" }
+    ];
+
+    // 功能: 渲染缩略图网格，每张可点击 / 回车打开灯箱
+    var zyt_fsGrid = document.getElementById("zyt_fsGrid");
+    zyt_fsData.forEach(function (zyt_item, zyt_idx) {
+      var zyt_thumb = document.createElement("div");
+      zyt_thumb.className = "zyt_fs-thumb";
+      zyt_thumb.setAttribute("data-zyt-idx", zyt_idx);
+      zyt_thumb.setAttribute("role", "button");
+      zyt_thumb.setAttribute("tabindex", "0");
+      zyt_thumb.setAttribute("aria-label", "查看 " + zyt_item.title);
+      zyt_thumb.innerHTML =
+        '<span class="zyt_fs-num">' + (zyt_idx + 1) + '</span>' +
+        '<img src="' + zyt_item.src + '" alt="' + zyt_item.title + '" loading="lazy" />' +
+        '<div class="zyt_fs-cap"><b>' + zyt_item.title + '</b>' + zyt_item.desc + '</div>';
+
+      // 点击打开灯箱
+      zyt_thumb.addEventListener("click", function () { zyt_fsOpen(zyt_idx); });
+      // 键盘可达：回车 / 空格打开
+      zyt_thumb.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          zyt_fsOpen(zyt_idx);
+        }
+      });
+      zyt_fsGrid.appendChild(zyt_thumb);
+    });
+
+    // 灯箱元素与当前序号
+    var zyt_fsLb = document.getElementById("zyt_fsLb");
+    var zyt_fsLbImg = document.getElementById("zyt_fsLbImg");
+    var zyt_fsLbCap = document.getElementById("zyt_fsLbCap");
+    var zyt_fsCounter = document.getElementById("zyt_fsCounter");
+    var zyt_fsCurrent = 0;
+
+    // 功能: 打开灯箱并显示指定序号的图片，同时锁定页面滚动
+    function zyt_fsOpen(zyt_idx) {
+      zyt_fsCurrent = zyt_idx;
+      zyt_fsRender();
+      zyt_fsLb.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    // 功能: 把当前图片、标题说明、计数写入灯箱
+    function zyt_fsRender() {
+      var zyt_item = zyt_fsData[zyt_fsCurrent];
+      zyt_fsLbImg.src = zyt_item.src;
+      zyt_fsLbImg.alt = zyt_item.title;
+      zyt_fsLbCap.innerHTML = "<b>" + zyt_item.title + "</b>　" + zyt_item.desc;
+      zyt_fsCounter.textContent = (zyt_fsCurrent + 1) + " / " + zyt_fsData.length;
+    }
+
+    // 功能: 关闭灯箱并恢复页面滚动
+    function zyt_fsClose() {
+      zyt_fsLb.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    // 功能: 切换上一张（循环到末尾）
+    function zyt_fsPrev() {
+      zyt_fsCurrent = (zyt_fsCurrent - 1 + zyt_fsData.length) % zyt_fsData.length;
+      zyt_fsRender();
+    }
+
+    // 功能: 切换下一张（循环到开头）
+    function zyt_fsNext() {
+      zyt_fsCurrent = (zyt_fsCurrent + 1) % zyt_fsData.length;
+      zyt_fsRender();
+    }
+
+    // 按钮事件绑定
+    document.getElementById("zyt_fsClose").addEventListener("click", zyt_fsClose);
+    document.getElementById("zyt_fsPrev").addEventListener("click", zyt_fsPrev);
+    document.getElementById("zyt_fsNext").addEventListener("click", zyt_fsNext);
+
+    // 功能: 点击灯箱空白背景（非图片/按钮）关闭
+    zyt_fsLb.addEventListener("click", function (e) {
+      if (e.target === zyt_fsLb) zyt_fsClose();
+    });
+
+    // 功能: 键盘操作——Esc 关闭，左右方向键切换（仅灯箱打开时生效）
+    document.addEventListener("keydown", function (e) {
+      if (!zyt_fsLb.classList.contains("open")) return;
+      if (e.key === "Escape") zyt_fsClose();
+      else if (e.key === "ArrowLeft") zyt_fsPrev();
+      else if (e.key === "ArrowRight") zyt_fsNext();
+    });
+  </script>
 </body>
 </html>
