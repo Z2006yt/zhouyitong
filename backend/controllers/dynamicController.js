@@ -1,4 +1,4 @@
-// 姓名：周怡彤 | 学号：24002120118 | 时间：2026-12-04 | 大模型：GLM-5.3-Flash
+// 姓名：周怡彤 | 学号：24002120118 | 时间：2026-12-18 | 大模型：GLM-5.3-Flash
 // 动态模块：动态列表 / 发布动态 / 点赞
 const { pool } = require('../config/db');
 const { ok, fail, parsePage } = require('../utils/helper');
@@ -46,8 +46,12 @@ exports.publish = async (req, res) => {
 exports.like = async (req, res) => {
   const id = parseInt(req.query.id !== undefined ? req.query.id : (req.body && req.body.id), 10);
   if (!Number.isInteger(id) || id < 1) return fail(res, '动态不存在');
+  const cancel = !!(req.body && req.body.cancel);  // true = 取消赞
   try {
-    const [ret] = await pool.query('UPDATE zyt_dynamics SET likes = likes + 1 WHERE id = ?', [id]);
+    const sql = cancel
+      ? 'UPDATE zyt_dynamics SET likes = GREATEST(likes - 1, 0) WHERE id = ?'
+      : 'UPDATE zyt_dynamics SET likes = likes + 1 WHERE id = ?';
+    const [ret] = await pool.query(sql, [id]);
     if (ret.affectedRows === 0) return fail(res, '动态不存在');
     const [rows] = await pool.query('SELECT likes FROM zyt_dynamics WHERE id = ?', [id]);
     ok(res, { likes: rows[0].likes });

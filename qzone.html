@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<!-- 姓名：周怡彤 | 学号：24002120118 | 时间：2026-12-18 | 大模型：GLM-5.3-Flash -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>QQ空间 · 动态</title>
+<script src="./font/iconfont.js"></script>
+<script src="./js/zyt_common.js"></script>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        background: #000000;
+        color: #ffffff;
+        font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+        min-height: 100vh;
+        padding-bottom: 40px;
+    }
+    /* —— 顶部背景横幅区 —— */
+    .zyt-cover {
+        height: 210px;
+        background: linear-gradient(180deg, #3d3f45 0%, #232528 55%, #000000 100%);
+        position: relative;
+    }
+    /* 顶部浮动按钮组 */
+    .zyt-topbar {
+        position: fixed; top: 12px; left: 0; right: 0;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 0 12px; z-index: 20;
+    }
+    .zyt-topbar .zyt-back {
+        width: 38px; height: 38px; border-radius: 50%;
+        background: rgba(255,255,255,.14); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 20px; text-decoration: none; backdrop-filter: blur(4px);
+        transition: background .2s ease;
+    }
+    .zyt-topbar .zyt-back:active { background: rgba(255,255,255,.28); }
+    .zyt-topbar .zyt-right { display: flex; align-items: center; gap: 8px; }
+    .zyt-pill {
+        background: rgba(255,255,255,.14); color: #e8eaee;
+        border-radius: 16px; padding: 7px 12px; font-size: 12px;
+        backdrop-filter: blur(4px);
+    }
+    .zyt-round {
+        width: 34px; height: 34px; border-radius: 50%;
+        background: rgba(255,255,255,.14); color: #fff;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 15px; text-decoration: none; backdrop-filter: blur(4px);
+        transition: background .2s ease;
+    }
+    .zyt-round:active { background: rgba(255,255,255,.28); }
+    /* —— 资料区（叠压在背景上） —— */
+    .zyt-profile { padding: 0 16px; margin-top: -66px; position: relative; z-index: 10; }
+    .zyt-profile-row { display: flex; align-items: flex-end; gap: 14px; }
+    .zyt-avatar {
+        width: 74px; height: 74px; border-radius: 50%;
+        background: linear-gradient(135deg, #1a6dd6, #4096ff);
+        color: #fff; font-size: 30px;
+        display: flex; align-items: center; justify-content: center;
+        border: 3px solid rgba(255,255,255,.2); flex-shrink: 0;
+    }
+    .zyt-pinfo { padding-bottom: 4px; }
+    .zyt-pname { font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .zyt-vip { background: linear-gradient(135deg, #f5c542, #d99a3a); color: #3d2a00; font-size: 10px; border-radius: 8px; padding: 2px 7px; font-weight: 700; }
+    .zyt-stats { margin-top: 6px; font-size: 13px; color: #d5d8de; display: flex; align-items: center; gap: 6px; }
+    /* —— 五宫格工具栏 —— */
+    .zyt-toolbar {
+        display: flex; justify-content: space-around;
+        margin: 22px 8px 6px; text-align: center;
+    }
+    .zyt-tool { width: 20%; cursor: pointer; transition: opacity .2s ease; }
+    .zyt-tool:active { opacity: .55; }
+    .zyt-tool .t-ico {
+        width: 44px; height: 44px; margin: 0 auto;
+        border: 1.5px solid #4a4d55; border-radius: 12px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 20px; color: #e8eaee;
+    }
+    .zyt-tool .t-txt { font-size: 12px; color: #aaa; margin-top: 6px; }
+    /* —— 分享新鲜事输入条 —— */
+    .zyt-share {
+        margin: 12px 14px; background: #1c1e22; border-radius: 14px;
+        padding: 13px 14px; display: flex; align-items: center; gap: 8px;
+    }
+    .zyt-share input {
+        flex: 1; background: transparent; border: none; outline: none;
+        color: #e8eaee; font-size: 14px; font-family: inherit;
+    }
+    .zyt-share input::placeholder { color: #666; }
+    .zyt-share .s-ico { color: #999; font-size: 17px; cursor: pointer; }
+    .zyt-share .s-send { color: #4096ff; font-weight: 600; font-size: 14px; cursor: pointer; }
+    /* —— 动态卡片 —— */
+    .zyt-feed { padding: 4px 16px; }
+    .zyt-card { padding: 14px 0 12px; }
+    .zyt-card + .zyt-card { border-top: 1px solid #161719; }
+    .zyt-card-head { display: flex; align-items: center; gap: 10px; }
+    .zyt-card-avatar {
+        width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+        color: #fff; font-size: 17px;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .zyt-card-name { font-size: 15px; font-weight: 600; color: #e8eaee; }
+    .zyt-card-more { margin-left: auto; color: #999; letter-spacing: 2px; cursor: pointer; }
+    .zyt-card-content { margin: 10px 0 8px 52px; font-size: 15px; line-height: 1.55; color: #e8eaee; word-break: break-all; }
+    .zyt-card-time { margin-left: 52px; font-size: 12px; color: #666; }
+    .zyt-card-acts { margin: 10px 0 0 52px; display: flex; justify-content: space-between; max-width: 210px; }
+    .zyt-act { color: #999; font-size: 17px; cursor: pointer; transition: color .2s ease, transform .15s ease; }
+    .zyt-act:active { transform: scale(1.25); }
+    .zyt-act.liked { color: #4096ff; }
+    .zyt-act-num { font-size: 13px; margin-left: 3px; }
+    .zyt-comment {
+        margin: 10px 0 0 52px; background: #1c1e22; border-radius: 12px;
+        padding: 10px 12px; display: flex; align-items: center; gap: 8px;
+    }
+    .zyt-comment .c-ava {
+        width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+        background: linear-gradient(135deg, #1a6dd6, #4096ff);
+        color: #fff; font-size: 12px;
+        display: flex; align-items: center; justify-content: center;
+    }
+    .zyt-comment input { flex: 1; background: transparent; border: none; outline: none; color: #e8eaee; font-size: 13px; font-family: inherit; }
+    .zyt-comment input::placeholder { color: #666; }
+    .zyt-end { text-align: center; color: #555; font-size: 13px; padding: 26px 0 10px; }
+    .zyt-tip { text-align: center; font-size: 11px; color: #555; padding: 4px 0 0; }
+    .zyt-loading { text-align: center; color: #666; font-size: 13px; padding: 26px 0; }
+</style>
+</head>
+<body>
+    <!-- 顶部背景横幅 -->
+    <div class="zyt-cover"></div>
+
+    <!-- 顶部浮动按钮：返回动态页 / 右侧功能钮 -->
+    <div class="zyt-topbar">
+        <a class="zyt-back" href="dynamic.html">‹</a>
+        <div class="zyt-right">
+            <span class="zyt-pill">☠ 空友爱看</span>
+            <a class="zyt-round" href="javascript:void(0)" id="zytBellBtn">🔔</a>
+            <a class="zyt-round" href="settings.html">⚙️</a>
+        </div>
+    </div>
+
+    <!-- 资料区：头像 / 名称 / 总量（来自接口统计） -->
+    <div class="zyt-profile">
+        <div class="zyt-profile-row">
+            <div class="zyt-avatar">晚</div>
+            <div class="zyt-pinfo">
+                <div class="zyt-pname">晚叙 <span class="zyt-vip">👑 会员</span></div>
+                <div class="zyt-stats"><span>👁 总量 <b id="zytTotalViews">0</b></span><span>·</span><span>👤 +1</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 五宫格工具栏 -->
+    <div class="zyt-toolbar">
+        <div class="zyt-tool"><div class="t-ico">💬</div><div class="t-txt">说说</div></div>
+        <div class="zyt-tool"><div class="t-ico">📖</div><div class="t-txt">日志</div></div>
+        <div class="zyt-tool"><div class="t-ico">🖼️</div><div class="t-txt">相册</div></div>
+        <div class="zyt-tool"><div class="t-ico">✉️</div><div class="t-txt">留言</div></div>
+        <div class="zyt-tool"><div class="t-ico">☰</div><div class="t-txt">更多</div></div>
+    </div>
+
+    <!-- 分享新鲜事 -->
+    <div class="zyt-share">
+        <input type="text" id="zytShareInput" placeholder="分享新鲜事..." autocomplete="off">
+        <span class="s-ico">🖼️</span>
+        <span class="s-ico">✨</span>
+        <span class="s-send" id="zytShareBtn">发布</span>
+    </div>
+
+    <!-- 动态卡片流（数据来自 /api/dynamics/list，与后台管理同一份） -->
+    <div class="zyt-feed" id="zytFeed">
+        <div class="zyt-loading">加载中...</div>
+    </div>
+    <div class="zyt-end">没有更多啦</div>
+    <div class="zyt-tip">接口：GET /api/dynamics/list · POST /api/dynamics/like · POST /api/dynamics/publish（与后台管理共用）</div>
+
+<script>
+    // 功能：QQ空间动态页——动态列表/点赞/发布全部调用后端接口，数据与后台管理页同源
+    (function () {
+        if (!zytCheckAuth()) return;
+        var feed = document.getElementById('zytFeed');
+        var likedMap = {};  // 本地记录已点赞状态
+
+        function zytFmtTime(s) {
+            if (!s) return '';
+            return s.replace('T', ' ').slice(5, 16);
+        }
+        function zytAvatarColor(i) {
+            var colors = ['linear-gradient(135deg,#1a6dd6,#4096ff)','linear-gradient(135deg,#0d7a5f,#2dbd8b)','linear-gradient(135deg,#5b2dbd,#9a6bff)','linear-gradient(135deg,#d46b08,#fa8c16)','linear-gradient(135deg,#08979c,#13c2c2)','linear-gradient(135deg,#c41d7f,#eb2f96)','linear-gradient(135deg,#237804,#52c41a)','linear-gradient(135deg,#1e6fff,#13c2c2)'];
+            return colors[(i || 0) % colors.length];
+        }
+        // 功能：加载动态列表并渲染卡片流
+        function zytLoadFeed() {
+            console.log('[zyt] 请求', 'GET /api/dynamics/list?page=1');
+            zytRequest('/api/dynamics/list?page=1').then(function (json) {
+                console.log('[zyt] 响应', json);
+                var list = (json.data && json.data.list) || [];
+                var totalLikes = 0;
+                list.forEach(function (d) { totalLikes += (d.likes || 0); });
+                document.getElementById('zytTotalViews').textContent = totalLikes;
+                if (!list.length) {
+                    feed.innerHTML = '<div class="zyt-loading">还没有动态，发布第一条吧</div>';
+                    return;
+                }
+                feed.innerHTML = list.map(function (d, i) {
+                    var liked = likedMap[d.id] ? 'liked' : '';
+                    var num = (d.likes || 0) + (likedMap[d.id] ? 1 : 0);
+                    return '<div class="zyt-card">'
+                        + '<div class="zyt-card-head">'
+                        + '<div class="zyt-card-avatar" style="background:' + zytAvatarColor(i) + '">' + zytEscape((d.author || '友').charAt(0)) + '</div>'
+                        + '<div class="zyt-card-name">' + zytEscape(d.author || '匿名') + '</div>'
+                        + '<div class="zyt-card-more">···</div></div>'
+                        + '<div class="zyt-card-content">' + zytEscape(d.content || '') + '</div>'
+                        + '<div class="zyt-card-time">' + zytFmtTime(d.create_time) + '</div>'
+                        + '<div class="zyt-card-acts">'
+                        + '<span class="zyt-act ' + liked + '" data-id="' + d.id + '">👍<span class="zyt-act-num">' + num + '</span></span>'
+                        + '<span class="zyt-act">💬<span class="zyt-act-num">' + (d.comments || 0) + '</span></span>'
+                        + '<span class="zyt-act">↗</span></div>'
+                        + '<div class="zyt-comment"><div class="c-ava">晚</div><input type="text" placeholder="说点什么吧..." data-id="' + d.id + '"></div>'
+                        + '</div>';
+                }).join('');
+                // 点赞事件
+                feed.querySelectorAll('.zyt-act[data-id]').forEach(function (el) {
+                    el.addEventListener('click', function () { zytLike(el); });
+                });
+            }).catch(function (e) {
+                console.error('[zyt] 动态列表加载失败', e);
+                feed.innerHTML = '<div class="zyt-loading">动态加载失败，请确认已启动后端并登录</div>';
+            });
+        }
+        // 功能：点赞——调用 /api/dynamics/like，本地标记已赞状态
+        function zytLike(el) {
+            var id = el.getAttribute('data-id');
+            var cancel = !!likedMap[id];
+            console.log('[zyt] 请求', 'POST /api/dynamics/like', { id: id, cancel: cancel });
+            zytRequest('/api/dynamics/like', { method: 'POST', body: { id: id, cancel: cancel } }).then(function (json) {
+                console.log('[zyt] 响应', json);
+                if (json.code !== 0) { zytToast(json.msg || '点赞失败', 'err'); return; }
+                if (cancel) { delete likedMap[id]; } else { likedMap[id] = true; }
+                var num = el.querySelector('.zyt-act-num');
+                if (json.data && json.data.likes !== undefined) { num.textContent = json.data.likes; }
+                else { num.textContent = parseInt(num.textContent) + (cancel ? -1 : 1); }
+                el.classList.toggle('liked', !cancel);
+                zytToast(cancel ? '已取消赞' : '点赞成功');
+            }).catch(function () { zytToast('点赞请求失败', 'err'); });
+        }
+        // 功能：发布动态——调用 /api/dynamics/publish 后刷新列表
+        function zytPublish() {
+            var input = document.getElementById('zytShareInput');
+            var content = input.value.trim();
+            if (!content) { zytToast('先写点什么吧', 'err'); return; }
+            console.log('[zyt] 请求', 'POST /api/dynamics/publish', { content: content });
+            zytRequest('/api/dynamics/publish', { method: 'POST', body: { content: content } }).then(function (json) {
+                console.log('[zyt] 响应', json);
+                if (json.code !== 0) { zytToast(json.msg || '发布失败', 'err'); return; }
+                input.value = '';
+                zytToast('发布成功，后台动态管理里可以看到这条');
+                zytLoadFeed();
+            }).catch(function () { zytToast('发布请求失败', 'err'); });
+        }
+        document.getElementById('zytShareBtn').addEventListener('click', zytPublish);
+        document.getElementById('zytShareInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') zytPublish(); });
+        document.getElementById('zytBellBtn').addEventListener('click', function () { zytToast('暂无新通知'); });
+        zytLoadFeed();
+    })();
+</script>
+</body>
+</html>
