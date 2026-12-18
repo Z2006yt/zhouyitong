@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- 姓名：周怡彤 | 学号：24002120118 | 时间：2026-12-18 | 大模型：GLM-5.3-Flash -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -72,8 +73,15 @@
             gap: 8px;
             font-size: 15px;
             transition: background .2s ease;
+            border: none;
+            outline: none;
+            width: calc(100% - 28px);
+            font-family: inherit;
         }
-        .search:active { background: #2c2f34; }
+        .search:focus { background: #2c2f34; color: #e8eaee; }
+        .search::placeholder { color: #8a8f98; }
+        .search-results-empty { text-align: center; color: #666; font-size: 13px; padding: 30px 0; }
+        .search-results-empty .s-user { color: #4096ff; }
         /* ========== 功能宫格 ========== */
         .func-grid {
             display: flex;
@@ -183,8 +191,8 @@
             </div>
         </div>
 
-        <!-- 搜索框 -->
-        <div class="search">🔍 QQ号/QID/手机号/群</div>
+        <!-- 搜索框（输入关键词实时调用 /api/search 检索用户） -->
+        <input type="text" class="search" id="zytSearchInput" placeholder="🔍 QQ号/QID/手机号/群" autocomplete="off">
 
         <!-- 功能宫格 -->
         <div class="func-grid">
@@ -196,6 +204,9 @@
             <a class="func-item w3" href="javascript:void(0)"><i class="func-ico">📍</i>附近的人</a>
             <a class="func-item w3" href="javascript:void(0)"><i class="func-ico">😉</i>结伴交友</a>
         </div>
+
+        <!-- 搜索结果（有关键词时替换默认列表） -->
+        <div id="searchResults" style="display:none;"></div>
 
         <!-- 可能想认识的人 -->
         <div class="list-head" id="listHead">
@@ -334,6 +345,63 @@
                 }
             });
         });
+        // 功能：搜索框输入关键词后实时调用 /api/search 接口检索用户（后台新增的用户也能搜到）
+        var searchInput = document.getElementById('zytSearchInput');
+        var searchResults = document.getElementById('searchResults');
+        var searchTimer = null;
+        function zytEscape(s) {
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        searchInput.addEventListener('input', function () {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(zytDoSearch, 300);
+        });
+        function zytDoSearch() {
+            var kw = searchInput.value.trim();
+            if (!kw) { searchResults.style.display = 'none'; personList.style.display = 'block'; return; }
+            var token = localStorage.getItem('zyt_token');
+            console.log('[zyt] 搜索请求', 'GET /api/search?kw=' + encodeURIComponent(kw));
+            fetch('http://localhost:8118/api/search?kw=' + encodeURIComponent(kw), {
+                headers: token ? { 'Authorization': 'Bearer ' + token } : {}
+            }).then(function (r) { return r.json(); }).then(function (json) {
+                console.log('[zyt] 搜索响应', json);
+                var list = (json && json.data && json.data.users) ? json.data.users : [];
+                listHead.style.display = 'none';
+                personList.style.display = 'none';
+                groupList.style.display = 'none';
+                searchResults.style.display = 'block';
+                if (!json || json.code !== 0) {
+                    searchResults.innerHTML = '<div class="search-results-empty">搜索服务不可用，请先启动后端并登录</div>';
+                    return;
+                }
+                if (!list.length) {
+                    searchResults.innerHTML = '<div class="search-results-empty">没有找到与「' + zytEscape(kw) + '」相关的用户</div>';
+                    return;
+                }
+                var html = list.map(function (u, i) {
+                    var show = u.nickname || u.username;
+                    return '<div class="person">'
+                        + '<div class="p-avatar" data-c="' + ((i % 8) + 1) + '">' + zytEscape(show.charAt(0)) + '</div>'
+                        + '<div class="p-body"><div class="p-name">' + zytEscape(show) + '</div>'
+                        + '<div class="p-mutual">QQ：' + zytEscape(u.username) + (u.sign ? '　' + zytEscape(u.sign) : '') + '</div></div>'
+                        + '<button class="add-btn">添加</button></div>';
+                }).join('');
+                searchResults.innerHTML = html;
+                searchResults.querySelectorAll('.add-btn').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var applied = btn.classList.toggle('done');
+                        btn.textContent = applied ? '已申请' : (btn.dataset.orig || '添加');
+                        if (applied) btn.dataset.orig = '添加';
+                    });
+                });
+            }).catch(function (e) {
+                console.error('[zyt] 搜索失败', e);
+                listHead.style.display = 'none';
+                personList.style.display = 'none';
+                searchResults.style.display = 'block';
+                searchResults.innerHTML = '<div class="search-results-empty">网络异常，无法连接搜索服务</div>';
+            });
+        }
     </script>
 </body>
 </html>
